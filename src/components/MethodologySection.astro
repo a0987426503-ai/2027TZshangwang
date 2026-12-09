@@ -1,0 +1,59 @@
+---
+const trustPillars = [
+  {
+    code: '01',
+    title: '品牌评测方法',
+    body: '围绕协议兼容性、入口与落地架构、晚高峰连通稳定性及客户端可用性建立统一记录项，采用结构化档案而非单一主观打分。',
+  },
+  {
+    code: '02',
+    title: '数据来源说明',
+    body: '评测档案仅采信可复现的观测记录、品牌公开技术文档与协议实测结果，不直接照搬宣传话术或来源不明的第三方跑分截图。',
+  },
+  {
+    code: '03',
+    title: '内容更新原则',
+    body: '网络节点与协议环境变化迅速，所有品牌测评与教程文章均将标注最后核验日期与修订摘要，过期或停运信息将及时标记归档。',
+  },
+  {
+    code: '04',
+    title: '商业推广披露原则',
+    body: '本站可能包含部分品牌推广链接以维持内容运营，但商业合作与客观参数记录严格隔离，任何推荐位与合作关系均会做显著披露。',
+  },
+];
+---
+
+<section id="methodology" class="gt-section border-t border-[var(--gt-border)]">
+  <div class="gt-container">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <span class="gt-eyebrow">Editorial Standards</span>
+        <h2 class="mt-2">测评方法与信任说明</h2>
+        <p class="gt-muted text-sm leading-relaxed">
+          作为独立科技评测媒体，2027梯子上网以透明的核验口径与商业披露规则作为立站前提。
+        </p>
+
+        <div class="gt-callout gt-callout-accent mt-6">
+          <div class="gt-callout-title">客观参数 vs. 编辑推荐</div>
+          <p class="text-xs leading-relaxed text-[var(--gt-text-muted)]">
+            客观参数指可核查的协议类型、节点地区与实测时间戳；编辑推荐代表基于特定使用场景的综合倾向判断。二者在所有页面中均独立呈现、互不混淆。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
+        {trustPillars.map((pillar) => (
+          <div class="gt-card flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <span class="gt-rank">{pillar.code}</span>
+              <h3 class="m-0 text-base">{pillar.title}</h3>
+            </div>
+            <p class="text-sm leading-relaxed text-[var(--gt-text-muted)]">
+              {pillar.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

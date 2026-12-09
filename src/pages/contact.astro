@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const pageTitle = '联系本站 - 商务合作、内容纠错与资料更新 | 2027梯子上网';
+const pageDescription =
+  '2027梯子上网联系入口页面：预留商务合作、内容纠错、品牌资料更新与用户反馈四类沟通渠道说明及当前待配置状态公告。';
+
+const contactChannels = [
+  {
+    code: '01',
+    title: '商务合作联系入口',
+    scope: '用于接收品牌合作洽谈、合规评测排期及推广计划对接申请。',
+    note: '所有合作均须遵守本站商业推广披露规范，不承诺干涉客观参数记录。',
+  },
+  {
+    code: '02',
+    title: '内容纠错入口',
+    scope: '用于反馈技术文章中的协议描述误差、客户端配置过时或错别字问题。',
+    note: '核实后将在对应文章修订日志中更新说明。',
+  },
+  {
+    code: '03',
+    title: '品牌资料更新入口',
+    scope: '供已收录或拟收录品牌提交官网变更、协议新增、节点调整等客观资料同步。',
+    note: '提交资料须提供可公开查证或可测试验证的依据。',
+  },
+  {
+    code: '04',
+    title: '用户反馈入口',
+    scope: '用于收集读者对页面体验、阅读排版、栏目需求及功能建议的意见。',
+    note: '帮助我们优先安排后续专题与指南的编写顺序。',
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/contact/">
+  <SiteHeader />
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '联系本站' }]} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <div class="gt-reading">
+        <span class="gt-eyebrow">Contact · 沟通渠道</span>
+        <h1 class="mt-2">联系本站</h1>
+        <p class="gt-lead">
+          2027梯子上网为商务合作、技术内容勘误、品牌参数更新与读者建议预留了四类独立沟通入口。
+        </p>
+
+        <div class="gt-callout gt-callout-accent mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="gt-callout-title m-0 text-base">联系方式当前状态：待配置</h2>
+            <span class="gt-badge gt-badge-accent">尚未开放外部联系渠道</span>
+          </div>
+          <p class="mt-2 text-sm text-[var(--gt-text-muted)]">
+            本站正式域名与对外联系邮箱、工单通道目前尚未启用。为避免误导读者，本页面现阶段不提供任何虚构的邮箱地址、电话或办公地址，待正式通道配置完成后将统一在本页公布。
+          </p>
+        </div>
+      </div>
+
+      <section class="mt-8" aria-labelledby="channels-heading">
+        <h2 id="channels-heading">预留联系入口分类</h2>
+        <div class="gt-grid-two mt-5">
+          {contactChannels.map((channel) => (
+            <article class="gt-card flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="gt-rank">{channel.code}</span>
+                  <span class="gt-badge gt-badge-neutral">入口待配置</span>
+                </div>
+                <h3 class="mt-3 text-lg">{channel.title}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-[var(--gt-text-muted)]">
+                  {channel.scope}
+                </p>
+              </div>
+              <div class="border-t border-[var(--gt-border)] pt-3 text-xs text-[var(--gt-secondary)]">
+                处理原则：{channel.note}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/" class="gt-btn gt-btn-primary">返回首页</a>
+        <a href="/about/" class="gt-btn gt-btn-secondary">了解 2027梯子上网</a>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

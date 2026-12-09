@@ -1,0 +1,202 @@
+---
+import type { NavItem } from '../types/blog';
+
+const rawPath = Astro.url.pathname;
+const currentPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : '/';
+
+const navItems: NavItem[] = [
+  { label: '首页', href: '/', isCurrentRoute: currentPath === '/', status: 'active' },
+  { label: '排行榜', href: '/ranking/', isCurrentRoute: currentPath === '/ranking', status: 'active' },
+  { label: '套餐对比', href: '/compare/', isCurrentRoute: currentPath === '/compare', status: 'active' },
+  { label: '品牌测评', href: '/#core-entries', status: 'active' },
+  { label: '技术干货', href: '/#tech-topics', status: 'active' },
+  { label: '场景专题', href: '/#scenarios', status: 'active' },
+  { label: '测评方法', href: '/#methodology', status: 'active' },
+];
+---
+
+<header id="site-header" class="gt-header">
+  <div class="gt-container">
+    <div class="flex min-h-[64px] items-center justify-between gap-2 py-2 lg:gap-4">
+      <a href="/" class="gt-brand shrink-0" aria-label="返回 2027梯子上网 首页">
+        <img
+          src="/favicon.svg"
+          alt="2027梯子上网 品牌标识"
+          width="32"
+          height="32"
+          class="h-8 w-8 rounded-md"
+        />
+        <span class="flex flex-col leading-tight">
+          <span class="text-base font-bold tracking-tight text-[var(--gt-heading)] whitespace-nowrap">2027梯子上网</span>
+          <span class="text-[11px] font-medium tracking-wide text-[var(--gt-text-muted)] whitespace-nowrap">
+            网络技术与机场评测
+          </span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="主导航">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'gt-nav-link whitespace-nowrap md:px-1.5 md:text-xs lg:px-2.5 lg:text-sm',
+              item.isCurrentRoute && 'is-active',
+            ]}
+            aria-current={item.isCurrentRoute ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <a
+          href="/#hero-search"
+          id="header-search-trigger"
+          class="gt-btn gt-btn-secondary min-h-[44px] min-w-[44px] px-2.5 text-xs lg:px-3 lg:text-sm"
+          aria-label="跳转至首页栏目定位与预留搜索入口"
+          title="首页栏目定位（全站搜索已预留）"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="hidden lg:inline">栏目定位</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="gt-btn gt-btn-ghost min-h-[44px] min-w-[44px] px-2.5 md:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="展开导航菜单"
+        >
+          <svg
+            id="mobile-menu-icon-open"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg
+            id="mobile-menu-icon-close"
+            class="hidden"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav
+      id="mobile-nav"
+      class="hidden max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-[var(--gt-border)] py-3 md:hidden"
+      aria-label="移动端导航"
+    >
+      <div class="flex flex-col gap-1">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={['gt-nav-link w-full justify-between', item.isCurrentRoute && 'is-active']}
+            aria-current={item.isCurrentRoute ? 'page' : undefined}
+          >
+            <span>{item.label}</span>
+            {item.isCurrentRoute && (
+              <span class="gt-badge gt-badge-primary">当前页</span>
+            )}
+          </a>
+        ))}
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const siteHeader = document.getElementById('site-header');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const openIcon = document.getElementById('mobile-menu-icon-open');
+  const closeIcon = document.getElementById('mobile-menu-icon-close');
+  const searchTrigger = document.getElementById('header-search-trigger');
+
+  const setMenuState = (open: boolean) => {
+    if (!toggleBtn || !mobileNav) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+    mobileNav.classList.toggle('hidden', !open);
+    openIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+  };
+
+  if (toggleBtn && mobileNav) {
+    toggleBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setMenuState(!isOpen);
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        setMenuState(false);
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (!isOpen) return;
+      const target = event.target;
+      if (target instanceof Node && siteHeader && !siteHeader.contains(target)) {
+        setMenuState(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        setMenuState(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+
+  if (searchTrigger) {
+    searchTrigger.addEventListener('click', () => {
+      setMenuState(false);
+      const input = document.getElementById('hero-search-input');
+      if (input instanceof HTMLInputElement) {
+        setTimeout(() => input.focus(), 140);
+      }
+    });
+  }
+</script>

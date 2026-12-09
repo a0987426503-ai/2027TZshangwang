@@ -1,0 +1,1263 @@
+{
+  "auditTask": "TASK 06-A 指定旧博客只读审计报告",
+  "auditedAt": "2026-12-09T10:38:52.793Z",
+  "readOnlyVerified": true,
+  "sources": {
+    "oldBlogDir": "D:\\公司赞助\\2027jichangsys.blog",
+    "newBlogDir": "D:\\公司赞助\\2027tizishangwang"
+  },
+  "summary": {
+    "foundOfficialBrandsCount": 20,
+    "expectedOfficialBrandsCount": 20,
+    "matchesExpected20Brands": true,
+    "brandIdUniqueCount": 20,
+    "brandNameUniqueCount": 20,
+    "duplicateBrands": 0,
+    "foundPlansCount": 57,
+    "orphanPlansCount": 0,
+    "periodBreakdown": {
+      "month": 34,
+      "year": 17,
+      "one_time": 6
+    },
+    "brandsWithPlansCount": 19,
+    "brandsWithoutPlansCount": 1,
+    "historicalAffCount": 20,
+    "historicalPromoCodesNonEmptyCount": 17,
+    "verifiedRealTestBrandsCount": 0,
+    "pendingRealTestVerificationCount": 20
+  },
+  "rankingConfig": {
+    "championId": "huanqiuti",
+    "fixedTop1To3": [
+      "huanqiuti (环球梯)",
+      "dalaoyun (大佬云)",
+      "yunjixiexian (云界线)"
+    ],
+    "shuffle4To6": [
+      "shenxingjiasu (神行加速)",
+      "liulianyuan (榴莲云)",
+      "shandianshu (闪电鼠)"
+    ],
+    "fixed7To8": [
+      "jilian (极连云)",
+      "guangsuyun (光速云)"
+    ],
+    "shuffle9To20Policy": "其余12家品牌（rank 9-20）按 id 升序后使用 deterministicShuffle(seed: 202797) 随机排序",
+    "shuffleSeed": 202797
+  },
+  "affProtectionCheck": {
+    "latestProvidedCountInPrompt": 5,
+    "latestProvidedOverrides": {
+      "云界线": "https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc",
+      "榴莲云": "https://pps123.liulianyunaff.com/#/?code=MsZP3u7G",
+      "神行加速": "https://pps123.shenxingaff.com/#/?code=6tQ7zHUc",
+      "快狸": "https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F",
+      "鲲鹏加速": "https://kunpengjiasu.com/#/register?code=WPugVZUe"
+    },
+    "externalCandidateNotInOld20": [
+      "鲲鹏加速 (https://kunpengjiasu.com/#/register?code=WPugVZUe)"
+    ],
+    "oldBlogUrlAnomalies": [
+      {
+        "brand": "速界 (sujie)",
+        "historicalUrl": "https://pygllc.speedworldaff.cc/#/code=f3fRpBfX",
+        "issue": "旧库链接 hash 路径中缺少 ?（#/code= 而非 #/?code=），已原样记录，未擅自修改"
+      }
+    ],
+    "missingFull24AffSource": "当前仅收到5条最新AFF更新，仍缺其余19条最新AFF原始记录（含极连云重复记录等）完整源文件；迁移时严禁用旧博客链接覆盖最新链接"
+  },
+  "brands": [
+    {
+      "id": "huanqiuti",
+      "slug": "huanqiuti",
+      "rank": 1,
+      "name": "环球梯",
+      "launchedYear": 2024,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 19,
+      "plansSummary": "月付19元120GB；年付特惠96元/年（60GB/月，折合8元/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 2,
+      "plans": [
+        {
+          "planId": "huanqiuti-monthly-120g",
+          "planName": "月付 120GB",
+          "period": "month",
+          "price": 19,
+          "currency": "CNY",
+          "dataGb": 120,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "huanqiuti-annual-60g",
+          "planName": "年付特惠 60GB/月",
+          "period": "year",
+          "price": 96,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": "折合8元/月"
+        }
+      ],
+      "historicalAffiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+      "historicalPromoCode": "HQ66",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "dalaoyun",
+      "slug": "dalaoyun",
+      "rank": 2,
+      "name": "大佬云",
+      "launchedYear": 2024,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 19.99,
+      "plansSummary": "月付19.99元100GB；进阶25元150GB；年付活动包96元/年（60GB/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 3,
+      "plans": [
+        {
+          "planId": "dalaoyun-monthly-100g",
+          "planName": "月付 100GB",
+          "period": "month",
+          "price": 19.99,
+          "currency": "CNY",
+          "dataGb": 100,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "dalaoyun-monthly-150g",
+          "planName": "进阶 150GB",
+          "period": "month",
+          "price": 25,
+          "currency": "CNY",
+          "dataGb": 150,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "dalaoyun-annual-60g",
+          "planName": "年付活动包 60GB/月",
+          "period": "year",
+          "price": 96,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        }
+      ],
+      "historicalAffiliateUrl": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa",
+      "historicalPromoCode": "dly888",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "yunjixiexian",
+      "slug": "yunjixiexian",
+      "rank": 3,
+      "name": "云界线",
+      "launchedYear": 2024,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 22,
+      "plansSummary": "月付22元150GB；年付特惠96元/年（60GB/月，折合8元/月，券后约5.6元/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 2,
+      "plans": [
+        {
+          "planId": "yunjixiexian-monthly-150g",
+          "planName": "月付 150GB",
+          "period": "month",
+          "price": 22,
+          "currency": "CNY",
+          "dataGb": 150,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "yunjixiexian-annual-60g",
+          "planName": "年付特惠 60GB/月",
+          "period": "year",
+          "price": 96,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": "折合8元/月，券后约5.6元/月"
+        }
+      ],
+      "historicalAffiliateUrl": "https://pp01.yunjixiexianaft.com/#/?code=6Y9vSMcc",
+      "historicalPromoCode": "yjx888",
+      "latestAffOverrideUrl": "https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc",
+      "affComparisonNote": "与负责人最新提供链接存在差异（最新链接优先级最高，严禁用旧链接覆盖）",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "shenxingjiasu",
+      "slug": "shenxingjiasu",
+      "rank": 4,
+      "name": "神行加速",
+      "launchedYear": 2024,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 23,
+      "plansSummary": "月付23元120GB；年付特惠96元/年（60GB/月，折合8元/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 2,
+      "plans": [
+        {
+          "planId": "shenxingjiasu-monthly-120g",
+          "planName": "月付 120GB",
+          "period": "month",
+          "price": 23,
+          "currency": "CNY",
+          "dataGb": 120,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "shenxingjiasu-annual-60g",
+          "planName": "年付特惠 60GB/月",
+          "period": "year",
+          "price": 96,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": "折合8元/月"
+        }
+      ],
+      "historicalAffiliateUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHuC",
+      "historicalPromoCode": "xs0077",
+      "latestAffOverrideUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHUc",
+      "affComparisonNote": "与负责人最新提供链接存在差异（最新链接优先级最高，严禁用旧链接覆盖）",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "liulianyuan",
+      "slug": "liulianyuan",
+      "rank": 5,
+      "name": "榴莲云",
+      "launchedYear": 2024,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 24,
+      "plansSummary": "月付24元140GB；年付特惠96元/年（60GB/月，折合8元/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 2,
+      "plans": [
+        {
+          "planId": "liulianyuan-monthly-140g",
+          "planName": "月付 140GB",
+          "period": "month",
+          "price": 24,
+          "currency": "CNY",
+          "dataGb": 140,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "liulianyuan-annual-60g",
+          "planName": "年付特惠 60GB/月",
+          "period": "year",
+          "price": 96,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": "折合8元/月"
+        }
+      ],
+      "historicalAffiliateUrl": "https://123pp01.liulianyunaft.com/#/?code=MsZP3u7G",
+      "historicalPromoCode": "ll88",
+      "latestAffOverrideUrl": "https://pps123.liulianyunaff.com/#/?code=MsZP3u7G",
+      "affComparisonNote": "与负责人最新提供链接存在差异（最新链接优先级最高，严禁用旧链接覆盖）",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "shandianshu",
+      "slug": "shandianshu",
+      "rank": 6,
+      "name": "闪电鼠",
+      "launchedYear": 2024,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 22,
+      "plansSummary": "月付22元120GB；年付特惠96元/年（60GB/月，折合8元/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 2,
+      "plans": [
+        {
+          "planId": "shandianshu-monthly-120g",
+          "planName": "月付 120GB",
+          "period": "month",
+          "price": 22,
+          "currency": "CNY",
+          "dataGb": 120,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "shandianshu-annual-60g",
+          "planName": "年付特惠 60GB/月",
+          "period": "year",
+          "price": 96,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": "折合8元/月"
+        }
+      ],
+      "historicalAffiliateUrl": "https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB",
+      "historicalPromoCode": "sd88",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "jilian",
+      "slug": "jilian",
+      "rank": 7,
+      "name": "极连云",
+      "launchedYear": 2025,
+      "lineTypeRaw": "IPLC/IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "Trojan"
+      ],
+      "minMonthlyPrice": 9.9,
+      "plansSummary": "轻量月付9.9元60GB；标准月付18元100GB；进阶30.5元200GB",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 3,
+      "plans": [
+        {
+          "planId": "jilian-monthly-60g",
+          "planName": "轻量月付 60GB",
+          "period": "month",
+          "price": 9.9,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "jilian-monthly-100g",
+          "planName": "标准月付 100GB",
+          "period": "month",
+          "price": 18,
+          "currency": "CNY",
+          "dataGb": 100,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "jilian-monthly-200g",
+          "planName": "进阶 200GB",
+          "period": "month",
+          "price": 30.5,
+          "currency": "CNY",
+          "dataGb": 200,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        }
+      ],
+      "historicalAffiliateUrl": "https://guangs.jlyvipaff.com/#/?code=VM1rKGUu",
+      "historicalPromoCode": "ji8888",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "guangsuyun",
+      "slug": "guangsuyun",
+      "rank": 8,
+      "name": "光速云",
+      "launchedYear": 2025,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 18,
+      "plansSummary": "入门月付18元100GB；进阶月付28元200GB；年付特惠96元/年（60GB/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 3,
+      "plans": [
+        {
+          "planId": "guangsuyun-monthly-100g",
+          "planName": "入门月付 100GB",
+          "period": "month",
+          "price": 18,
+          "currency": "CNY",
+          "dataGb": 100,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "guangsuyun-monthly-200g",
+          "planName": "进阶月付 200GB",
+          "period": "month",
+          "price": 28,
+          "currency": "CNY",
+          "dataGb": 200,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "guangsuyun-annual-60g",
+          "planName": "年付特惠 60GB/月",
+          "period": "year",
+          "price": 96,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        }
+      ],
+      "historicalAffiliateUrl": "https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90",
+      "historicalPromoCode": null,
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "yinxingren",
+      "slug": "yinxingren",
+      "rank": 9,
+      "name": "隐形人",
+      "launchedYear": 2024,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 24,
+      "plansSummary": "月付24元144GB；黄金48元360GB；年付轻量109元/年（80GB/月）；另有229元160GB起一次性不限时流量包",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 4,
+      "plans": [
+        {
+          "planId": "yinxingren-monthly-144g",
+          "planName": "月付 144GB",
+          "period": "month",
+          "price": 24,
+          "currency": "CNY",
+          "dataGb": 144,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "yinxingren-monthly-360g",
+          "planName": "黄金 360GB",
+          "period": "month",
+          "price": 48,
+          "currency": "CNY",
+          "dataGb": 360,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "yinxingren-annual-80g",
+          "planName": "年付轻量 80GB/月",
+          "period": "year",
+          "price": 109,
+          "currency": "CNY",
+          "dataGb": 80,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "yinxingren-onetime-160g",
+          "planName": "一次性不限时流量包 160GB 起",
+          "period": "one_time",
+          "price": 229,
+          "currency": "CNY",
+          "dataGb": 160,
+          "dataPeriod": "lifetime_quota",
+          "isPrimaryMonthly": false,
+          "note": "229元160GB起一次性不限时流量包"
+        }
+      ],
+      "historicalAffiliateUrl": "https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7",
+      "historicalPromoCode": "yxr888",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "feiv",
+      "slug": "feiv",
+      "rank": 10,
+      "name": "飞V",
+      "launchedYear": 2022,
+      "lineTypeRaw": "IEPL/BGP专线",
+      "lineCategory": "dedicated_bgp",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 25,
+      "plansSummary": "月付25元150GB；进阶50元380GB；高端110元800GB；另有189元130GB起一次性不限时流量包",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 4,
+      "plans": [
+        {
+          "planId": "feiv-monthly-150g",
+          "planName": "月付 150GB",
+          "period": "month",
+          "price": 25,
+          "currency": "CNY",
+          "dataGb": 150,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "feiv-monthly-380g",
+          "planName": "进阶 380GB",
+          "period": "month",
+          "price": 50,
+          "currency": "CNY",
+          "dataGb": 380,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "feiv-monthly-800g",
+          "planName": "高端 800GB",
+          "period": "month",
+          "price": 110,
+          "currency": "CNY",
+          "dataGb": 800,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "feiv-onetime-130g",
+          "planName": "一次性不限时流量包 130GB 起",
+          "period": "one_time",
+          "price": 189,
+          "currency": "CNY",
+          "dataGb": 130,
+          "dataPeriod": "lifetime_quota",
+          "isPrimaryMonthly": false,
+          "note": "189元130GB起一次性不限时流量包"
+        }
+      ],
+      "historicalAffiliateUrl": "https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB",
+      "historicalPromoCode": "fv88",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "shanyue",
+      "slug": "shanyue",
+      "rank": 11,
+      "name": "闪跃",
+      "launchedYear": 2027,
+      "lineTypeRaw": "官网实时弹性专线",
+      "lineCategory": "live_dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 0,
+      "plansSummary": "官网实时发布弹性专线套餐，点击直达官网即可获取当期优选周期方案",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 0,
+      "plans": [],
+      "historicalAffiliateUrl": "https://7k7k.flapro.lol/#/?code=bXTk7wDp",
+      "historicalPromoCode": null,
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "lingdongyun",
+      "slug": "lingdongyun",
+      "rank": 12,
+      "name": "灵动云",
+      "launchedYear": 2025,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS",
+        "Trojan"
+      ],
+      "minMonthlyPrice": 20,
+      "plansSummary": "月付20元100GB；进阶50元300GB；年付99元/年（70GB/年）；另有199元150GB起一次性不限时流量包",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 4,
+      "plans": [
+        {
+          "planId": "lingdongyun-monthly-100g",
+          "planName": "月付 100GB",
+          "period": "month",
+          "price": 20,
+          "currency": "CNY",
+          "dataGb": 100,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "lingdongyun-monthly-300g",
+          "planName": "进阶 300GB",
+          "period": "month",
+          "price": 50,
+          "currency": "CNY",
+          "dataGb": 300,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "lingdongyun-annual-70g-year",
+          "planName": "年付 70GB/年",
+          "period": "year",
+          "price": 99,
+          "currency": "CNY",
+          "dataGb": 70,
+          "dataPeriod": "annual_total",
+          "isPrimaryMonthly": false,
+          "note": "整年总量70GB/年"
+        },
+        {
+          "planId": "lingdongyun-onetime-150g",
+          "planName": "一次性不限时流量包 150GB 起",
+          "period": "one_time",
+          "price": 199,
+          "currency": "CNY",
+          "dataGb": 150,
+          "dataPeriod": "lifetime_quota",
+          "isPrimaryMonthly": false,
+          "note": "199元150GB起一次性不限时流量包"
+        }
+      ],
+      "historicalAffiliateUrl": "https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH",
+      "historicalPromoCode": "ld888",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "tiziyun",
+      "slug": "tiziyun",
+      "rank": 13,
+      "name": "梯子云",
+      "launchedYear": 2025,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 25,
+      "plansSummary": "月付25元125GB；中阶60元350GB；年付保活89元/年（60GB/月，折合7.42元/月）；另有169元120GB起一次性不限时流量包",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 4,
+      "plans": [
+        {
+          "planId": "tiziyun-monthly-125g",
+          "planName": "月付 125GB",
+          "period": "month",
+          "price": 25,
+          "currency": "CNY",
+          "dataGb": 125,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "tiziyun-monthly-350g",
+          "planName": "中阶 350GB",
+          "period": "month",
+          "price": 60,
+          "currency": "CNY",
+          "dataGb": 350,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "tiziyun-annual-60g",
+          "planName": "年付保活 60GB/月",
+          "period": "year",
+          "price": 89,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": "折合7.42元/月"
+        },
+        {
+          "planId": "tiziyun-onetime-120g",
+          "planName": "一次性不限时流量包 120GB 起",
+          "period": "one_time",
+          "price": 169,
+          "currency": "CNY",
+          "dataGb": 120,
+          "dataPeriod": "lifetime_quota",
+          "isPrimaryMonthly": false,
+          "note": "169元120GB起一次性不限时流量包"
+        }
+      ],
+      "historicalAffiliateUrl": "https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB",
+      "historicalPromoCode": "tzy888",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "muguangjiasu",
+      "slug": "muguangjiasu",
+      "rank": 14,
+      "name": "暮光加速",
+      "launchedYear": 2025,
+      "lineTypeRaw": "IPLC/BGP专线",
+      "lineCategory": "dedicated_bgp",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 20,
+      "plansSummary": "月付20元120GB；标准40元300GB；年付轻量109元/年（70GB/年）；另有219元150GB起一次性不限时流量包",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 4,
+      "plans": [
+        {
+          "planId": "muguangjiasu-monthly-120g",
+          "planName": "月付 120GB",
+          "period": "month",
+          "price": 20,
+          "currency": "CNY",
+          "dataGb": 120,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "muguangjiasu-monthly-300g",
+          "planName": "标准 300GB",
+          "period": "month",
+          "price": 40,
+          "currency": "CNY",
+          "dataGb": 300,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "muguangjiasu-annual-70g-year",
+          "planName": "年付轻量 70GB/年",
+          "period": "year",
+          "price": 109,
+          "currency": "CNY",
+          "dataGb": 70,
+          "dataPeriod": "annual_total",
+          "isPrimaryMonthly": false,
+          "note": "整年总量70GB/年"
+        },
+        {
+          "planId": "muguangjiasu-onetime-150g",
+          "planName": "一次性不限时流量包 150GB 起",
+          "period": "one_time",
+          "price": 219,
+          "currency": "CNY",
+          "dataGb": 150,
+          "dataPeriod": "lifetime_quota",
+          "isPrimaryMonthly": false,
+          "note": "219元150GB起一次性不限时流量包"
+        }
+      ],
+      "historicalAffiliateUrl": "https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV",
+      "historicalPromoCode": "mm88",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "langwang",
+      "slug": "langwang",
+      "rank": 15,
+      "name": "浪网",
+      "launchedYear": 2025,
+      "lineTypeRaw": "BGP多线/专线出口",
+      "lineCategory": "dedicated_bgp",
+      "protocols": [
+        "VLESS",
+        "Trojan"
+      ],
+      "minMonthlyPrice": 30,
+      "plansSummary": "月付30元150GB；进阶70元400GB；年付标准119元/年（80GB/月）；另有239元180GB起一次性不限时流量包",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 4,
+      "plans": [
+        {
+          "planId": "langwang-monthly-150g",
+          "planName": "月付 150GB",
+          "period": "month",
+          "price": 30,
+          "currency": "CNY",
+          "dataGb": 150,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "langwang-monthly-400g",
+          "planName": "进阶 400GB",
+          "period": "month",
+          "price": 70,
+          "currency": "CNY",
+          "dataGb": 400,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "langwang-annual-80g",
+          "planName": "年付标准 80GB/月",
+          "period": "year",
+          "price": 119,
+          "currency": "CNY",
+          "dataGb": 80,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "langwang-onetime-180g",
+          "planName": "一次性不限时流量包 180GB 起",
+          "period": "one_time",
+          "price": 239,
+          "currency": "CNY",
+          "dataGb": 180,
+          "dataPeriod": "lifetime_quota",
+          "isPrimaryMonthly": false,
+          "note": "239元180GB起一次性不限时流量包"
+        }
+      ],
+      "historicalAffiliateUrl": "https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH",
+      "historicalPromoCode": "lw888",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "guangnianti",
+      "slug": "guangnianti",
+      "rank": 16,
+      "name": "光年梯",
+      "launchedYear": 2025,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 18,
+      "plansSummary": "入门月付18元110GB；晋级34元220GB；年付89元/年（50GB/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 3,
+      "plans": [
+        {
+          "planId": "guangnianti-monthly-110g",
+          "planName": "入门月付 110GB",
+          "period": "month",
+          "price": 18,
+          "currency": "CNY",
+          "dataGb": 110,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "guangnianti-monthly-220g",
+          "planName": "晋级 220GB",
+          "period": "month",
+          "price": 34,
+          "currency": "CNY",
+          "dataGb": 220,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "guangnianti-annual-50g",
+          "planName": "年付 50GB/月",
+          "period": "year",
+          "price": 89,
+          "currency": "CNY",
+          "dataGb": 50,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        }
+      ],
+      "historicalAffiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO",
+      "historicalPromoCode": "GNT80",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "kexin",
+      "slug": "kexin",
+      "rank": 17,
+      "name": "可信云",
+      "launchedYear": 2024,
+      "lineTypeRaw": "IPLC/IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 15,
+      "plansSummary": "月付小包15元60GB；基础版25元150GB；年费礼包96元/年（60GB/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 3,
+      "plans": [
+        {
+          "planId": "kexin-monthly-60g",
+          "planName": "月付小包 60GB",
+          "period": "month",
+          "price": 15,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "kexin-monthly-150g",
+          "planName": "基础版 150GB",
+          "period": "month",
+          "price": 25,
+          "currency": "CNY",
+          "dataGb": 150,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "kexin-annual-60g",
+          "planName": "年费礼包 60GB/月",
+          "period": "year",
+          "price": 96,
+          "currency": "CNY",
+          "dataGb": 60,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        }
+      ],
+      "historicalAffiliateUrl": "https://everett7623.kosingaff.com/#/?code=MABPRm7J",
+      "historicalPromoCode": "kkk333",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "sujie",
+      "slug": "sujie",
+      "rank": 18,
+      "name": "速界",
+      "launchedYear": 2024,
+      "lineTypeRaw": "IEPL",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 15,
+      "plansSummary": "体验月付15元50GB；极速版25元150GB；年付90元/年（70GB/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 3,
+      "plans": [
+        {
+          "planId": "sujie-monthly-50g",
+          "planName": "体验月付 50GB",
+          "period": "month",
+          "price": 15,
+          "currency": "CNY",
+          "dataGb": 50,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "sujie-monthly-150g",
+          "planName": "极速版 150GB",
+          "period": "month",
+          "price": 25,
+          "currency": "CNY",
+          "dataGb": 150,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "sujie-annual-70g",
+          "planName": "年付 70GB/月",
+          "period": "year",
+          "price": 90,
+          "currency": "CNY",
+          "dataGb": 70,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        }
+      ],
+      "historicalAffiliateUrl": "https://pygllc.speedworldaff.cc/#/code=f3fRpBfX",
+      "historicalPromoCode": "sss1111",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "bianyuan",
+      "slug": "bianyuan",
+      "rank": 19,
+      "name": "边缘节点",
+      "launchedYear": 2027,
+      "lineTypeRaw": "IPLC",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 15,
+      "plansSummary": "限时月付15元50GB；标准22元120GB；年付98元/年（45GB/月）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 3,
+      "plans": [
+        {
+          "planId": "bianyuan-monthly-50g",
+          "planName": "限时月付 50GB",
+          "period": "month",
+          "price": 15,
+          "currency": "CNY",
+          "dataGb": 50,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": ""
+        },
+        {
+          "planId": "bianyuan-monthly-120g",
+          "planName": "标准 120GB",
+          "period": "month",
+          "price": 22,
+          "currency": "CNY",
+          "dataGb": 120,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        },
+        {
+          "planId": "bianyuan-annual-45g",
+          "planName": "年付 45GB/月",
+          "period": "year",
+          "price": 98,
+          "currency": "CNY",
+          "dataGb": 45,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": ""
+        }
+      ],
+      "historicalAffiliateUrl": "https://wep.edgenovaaff.com/#/?code=nr2kdl68",
+      "historicalPromoCode": "xk808",
+      "latestAffOverrideUrl": null,
+      "affComparisonNote": "本次补充指令未单独更新，待核对负责人完整24条最新AFF源",
+      "dataUpdatedAt": "2027-01-01"
+    },
+    {
+      "id": "kuaili",
+      "slug": "kuaili",
+      "rank": 20,
+      "name": "快狸",
+      "launchedYear": 2027,
+      "lineTypeRaw": "IPLC/专线",
+      "lineCategory": "dedicated",
+      "protocols": [
+        "VLESS"
+      ],
+      "minMonthlyPrice": 15,
+      "plansSummary": "月付小包15元30~50GB；年付120元/年（折合10元/月 30~50GB）",
+      "deviceLimitType": "以官网实时并发规则为准",
+      "clientSupport": "全平台主流客户端兼容",
+      "refundPolicy": "以官网售后与保障条例为准",
+      "planCount": 2,
+      "plans": [
+        {
+          "planId": "kuaili-monthly-30g",
+          "planName": "月付小包 30~50GB",
+          "period": "month",
+          "price": 15,
+          "currency": "CNY",
+          "dataGb": 30,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": true,
+          "note": "30~50GB"
+        },
+        {
+          "planId": "kuaili-annual-30g",
+          "planName": "年付 30~50GB/月",
+          "period": "year",
+          "price": 120,
+          "currency": "CNY",
+          "dataGb": 30,
+          "dataPeriod": "monthly_reset",
+          "isPrimaryMonthly": false,
+          "note": "折合10元/月 30~50GB"
+        }
+      ],
+      "historicalAffiliateUrl": "https://fanxiaobin.kuailiaff.com/#/?code=MOD3Jbg2",
+      "historicalPromoCode": null,
+      "latestAffOverrideUrl": "https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F",
+      "affComparisonNote": "与负责人最新提供链接存在差异（最新链接优先级最高，严禁用旧链接覆盖）",
+      "dataUpdatedAt": "2027-01-01"
+    }
+  ],
+  "missingMaterials": [
+    "独立实测测速/延迟/稳定性字段（speedTest、stability、latency、testDate、testSource、testMethod），旧博客仅含基于规则参数的启发式评分",
+    "流媒体解锁与 AI 兼容性实测记录（streamingSupport、aiCompatibility）及隐私信息核验字段",
+    "品牌官网非推广直连域名（website）与品牌独立 Logo（logo）",
+    "明确国家/地区节点覆盖列表（supportedRegions）与具体设备并发数（旧库统一标为“以官网实时并发规则为准”）",
+    "闪跃（shanyue）具体定价与套餐档位（旧库为官网实时弹性机制，plans.json 中无对应套餐记录）",
+    "套餐级独立 originalPrice / currentPrice / purchaseUrl / source / verifiedAt 字段及季付（quarter）档位",
+    "完整 24 条最新 AFF 原始记录与 23 家去重候选品牌（旧库仅含原定 20 家历史 AFF，不含鲲鹏加速及极连云重复记录等）",
+    "302 跳转接口配置与订单/佣金统计字段（clickId、orderId、orderStatus、confirmedCommission、settlementStatus）"
+  ],
+  "oldVsNewDiff": {
+    "oldBlog": {
+      "path": "D:\\公司赞助\\2027jichangsys.blog",
+      "siteName": "2027机场实验室",
+      "domain": "2027jichangsys.blog",
+      "officialBrandsCount": 20,
+      "uniqueBrandIdsCount": 20,
+      "plansCount": 57,
+      "periodBreakdown": {
+        "month": 34,
+        "year": 17,
+        "one_time": 6
+      },
+      "brandsWithoutStructuredPlans": [
+        "闪跃 (shanyue)"
+      ],
+      "pagesInventory": [
+        "首页 (/)",
+        "排行榜 (/ranking/, /tier-list/)",
+        "品牌数据库与横向对比 (/providers/, /database/, /compare/, /reviews/[slug]/)",
+        "技术指南与排障 (/guides/, /clients/, /issues/, /recommend/)",
+        "搜索与订阅 (/search/, /sitemap.xml, /feed.xml, /robots.txt)"
+      ],
+      "articlesCount": {
+        "posts": 6,
+        "tutorials": 6,
+        "clients": 6,
+        "issues": 6,
+        "topics": 8
+      },
+      "rankingRuleSource": "src/lib/lab-store.ts & src/lib/lab-ranking.ts"
+    },
+    "newBlog": {
+      "path": "D:\\公司赞助\\2027tizishangwang",
+      "siteName": "环球梯",
+      "domain": "未配置（正式域名待定）",
+      "officialBrandsCount": 0,
+      "plansCount": 0,
+      "standaloneGovernancePages": [
+        "/",
+        "/about/",
+        "/contact/",
+        "/disclaimer/",
+        "/privacy/",
+        "/disclosure/"
+      ],
+      "seoEndpoints": [
+        "/sitemap.xml",
+        "/robots.txt"
+      ],
+      "designSystem": "全局 CSS Variables（#F7F8F5 / #FFFFFF / #183B35 / #C56A3D / #25312C）"
+    }
+  }
+}

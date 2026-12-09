@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 07-D 域名与品牌配置验收报告 - 2027梯子上网</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 20px; font-weight: 700; color: #183B35; }
+    .table-wrap { overflow-x: auto; border: 1px solid #E4E9E3; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
+    th { background: #F0F3EE; text-align: left; padding: 10px 12px; border-bottom: 1px solid #E4E9E3; }
+    td { padding: 10px 12px; border-bottom: 1px solid #E4E9E3; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 07-D：域名（2027tizishangwang.blog）与品牌名称（2027梯子上网）配置验收报告</h1>
+      <div class="stats">
+        <div class="stat"><div>博客名称</div><div class="num">2027梯子上网</div></div>
+        <div class="stat"><div>正式域名</div><div class="num" style="font-size:15px;">https://2027tizishangwang.blog</div></div>
+        <div class="stat"><div>Canonical 通过</div><div class="num">28 / 28</div></div>
+        <div class="stat"><div>OG og:url &amp; site_name</div><div class="num">28 / 28</div></div>
+        <div class="stat"><div>Sitemap 域名一致</div><div class="num">28 / 28</div></div>
+        <div class="stat"><div>302 跳转复核</div><div class="num">20 / 20</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cloudflare DNS 与 HTTPS 实时检查状态</h2>
+      <ul>
+        <li><strong>DNS 解析现状</strong>：本机 <code>Resolve-DnsName 2027tizishangwang.blog</code> 返回本地代理 Fake-IP 段（<code>198.18.0.142</code> / <code>2001:2::86</code>），尚未解析至 Cloudflare 正式边缘节点 IP。</li>
+        <li><strong>HTTPS 握手现状</strong>：访问 <code>https://2027tizishangwang.blog/</code> 连接被关闭，<strong>尚未完成 Cloudflare Pages 自定义域名绑定与 SSL 签发</strong>（暂未上线）。</li>
+        <li><strong>待操作步骤</strong>：在 Cloudflare Pages 项目 → Custom domains 添加 <code>2027tizishangwang.blog</code>（及按需配置 <code>www.2027tizishangwang.blog</code> 重定向），在 Cloudflare DNS 自动写入 CNAME 并启用 Proxied（橙云）及 SSL/TLS Full (strict)。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>全站 28 页 SEO Canonical / Open Graph / Sitemap 核验</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>路由</th><th>页面 Title</th><th>Canonical</th><th>og:url &amp; og:site_name</th><th>Sitemap</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>/</code></td>
+            <td>2027梯子上网 - 专业网络技术与机场品牌评测博客</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/ranking/</code></td>
+            <td>机场排行榜 - 20家品牌参数与真实套餐汇总 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/compare/</code></td>
+            <td>机场套餐横向对比 - 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/about/</code></td>
+            <td>关于本站 - 网络技术与机场品牌评测媒体定位 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/contact/</code></td>
+            <td>联系本站 - 商务合作、内容纠错与资料更新 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/disclaimer/</code></td>
+            <td>免责声明 - 信息参考与合规使用说明 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/privacy/</code></td>
+            <td>隐私政策 - 访问日志、Cookie 与数据保护说明 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/disclosure/</code></td>
+            <td>商业推广披露 - 客观参数与推广佣金分离原则 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/huanqiuti/</code></td>
+            <td>环球梯档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/dalaoyun/</code></td>
+            <td>大佬云档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/yunjixiexian/</code></td>
+            <td>云界线档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/shenxingjiasu/</code></td>
+            <td>神行加速档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/liulianyuan/</code></td>
+            <td>榴莲云档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/shandianshu/</code></td>
+            <td>闪电鼠档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/jilian/</code></td>
+            <td>极连云档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/guangsuyun/</code></td>
+            <td>光速云档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/yinxingren/</code></td>
+            <td>隐形人档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/feiv/</code></td>
+            <td>飞V档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/shanyue/</code></td>
+            <td>闪跃档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/lingdongyun/</code></td>
+            <td>灵动云档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/tiziyun/</code></td>
+            <td>梯子云档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/muguangjiasu/</code></td>
+            <td>暮光加速档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/langwang/</code></td>
+            <td>浪网档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/guangnianti/</code></td>
+            <td>光年梯档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/kexin/</code></td>
+            <td>可信云档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/sujie/</code></td>
+            <td>速界档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/bianyuan/</code></td>
+            <td>边缘节点档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+<tr>
+            <td><code>/brands/kuaili/</code></td>
+            <td>快狸档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网</td>
+            <td>通过</td>
+            <td>通过</td>
+            <td>已收录</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</body>
+</html>

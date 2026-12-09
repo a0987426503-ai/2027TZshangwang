@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const pageTitle = '免责声明 - 信息参考与合规使用说明 | 2027梯子上网';
+const pageDescription =
+  '阅读 2027梯子上网 免责声明：明确本站技术文章与评测信息仅供参考、用户须遵守所在地法律法规、自主评估第三方服务并由其运营方承担相应责任。';
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/disclaimer/">
+  <SiteHeader />
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '免责声明' }]} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <article class="gt-prose">
+        <span class="gt-eyebrow">Legal · 免责声明</span>
+        <h1 class="mt-2">免责声明</h1>
+        <p class="gt-lead">
+          在浏览或参考 2027梯子上网 提供的任何技术文档、配置教程或品牌评测内容前，请仔细阅读以下声明条款。
+        </p>
+
+        <h2>1. 网站内容仅供信息参考</h2>
+        <p>
+          2027梯子上网所发布的网络协议解析、客户端使用说明、品牌参数整理与评测信息均仅用于技术科普与一般性信息参考，不构成任何形式的采购建议、服务可用性承诺或法律意见。
+        </p>
+
+        <h2>2. 遵守当地法律法规</h2>
+        <p>
+          任何网络工具与网络服务的使用，均须严格遵守使用者所在国家或地区的现行法律法规与网络管理规定。读者应自行确认自身使用场景的合法性与合规性，不得将本站介绍的任何技术知识用于违法违规用途。
+        </p>
+
+        <h2>3. 自行判断第三方服务适用性</h2>
+        <p>
+          不同网络运营商环境、终端设备与业务需求差异较大。读者在决定访问、注册或购买任何第三方网络服务前，应结合自身实际情况进行独立判断与风险评估，审慎阅读第三方服务条款。
+        </p>
+
+        <h2>4. 第三方服务由其运营方负责</h2>
+        <p>
+          本站可能涉及对第三方机场品牌或工具软件的客观介绍与跳转入口。所有第三方服务的稳定性、价格调整、服务变更、售后处理、数据安全及运营合规性均由各自运营方独立承担全部责任，与 2027梯子上网 无涉。
+        </p>
+
+        <h2>5. 不对未经核实的信息作保证</h2>
+        <p>
+          尽管本站力求所整理信息的准确性与及时性，但由于外部网络环境及服务商政策可能随时变化，2027梯子上网不对页面信息的绝对完整性、实时性或特定用途适用性作明示或暗示保证，亦不对尚未完成核验的第三方宣传内容作背书。
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/" class="gt-btn gt-btn-primary">返回首页</a>
+          <a href="/privacy/" class="gt-btn gt-btn-secondary">查看隐私政策</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

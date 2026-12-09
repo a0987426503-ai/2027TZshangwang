@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const pageTitle = '商业推广披露 - 客观参数与推广佣金分离原则 | 2027梯子上网';
+const pageDescription =
+  '2027梯子上网商业推广披露准则：严格区分普通品牌介绍、编辑独立测评、推广链接、已确认推广成交与实际佣金收入，坚持点击量不等于订单或收入。';
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/disclosure/">
+  <SiteHeader />
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '商业推广披露' }]} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <article class="gt-prose">
+        <span class="gt-eyebrow">Transparency · 商业推广披露</span>
+        <h1 class="mt-2">商业推广披露</h1>
+        <p class="gt-lead">
+          为维护评测信息的独立性与可信度，2027梯子上网在站点建设初期即确立明确的商业披露规范，严格区分内容判断、客观记录与商业推广口径。
+        </p>
+
+        <div class="gt-callout gt-callout-accent my-6">
+          <div class="gt-callout-title">核心原则：点击量不等于订单量或佣金收入</div>
+          <p class="text-sm text-[var(--gt-text-muted)]">
+            推广链接点击不等于佣金收入。只有用户通过推广链接进入对应机场，并完成符合推广计划规则的有效购买，经过确认后，才可以记录为有效推广订单及佣金；本站严格禁止将点击量写成订单量或收入。
+          </p>
+        </div>
+
+        <h2>严格区分五类核心概念</h2>
+        <p>在本站后续所有品牌介绍、评测文章与后台数据统计中，以下五类概念将保持清晰边界，互不混淆：</p>
+        <ul>
+          <li>
+            <strong>普通品牌介绍</strong>：仅基于品牌公开信息整理的客观建档内容，记录支持协议、覆盖地区、入口方式等基础参数，不代表合作关系，也不作为推荐背书。
+          </li>
+          <li>
+            <strong>编辑独立测评</strong>：编辑依据统一测试口径与实测观察形成的独立分析结论。测评中的客观参数记录不受任何商业合作影响；若品牌存在已知局限或风险，将在评测中如实指出。
+          </li>
+          <li>
+            <strong>推广链接</strong>：带有合作渠道追踪标识的外链入口，仅用于标识用户访问来源。用户点击推广链接本身仅产生访问跳转行为，不代表购买，也不产生任何佣金收益。
+          </li>
+          <li>
+            <strong>已确认的推广成交</strong>：指用户通过本站推广链接进入对应服务商后，依据其推广计划规则完成合规下单支付、度过退款/风控核验周期并经服务商系统明确结算确认的有效订单记录。
+          </li>
+          <li>
+            <strong>实际佣金收入</strong>：仅指对应「已确认的推广成交」按照既定返佣比例实际结算到账的收益金额；未确认订单、退款订单及单纯的链接点击量均不计入实际佣金收入。
+          </li>
+        </ul>
+
+        <h2>站内标注规范</h2>
+        <p>
+          当未来接入品牌数据库与详情页时，凡页面中包含商业推广链接或存在品牌合作关系的条目，均会在明显位置提供清晰标注，确保读者在阅读测评与点击外部链接前充分知情。
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/" class="gt-btn gt-btn-primary">返回首页</a>
+          <a href="/#methodology" class="gt-btn gt-btn-secondary">查看首页测评方法</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

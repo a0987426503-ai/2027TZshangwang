@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 07-C 套餐横向对比系统验收报告 - 环球梯</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 22px; font-weight: 700; color: #183B35; }
+    ul { padding-left: 20px; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 07-C：20 家机场套餐横向对比系统验收报告</h1>
+      <p>页面路径：<code>/compare/</code> ｜ HTTP 状态：<strong>200</strong> ｜ 标题：<code>机场套餐横向对比 - 环球梯</code></p>
+      <div class="stats">
+        <div class="stat"><div>品牌勾选数</div><div class="num">20 家</div></div>
+        <div class="stat"><div>最多同时对比上限</div><div class="num">4 / 4 家</div></div>
+        <div class="stat"><div>月付 / 年付 / 一次性</div><div class="num">34 / 17 / 6</div></div>
+        <div class="stat"><div>全量展示行数</div><div class="num">58（57+1）</div></div>
+        <div class="stat"><div>AFF 链接匹配</div><div class="num">全部通过</div></div>
+        <div class="stat"><div>桌面/平板/手机溢出</div><div class="num">零溢出</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>交互与数据准确性验收明细</h2>
+      <ul>
+        <li>尝试勾选第 5 家品牌后仍保持 <code>4</code> 家，且正确触发上限提示（<code>max4WarningShown: true</code>）。</li>
+        <li>全部 20 家展示时包含全部 57 条结构化套餐与 1 条「闪跃」待验证记录（<code>allRowsCount: 58</code>）。</li>
+        <li>按周期筛选：月付 <code>34</code> 条、年付 <code>17</code> 条、一次性套餐 <code>6</code> 条（57 = 34 + 17 + 6）。</li>
+        <li>价格升序（<code>isAsc: true</code>）与降序（<code>isDesc: true</code>）排序正常，且未虚构每 GB 单价（<code>noFakePerGb: true</code>）。</li>
+        <li>闪跃单品牌筛选正确展示「暂无结构化套餐（待验证）」（<code>shanyuePendingOk: true</code>）。</li>
+        <li>768px 平板端 7 项导航单行适配正常（<code>headerH: 65px</code>），390px 手机端使用单套餐卡片展示（<code>docScrollWidth: 390px</code>，无横向溢出）。</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

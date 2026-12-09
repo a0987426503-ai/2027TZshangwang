@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>TASK 06-B 新旧 AFF 差异审计报告 - 环球梯</title><style>
+  body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+  h1, h2 { color: #16231E; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+  .stat .num { font-size: 22px; font-weight: 700; color: #183B35; }
+  .table-wrap { overflow-x: auto; border: 1px solid #E4E9E3; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; min-width: 1040px; font-size: 13px; }
+  th { background: #F0F3EE; text-align: left; padding: 10px 12px; border-bottom: 1px solid #E4E9E3; white-space: nowrap; }
+  td { padding: 10px 12px; border-bottom: 1px solid #E4E9E3; vertical-align: top; }
+  code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; word-break: break-all; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge-ok { background: #E9F2EF; color: #183B35; }
+  .badge-diff { background: #FDF0E8; color: #C56A3D; }
+</style></head>
+<body><div class="wrap">
+  <div class="card">
+    <h1>TASK 06-B：新旧 AFF 差异与候选品牌隔离报告</h1>
+    <p>对比旧博客 <code>D:\公司赞助\2027jichangsys.blog\src\data\brands.json</code> 与最新 <code>aff-source.txt</code> 24 条记录。</p>
+  </div>
+  <div class="card">
+    <h2>一、20 家正式品牌新旧 AFF 与优惠码差异</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>品牌</th><th>差异类型</th><th>旧 URL</th><th>最新 URL</th><th>旧优惠码 → 最新优惠码</th></tr></thead>
+      <tbody><tr><td><strong>环球梯</strong> (<code>huanqiuti</code>)</td><td><span class="badge badge-ok">URL与优惠码均一致</span></td><td><code>https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0</code></td><td><code>https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0</code></td><td><code>HQ66</code> → <code>HQ66</code></td></tr>
+<tr><td><strong>大佬云</strong> (<code>dalaoyun</code>)</td><td><span class="badge badge-diff">优惠码变更</span></td><td><code>https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa</code></td><td><code>https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa</code></td><td><code>dly888</code> → <code>dly88</code></td></tr>
+<tr><td><strong>云界线</strong> (<code>yunjixiexian</code>)</td><td><span class="badge badge-diff">URL变更</span></td><td><code>https://pp01.yunjixiexianaft.com/#/?code=6Y9vSMcc</code></td><td><code>https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc</code></td><td><code>yjx888</code> → <code>yjx888</code></td></tr>
+<tr><td><strong>神行加速</strong> (<code>shenxingjiasu</code>)</td><td><span class="badge badge-diff">URL与优惠码均变更</span></td><td><code>https://pps123.shenxingaff.com/#/?code=6tQ7zHuC</code></td><td><code>https://pps123.shenxingaff.com/#/?code=6tQ7zHUc</code></td><td><code>xs0077</code> → <code>sx0077</code></td></tr>
+<tr><td><strong>榴莲云</strong> (<code>liulianyuan</code>)</td><td><span class="badge badge-diff">URL变更</span></td><td><code>https://123pp01.liulianyunaft.com/#/?code=MsZP3u7G</code></td><td><code>https://pps123.liulianyunaff.com/#/?code=MsZP3u7G</code></td><td><code>ll88</code> → <code>ll88</code></td></tr>
+<tr><td><strong>闪电鼠</strong> (<code>shandianshu</code>)</td><td><span class="badge badge-diff">优惠码变更</span></td><td><code>https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB</code></td><td><code>https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB</code></td><td><code>sd88</code> → <code>sds88</code></td></tr>
+<tr><td><strong>极连云</strong> (<code>jilian</code>)</td><td><span class="badge badge-diff">URL与优惠码均变更</span></td><td><code>https://guangs.jlyvipaff.com/#/?code=VM1rKGUu</code></td><td><code>https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO</code></td><td><code>ji8888</code> → <code>JLY888</code></td></tr>
+<tr><td><strong>光速云</strong> (<code>guangsuyun</code>)</td><td><span class="badge badge-ok">URL与优惠码均一致</span></td><td><code>https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90</code></td><td><code>https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90</code></td><td><code>无</code> → <code>null</code></td></tr>
+<tr><td><strong>隐形人</strong> (<code>yinxingren</code>)</td><td><span class="badge badge-diff">优惠码变更</span></td><td><code>https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7</code></td><td><code>https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7</code></td><td><code>yxr888</code> → <code>null</code></td></tr>
+<tr><td><strong>飞V</strong> (<code>feiv</code>)</td><td><span class="badge badge-diff">优惠码变更</span></td><td><code>https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB</code></td><td><code>https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB</code></td><td><code>fv88</code> → <code>null</code></td></tr>
+<tr><td><strong>闪跃</strong> (<code>shanyue</code>)</td><td><span class="badge badge-ok">URL与优惠码均一致</span></td><td><code>https://7k7k.flapro.lol/#/?code=bXTk7wDp</code></td><td><code>https://7k7k.flapro.lol/#/?code=bXTk7wDp</code></td><td><code>无</code> → <code>null</code></td></tr>
+<tr><td><strong>灵动云</strong> (<code>lingdongyun</code>)</td><td><span class="badge badge-diff">优惠码变更</span></td><td><code>https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH</code></td><td><code>https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH</code></td><td><code>ld888</code> → <code>null</code></td></tr>
+<tr><td><strong>梯子云</strong> (<code>tiziyun</code>)</td><td><span class="badge badge-diff">优惠码变更</span></td><td><code>https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB</code></td><td><code>https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB</code></td><td><code>tzy888</code> → <code>null</code></td></tr>
+<tr><td><strong>暮光加速</strong> (<code>muguangjiasu</code>)</td><td><span class="badge badge-diff">优惠码变更</span></td><td><code>https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV</code></td><td><code>https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV</code></td><td><code>mm88</code> → <code>null</code></td></tr>
+<tr><td><strong>浪网</strong> (<code>langwang</code>)</td><td><span class="badge badge-diff">优惠码变更</span></td><td><code>https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH</code></td><td><code>https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH</code></td><td><code>lw888</code> → <code>null</code></td></tr>
+<tr><td><strong>光年梯</strong> (<code>guangnianti</code>)</td><td><span class="badge badge-ok">URL与优惠码均一致</span></td><td><code>https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO</code></td><td><code>https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO</code></td><td><code>GNT80</code> → <code>GNT80</code></td></tr>
+<tr><td><strong>可信云</strong> (<code>kexin</code>)</td><td><span class="badge badge-diff">URL与优惠码均变更</span></td><td><code>https://everett7623.kosingaff.com/#/?code=MABPRm7J</code></td><td><code>https://everett7623.kosingaff.com/#/?code=sFKkfEYs</code></td><td><code>kkk333</code> → <code>kxy80</code></td></tr>
+<tr><td><strong>速界</strong> (<code>sujie</code>)</td><td><span class="badge badge-diff">URL与优惠码均变更</span></td><td><code>https://pygllc.speedworldaff.cc/#/code=f3fRpBfX</code></td><td><code>https://pygllc.speedworldaff.cc/#/?code=kcoensXG</code></td><td><code>sss1111</code> → <code>sujie888</code></td></tr>
+<tr><td><strong>边缘节点</strong> (<code>bianyuan</code>)</td><td><span class="badge badge-diff">URL变更</span></td><td><code>https://wep.edgenovaaff.com/#/?code=nr2kdl68</code></td><td><code>https://wep.edgenovaaff.com/#/?code=mLLL6h6F</code></td><td><code>xk808</code> → <code>xk808</code></td></tr>
+<tr><td><strong>快狸</strong> (<code>kuaili</code>)</td><td><span class="badge badge-diff">URL与优惠码均变更</span></td><td><code>https://fanxiaobin.kuailiaff.com/#/?code=MOD3Jbg2</code></td><td><code>https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F</code></td><td><code>无</code> → <code>kl888</code></td></tr></tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h2>二、极连云重复记录与 3 家额外候选品牌</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>原始序号</th><th>原始名称</th><th>归属分类</th><th>原始 URL</th><th>affiliateCode</th><th>discountCode</th></tr></thead>
+      <tbody><tr><td>#07</td><td>极连云</td><td>重复正式记录（主记录 #7）</td><td><code>https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO</code></td><td><code>jwCMOvQO</code></td><td><code>JLY888</code></td></tr>
+<tr><td>#15</td><td>极连云（重复原始记录）</td><td>重复正式记录（主记录 #7）</td><td><code>https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO</code></td><td><code>jwCMOvQO</code></td><td><code>JLY888</code></td></tr>
+<tr><td>#12</td><td>云图机场</td><td>候选品牌（未入正式20家）</td><td><code>https://super.ytjcok.org/#/register?code=poKwFVtv</code></td><td><code>poKwFVtv</code></td><td><code>null</code></td></tr>
+<tr><td>#13</td><td>鲲鹏加速</td><td>候选品牌（未入正式20家）</td><td><code>https://kunpengjiasu.com/#/register?code=WPugVZUe</code></td><td><code>WPugVZUe</code></td><td><code>null</code></td></tr>
+<tr><td>#14</td><td>瞬云</td><td>候选品牌（未入正式20家）</td><td><code>https://ddd.jichang.best/#/register?code=nldUZaYc</code></td><td><code>nldUZaYc</code></td><td><code>null</code></td></tr></tbody>
+    </table></div>
+  </div>
+</div></body></html>

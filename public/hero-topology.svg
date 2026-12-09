@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none">
+  <rect width="520" height="340" rx="14" fill="#FFFFFF" stroke="#E4E9E3" />
+  <path d="M0 52H520" stroke="#E4E9E3" />
+  <circle cx="24" cy="26" r="5" fill="#183B35" />
+  <circle cx="42" cy="26" r="5" fill="#C56A3D" />
+  <circle cx="60" cy="26" r="5" fill="#CFD7CE" />
+  <rect x="356" y="17" width="140" height="18" rx="9" fill="#F0F3EE" />
+
+  <g opacity="0.55">
+    <path d="M40 100H480M40 170H480M40 240H480" stroke="#E4E9E3" stroke-dasharray="4 4" />
+    <path d="M140 76V296M260 76V296M380 76V296" stroke="#E4E9E3" stroke-dasharray="4 4" />
+  </g>
+
+  <rect x="40" y="138" width="112" height="64" rx="10" fill="#F7F8F5" stroke="#183B35" stroke-width="1.5" />
+  <rect x="56" y="156" width="54" height="8" rx="4" fill="#183B35" />
+  <rect x="56" y="172" width="80" height="7" rx="3.5" fill="#6B7C73" opacity="0.55" />
+
+  <rect x="204" y="94" width="112" height="58" rx="10" fill="#FFFFFF" stroke="#CFD7CE" stroke-width="1.5" />
+  <rect x="220" y="111" width="60" height="8" rx="4" fill="#183B35" />
+  <rect x="220" y="126" width="76" height="6" rx="3" fill="#6B7C73" opacity="0.55" />
+
+  <rect x="204" y="188" width="112" height="58" rx="10" fill="#FDF8F5" stroke="#C56A3D" stroke-width="1.5" />
+  <rect x="220" y="205" width="64" height="8" rx="4" fill="#C56A3D" />
+  <rect x="220" y="220" width="76" height="6" rx="3" fill="#6B7C73" opacity="0.55" />
+
+  <rect x="368" y="138" width="112" height="64" rx="10" fill="#183B35" />
+  <rect x="384" y="156" width="58" height="8" rx="4" fill="#FFFFFF" />
+  <rect x="384" y="172" width="78" height="7" rx="3.5" fill="#E4E9E3" opacity="0.7" />
+
+  <path d="M152 170C178 170 178 123 204 123" stroke="#183B35" stroke-width="1.75" />
+  <path d="M152 170C178 170 178 217 204 217" stroke="#C56A3D" stroke-width="1.75" />
+  <path d="M316 123C342 123 342 170 368 170" stroke="#183B35" stroke-width="1.75" />
+  <path d="M316 217C342 217 342 170 368 170" stroke="#C56A3D" stroke-width="1.75" />
+
+  <rect x="40" y="276" width="180" height="32" rx="6" fill="#F0F3EE" />
+  <rect x="54" y="288" width="96" height="8" rx="4" fill="#6B7C73" opacity="0.6" />
+  <rect x="236" y="276" width="244" height="32" rx="6" fill="#F0F3EE" />
+  <rect x="250" y="288" width="144" height="8" rx="4" fill="#183B35" opacity="0.65" />
+</svg>

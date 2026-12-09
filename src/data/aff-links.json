@@ -1,0 +1,370 @@
+{
+  "sourceVersion": "latest-confirmed-24",
+  "importedAt": "2026-12-09T10:56:48.969Z",
+  "officialBrandsCount": 20,
+  "candidateBrandsCount": 3,
+  "officialBrandsAff": [
+    {
+      "brandId": "huanqiuti",
+      "brandName": "环球梯",
+      "affiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+      "affiliateCode": "j5VBUvw0",
+      "discountCode": "HQ66",
+      "rawRecordIndex": 1,
+      "allRawRecordIndices": [
+        1
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+      "historicalPromoCode": "HQ66",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "dalaoyun",
+      "brandName": "大佬云",
+      "affiliateUrl": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa",
+      "affiliateCode": "Iz1GlCVa",
+      "discountCode": "dly88",
+      "rawRecordIndex": 2,
+      "allRawRecordIndices": [
+        2
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa",
+      "historicalPromoCode": "dly888",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "yunjixiexian",
+      "brandName": "云界线",
+      "affiliateUrl": "https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc",
+      "affiliateCode": "6Y9vSMcc",
+      "discountCode": "yjx888",
+      "rawRecordIndex": 3,
+      "allRawRecordIndices": [
+        3
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://pp01.yunjixiexianaft.com/#/?code=6Y9vSMcc",
+      "historicalPromoCode": "yjx888",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "shenxingjiasu",
+      "brandName": "神行加速",
+      "affiliateUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHUc",
+      "affiliateCode": "6tQ7zHUc",
+      "discountCode": "sx0077",
+      "rawRecordIndex": 4,
+      "allRawRecordIndices": [
+        4
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHuC",
+      "historicalPromoCode": "xs0077",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "liulianyuan",
+      "brandName": "榴莲云",
+      "affiliateUrl": "https://pps123.liulianyunaff.com/#/?code=MsZP3u7G",
+      "affiliateCode": "MsZP3u7G",
+      "discountCode": "ll88",
+      "rawRecordIndex": 5,
+      "allRawRecordIndices": [
+        5
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://123pp01.liulianyunaft.com/#/?code=MsZP3u7G",
+      "historicalPromoCode": "ll88",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "shandianshu",
+      "brandName": "闪电鼠",
+      "affiliateUrl": "https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB",
+      "affiliateCode": "QbLF8tjB",
+      "discountCode": "sds88",
+      "rawRecordIndex": 6,
+      "allRawRecordIndices": [
+        6
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB",
+      "historicalPromoCode": "sd88",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "jilian",
+      "brandName": "极连云",
+      "affiliateUrl": "https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO",
+      "affiliateCode": "jwCMOvQO",
+      "discountCode": "JLY888",
+      "rawRecordIndex": 7,
+      "allRawRecordIndices": [
+        7,
+        15
+      ],
+      "hasDuplicateRawRecord": true,
+      "historicalAffiliateUrl": "https://guangs.jlyvipaff.com/#/?code=VM1rKGUu",
+      "historicalPromoCode": "ji8888",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "guangsuyun",
+      "brandName": "光速云",
+      "affiliateUrl": "https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90",
+      "affiliateCode": "E0h6nk90",
+      "discountCode": null,
+      "rawRecordIndex": 17,
+      "allRawRecordIndices": [
+        17
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90",
+      "historicalPromoCode": null,
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "yinxingren",
+      "brandName": "隐形人",
+      "affiliateUrl": "https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7",
+      "affiliateCode": "eoNgb3g7",
+      "discountCode": null,
+      "rawRecordIndex": 18,
+      "allRawRecordIndices": [
+        18
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7",
+      "historicalPromoCode": "yxr888",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "feiv",
+      "brandName": "飞V",
+      "affiliateUrl": "https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB",
+      "affiliateCode": "gpjPGyNB",
+      "discountCode": null,
+      "rawRecordIndex": 19,
+      "allRawRecordIndices": [
+        19
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB",
+      "historicalPromoCode": "fv88",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "shanyue",
+      "brandName": "闪跃",
+      "affiliateUrl": "https://7k7k.flapro.lol/#/?code=bXTk7wDp",
+      "affiliateCode": "bXTk7wDp",
+      "discountCode": null,
+      "rawRecordIndex": 20,
+      "allRawRecordIndices": [
+        20
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://7k7k.flapro.lol/#/?code=bXTk7wDp",
+      "historicalPromoCode": null,
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "lingdongyun",
+      "brandName": "灵动云",
+      "affiliateUrl": "https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH",
+      "affiliateCode": "RpGCuoDH",
+      "discountCode": null,
+      "rawRecordIndex": 21,
+      "allRawRecordIndices": [
+        21
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH",
+      "historicalPromoCode": "ld888",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "tiziyun",
+      "brandName": "梯子云",
+      "affiliateUrl": "https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB",
+      "affiliateCode": "Sp0UiVhB",
+      "discountCode": null,
+      "rawRecordIndex": 22,
+      "allRawRecordIndices": [
+        22
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB",
+      "historicalPromoCode": "tzy888",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "muguangjiasu",
+      "brandName": "暮光加速",
+      "affiliateUrl": "https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV",
+      "affiliateCode": "JSEqkYiV",
+      "discountCode": null,
+      "rawRecordIndex": 23,
+      "allRawRecordIndices": [
+        23
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV",
+      "historicalPromoCode": "mm88",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "langwang",
+      "brandName": "浪网",
+      "affiliateUrl": "https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH",
+      "affiliateCode": "eX0eW9FH",
+      "discountCode": null,
+      "rawRecordIndex": 24,
+      "allRawRecordIndices": [
+        24
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH",
+      "historicalPromoCode": "lw888",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "guangnianti",
+      "brandName": "光年梯",
+      "affiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO",
+      "affiliateCode": "PQhPFDhO",
+      "discountCode": "GNT80",
+      "rawRecordIndex": 16,
+      "allRawRecordIndices": [
+        16
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO",
+      "historicalPromoCode": "GNT80",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "kexin",
+      "brandName": "可信云",
+      "affiliateUrl": "https://everett7623.kosingaff.com/#/?code=sFKkfEYs",
+      "affiliateCode": "sFKkfEYs",
+      "discountCode": "kxy80",
+      "rawRecordIndex": 8,
+      "allRawRecordIndices": [
+        8
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://everett7623.kosingaff.com/#/?code=MABPRm7J",
+      "historicalPromoCode": "kkk333",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "sujie",
+      "brandName": "速界",
+      "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=kcoensXG",
+      "affiliateCode": "kcoensXG",
+      "discountCode": "sujie888",
+      "rawRecordIndex": 9,
+      "allRawRecordIndices": [
+        9
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://pygllc.speedworldaff.cc/#/code=f3fRpBfX",
+      "historicalPromoCode": "sss1111",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "bianyuan",
+      "brandName": "边缘节点",
+      "affiliateUrl": "https://wep.edgenovaaff.com/#/?code=mLLL6h6F",
+      "affiliateCode": "mLLL6h6F",
+      "discountCode": "xk808",
+      "rawRecordIndex": 11,
+      "allRawRecordIndices": [
+        11
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://wep.edgenovaaff.com/#/?code=nr2kdl68",
+      "historicalPromoCode": "xk808",
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    },
+    {
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "affiliateUrl": "https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F",
+      "affiliateCode": "e0cAmK7F",
+      "discountCode": "kl888",
+      "rawRecordIndex": 10,
+      "allRawRecordIndices": [
+        10
+      ],
+      "hasDuplicateRawRecord": false,
+      "historicalAffiliateUrl": "https://fanxiaobin.kuailiaff.com/#/?code=MOD3Jbg2",
+      "historicalPromoCode": null,
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z"
+    }
+  ],
+  "candidateBrandsAff": [
+    {
+      "candidateId": "cand-12",
+      "brandName": "云图机场",
+      "affiliateUrl": "https://super.ytjcok.org/#/register?code=poKwFVtv",
+      "affiliateCode": "poKwFVtv",
+      "discountCode": null,
+      "rawRecordIndex": 12,
+      "matchedOfficialBrandId": null,
+      "includedInOfficial20": false,
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z",
+      "status": "candidate_staging_only"
+    },
+    {
+      "candidateId": "cand-13",
+      "brandName": "鲲鹏加速",
+      "affiliateUrl": "https://kunpengjiasu.com/#/register?code=WPugVZUe",
+      "affiliateCode": "WPugVZUe",
+      "discountCode": null,
+      "rawRecordIndex": 13,
+      "matchedOfficialBrandId": null,
+      "includedInOfficial20": false,
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z",
+      "status": "candidate_staging_only"
+    },
+    {
+      "candidateId": "cand-14",
+      "brandName": "瞬云",
+      "affiliateUrl": "https://ddd.jichang.best/#/register?code=nldUZaYc",
+      "affiliateCode": "nldUZaYc",
+      "discountCode": null,
+      "rawRecordIndex": 14,
+      "matchedOfficialBrandId": null,
+      "includedInOfficial20": false,
+      "sourceVersion": "latest-confirmed-24",
+      "importedAt": "2026-12-09T10:56:48.969Z",
+      "status": "candidate_staging_only"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { affMapping, getPlansForBrand } from '../../lib/data-store';
+import { resolveRankedBrands } from '../../lib/ranking';
+import type { MigratedBrand, MigratedPlan } from '../../lib/data-store';
+
+export function getStaticPaths() {
+  const rankedBrands = resolveRankedBrands();
+  const affByBrandId = new Map(affMapping.officialBrandsAff.map((item) => [item.brandId, item]));
+
+  return rankedBrands.map((brand, index) => {
+    const aff = affByBrandId.get(brand.id);
+    const plans = getPlansForBrand(brand.id);
+    return {
+      params: { brandId: brand.id },
+      props: {
+        brand,
+        rankPosition: index + 1,
+        plans,
+        affiliateUrl: aff?.affiliateUrl ?? brand.affiliateUrl,
+        discountCode: aff ? aff.discountCode : brand.discountCode,
+      },
+    };
+  });
+}
+
+interface Props {
+  brand: MigratedBrand;
+  rankPosition: number;
+  plans: MigratedPlan[];
+  affiliateUrl: string;
+  discountCode: string | null;
+}
+
+const { brand, rankPosition, plans, affiliateUrl, discountCode } = Astro.props;
+
+const periodLabels: Record<string, string> = {
+  month: '月付套餐',
+  year: '年付套餐',
+  one_time: '一次性不限时套餐',
+};
+
+const dataPeriodLabels: Record<string, string> = {
+  monthly_reset: '每月重置',
+  lifetime_quota: '不限时总量',
+  annual_total: '年度总量',
+};
+
+const formatPeriod = (p: string) => periodLabels[p] ?? p;
+const formatDataPeriod = (dp: string) => dataPeriodLabels[dp] ?? dp;
+
+const monthlyPlans = plans.filter((p) => p.period === 'month');
+const annualPlans = plans.filter((p) => p.period === 'year');
+const oneTimePlans = plans.filter((p) => p.period === 'one_time');
+const planGroups = [
+  { key: 'month', title: '月付套餐', items: monthlyPlans },
+  { key: 'year', title: '年付套餐', items: annualPlans },
+  { key: 'one_time', title: '一次性不限时套餐', items: oneTimePlans },
+].filter((g) => g.items.length > 0);
+
+const pageTitle = `${brand.name}档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网`;
+const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料、${plans.length > 0 ? `${plans.length} 个` : ''}真实套餐价格与周期、最新优惠码与官方推广入口，以及待验证测评状态说明。`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath={`/brands/${brand.id}/`}
+  ogType="article"
+>
+  <SiteHeader />
+  <Breadcrumbs
+    items={[
+      { label: '首页', href: '/' },
+      { label: '机场排行榜', href: '/ranking/' },
+      { label: brand.name },
+    ]}
+  />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <!-- 顶部品牌档案头 -->
+      <section class="gt-card">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class:list={['gt-rank', rankPosition <= 3 && 'gt-rank-top']}>
+                #{rankPosition}
+              </span>
+              <span class="gt-badge gt-badge-neutral">档案 ID：{brand.id}</span>
+              <span class="gt-badge gt-badge-primary">收录年份：{brand.launched_year} 年</span>
+            </div>
+
+            <h1 class="mt-3 break-words">{brand.name}</h1>
+            <p class="mt-3 text-base leading-relaxed text-[var(--gt-text)]">
+              {brand.highlight_summary}
+            </p>
+          </div>
+
+          <aside class="w-full shrink-0 rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)] p-4 lg:w-[340px]">
+            <div class="text-xs font-semibold tracking-wide text-[var(--gt-text-muted)] uppercase">
+              最新官方推广入口与优惠码
+            </div>
+
+            <div class="mt-3 space-y-2 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[var(--gt-text-muted)]">最新优惠码</span>
+                {discountCode ? (
+                  <code class="rounded border border-[var(--gt-border)] bg-white px-2.5 py-0.5 font-mono text-sm font-bold text-[var(--gt-accent)]">
+                    {discountCode}
+                  </code>
+                ) : (
+                  <span class="text-xs font-medium text-[var(--gt-text-muted)]">未提供优惠码</span>
+                )}
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[var(--gt-text-muted)]">月付参考起步</span>
+                <span class="font-semibold text-[var(--gt-heading)]">
+                  {brand.min_monthly_price > 0 ? `¥${brand.min_monthly_price} / 月起` : '待验证（官网实时）'}
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-col gap-2.5">
+              <a
+                href={`/go/${brand.id}/`}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="gt-btn gt-btn-accent min-h-[44px] w-full"
+              >
+                前往 {brand.name} 官方推广入口
+              </a>
+              <a href="/ranking/" class="gt-btn gt-btn-secondary min-h-[44px] w-full">
+                返回机场排行榜
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="gt-callout gt-callout-accent mt-6">
+          <div class="gt-callout-title">推广关系披露</div>
+          <p class="text-xs leading-relaxed text-[var(--gt-text-muted)] sm:text-sm">
+            本页面包含 {brand.name} 的官方合作推广链接（已标注 <code>rel="nofollow sponsored noopener"</code>）。访客通过推广链接进入服务商官网并完成符合推广规则的有效购买且经确认后，本站方可能获得推广佣金；单纯点击链接不会产生任何佣金或订单。详阅<a href="/disclosure/" class="gt-link">商业推广披露</a>。
+          </p>
+        </div>
+      </section>
+
+      <!-- 基本资料与设备/地区信息 -->
+      <section class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12" aria-label="品牌基本资料与测评状态">
+        <div class="gt-card lg:col-span-6">
+          <h2 class="mt-0 text-xl">基本资料与技术参数</h2>
+          <dl class="mt-4 divide-y divide-[var(--gt-border)] text-sm">
+            <div class="flex flex-wrap justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">线路架构</dt>
+              <dd class="font-medium text-[var(--gt-heading)]">{brand.line_type_raw}</dd>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">支持协议</dt>
+              <dd class="font-medium text-[var(--gt-heading)]">{brand.protocols.join(' / ')}</dd>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">客户端支持</dt>
+              <dd class="font-medium text-[var(--gt-heading)]">{brand.client_support}</dd>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">设备并发数量</dt>
+              <dd class="font-medium text-[var(--gt-heading)]">待验证（{brand.device_limit_type}）</dd>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">节点地区覆盖</dt>
+              <dd class="font-medium text-[var(--gt-accent)]">待验证</dd>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">售后退款规则</dt>
+              <dd class="font-medium text-[var(--gt-heading)]">{brand.refund_policy}</dd>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">资料核对日期</dt>
+              <dd class="font-mono text-xs font-medium text-[var(--gt-heading)]">{brand.data_updated_at}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="gt-card lg:col-span-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="mt-0 text-xl">测评数据状态</h2>
+            <span class="gt-badge gt-badge-neutral">尚未开展独立实测</span>
+          </div>
+          <p class="mt-2 text-sm text-[var(--gt-text-muted)]">
+            以下维度尚未接入独立探针实测记录，为遵守客观建档准则，全部保持“待验证”状态，不提供预估跑分或虚构评价：
+          </p>
+          <dl class="mt-4 divide-y divide-[var(--gt-border)] text-sm">
+            <div class="flex items-center justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">测速表现（speedTest）</dt>
+              <dd><span class="gt-badge gt-badge-neutral">{brand.speedTest}</span></dd>
+            </div>
+            <div class="flex items-center justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">晚高峰稳定性（stability）</dt>
+              <dd><span class="gt-badge gt-badge-neutral">{brand.stability}</span></dd>
+            </div>
+            <div class="flex items-center justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">链路延迟（latency）</dt>
+              <dd><span class="gt-badge gt-badge-neutral">{brand.latency}</span></dd>
+            </div>
+            <div class="flex items-center justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">流媒体解锁（streamingSupport）</dt>
+              <dd><span class="gt-badge gt-badge-neutral">{brand.streamingSupport}</span></dd>
+            </div>
+            <div class="flex items-center justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">AI 服务兼容（aiCompatibility）</dt>
+              <dd><span class="gt-badge gt-badge-neutral">{brand.aiCompatibility}</span></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 全部关联套餐（月付 / 年付 / 一次性） -->
+      <section class="gt-card mt-6" aria-label="全部关联套餐明细">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="mt-0 text-xl">关联套餐与价格明细</h2>
+            <p class="mt-1 text-sm text-[var(--gt-text-muted)]">
+              {plans.length > 0 ? brand.plans_summary : '当前无结构化套餐报价记录'}
+            </p>
+          </div>
+          <span class="gt-badge gt-badge-primary">共 {plans.length} 条记录</span>
+        </div>
+
+        {plans.length > 0 ? (
+          <div class="mt-5 space-y-6">
+            {planGroups.map((group) => (
+              <div>
+                <h3 class="mb-2.5 text-sm font-bold text-[var(--gt-heading)]">
+                  {group.title}（{group.items.length} 档）
+                </h3>
+                <div class="gt-table-wrap">
+                  <table class="gt-table">
+                    <thead>
+                      <tr>
+                        <th>套餐名称</th>
+                        <th>计费周期</th>
+                        <th>套餐价格</th>
+                        <th>流量配额</th>
+                        <th>有效 / 重置机制</th>
+                        <th>备注</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {group.items.map((plan) => (
+                        <tr>
+                          <td class="font-medium text-[var(--gt-heading)]">{plan.name}</td>
+                          <td>{formatPeriod(plan.period)}</td>
+                          <td class="gt-table-num font-semibold text-[var(--gt-primary)]">
+                            ¥{plan.price} {plan.currency}
+                          </td>
+                          <td class="gt-table-num">{plan.data_gb} GB</td>
+                          <td>{formatDataPeriod(plan.data_period)}</td>
+                          <td class="text-xs text-[var(--gt-text-muted)]">{plan.note || '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="gt-callout mt-5">
+            <div class="gt-callout-title">暂无固定套餐报价</div>
+            <p class="text-sm text-[var(--gt-text-muted)]">
+              暂无固定套餐报价，具体方案以官方实时信息为准。
+            </p>
+          </div>
+        )}
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--gt-border)] pt-5">
+          <a href="/ranking/" class="gt-btn gt-btn-secondary min-h-[44px]">
+            返回 20 家机场排行榜
+          </a>
+          <a
+            href={`/go/${brand.id}/`}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="gt-btn gt-btn-accent min-h-[44px]"
+          >
+            前往 {brand.name} 官网
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

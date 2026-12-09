@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 07-D Cloudflare Pages Functions 302 跳转验收报告 - 环球梯</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 22px; font-weight: 700; color: #183B35; }
+    .table-wrap { overflow-x: auto; border: 1px solid #E4E9E3; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; font-size: 13px; }
+    th { background: #F0F3EE; text-align: left; padding: 10px 12px; border-bottom: 1px solid #E4E9E3; }
+    td { padding: 10px 12px; border-bottom: 1px solid #E4E9E3; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 07-D：Cloudflare Pages Functions HTTP 302 跳转验收报告</h1>
+      <p>运行环境：<code>wrangler pages dev ./dist</code>（真实 Cloudflare Workers/Pages 运行时，非 <code>astro preview</code>）</p>
+      <div class="stats">
+        <div class="stat"><div>302 状态码通过</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>Location 逐字一致</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>Cache-Control: no-store</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>安全与 404 测试</div><div class="num">5 / 5</div></div>
+        <div class="stat"><div>站内 /go/ 入口统一</div><div class="num">全部通过</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>一、20 家正式品牌逐条 HTTP 302 实测结果</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>品牌</th><th>跳转路由</th><th>HTTP 状态</th><th>Cache-Control</th><th>Location 响应头（与 aff-links.json 一致）</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>环球梯</strong> (<code>huanqiuti</code>)</td>
+            <td><code>/go/huanqiuti/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>大佬云</strong> (<code>dalaoyun</code>)</td>
+            <td><code>/go/dalaoyun/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>云界线</strong> (<code>yunjixiexian</code>)</td>
+            <td><code>/go/yunjixiexian/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>神行加速</strong> (<code>shenxingjiasu</code>)</td>
+            <td><code>/go/shenxingjiasu/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://pps123.shenxingaff.com/#/?code=6tQ7zHUc</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>榴莲云</strong> (<code>liulianyuan</code>)</td>
+            <td><code>/go/liulianyuan/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://pps123.liulianyunaff.com/#/?code=MsZP3u7G</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>闪电鼠</strong> (<code>shandianshu</code>)</td>
+            <td><code>/go/shandianshu/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>极连云</strong> (<code>jilian</code>)</td>
+            <td><code>/go/jilian/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>光速云</strong> (<code>guangsuyun</code>)</td>
+            <td><code>/go/guangsuyun/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>隐形人</strong> (<code>yinxingren</code>)</td>
+            <td><code>/go/yinxingren/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>飞V</strong> (<code>feiv</code>)</td>
+            <td><code>/go/feiv/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>闪跃</strong> (<code>shanyue</code>)</td>
+            <td><code>/go/shanyue/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://7k7k.flapro.lol/#/?code=bXTk7wDp</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>灵动云</strong> (<code>lingdongyun</code>)</td>
+            <td><code>/go/lingdongyun/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>梯子云</strong> (<code>tiziyun</code>)</td>
+            <td><code>/go/tiziyun/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>暮光加速</strong> (<code>muguangjiasu</code>)</td>
+            <td><code>/go/muguangjiasu/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>浪网</strong> (<code>langwang</code>)</td>
+            <td><code>/go/langwang/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>光年梯</strong> (<code>guangnianti</code>)</td>
+            <td><code>/go/guangnianti/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>可信云</strong> (<code>kexin</code>)</td>
+            <td><code>/go/kexin/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://everett7623.kosingaff.com/#/?code=sFKkfEYs</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>速界</strong> (<code>sujie</code>)</td>
+            <td><code>/go/sujie/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://pygllc.speedworldaff.cc/#/?code=kcoensXG</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>边缘节点</strong> (<code>bianyuan</code>)</td>
+            <td><code>/go/bianyuan/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://wep.edgenovaaff.com/#/?code=mLLL6h6F</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td><strong>快狸</strong> (<code>kuaili</code>)</td>
+            <td><code>/go/kuaili/</code></td>
+            <td>302</td>
+            <td><code>no-store</code></td>
+            <td><code>https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F</code></td>
+            <td>通过</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h2>二、未知品牌 404 与开放重定向防护测试</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>测试项</th><th>请求路径</th><th>期望状态</th><th>实际状态</th><th>实际 Location</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>未知品牌 ID (unknown-brand)</td>
+            <td><code>/go/unknown-brand/</code></td>
+            <td>404</td>
+            <td>404</td>
+            <td><code>无</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td>未入正式库候选品牌 (kunpengjiasu)</td>
+            <td><code>/go/kunpengjiasu/</code></td>
+            <td>404</td>
+            <td>404</td>
+            <td><code>无</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td>未入正式库候选品牌 (yuntu)</td>
+            <td><code>/go/yuntu/</code></td>
+            <td>404</td>
+            <td>404</td>
+            <td><code>无</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td>未入正式库候选品牌 (shunyun)</td>
+            <td><code>/go/shunyun/</code></td>
+            <td>404</td>
+            <td>404</td>
+            <td><code>无</code></td>
+            <td>通过</td>
+          </tr>
+<tr>
+            <td>注入外部 redirect/url/target 参数防护</td>
+            <td><code>/go/huanqiuti/?redirect=https://evil.example&amp;url=https://evil.example&amp;target=https://evil.example</code></td>
+            <td>302</td>
+            <td>302</td>
+            <td><code>https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0</code></td>
+            <td>通过</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</body>
+</html>

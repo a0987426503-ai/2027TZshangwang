@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const pageTitle = '关于本站 - 网络技术与机场品牌评测媒体定位 | 2027梯子上网';
+const pageDescription =
+  '了解 2027梯子上网 的站点定位与内容方向：专注网络技术干货、机场品牌测评、品牌横向对比、网络配置指南，以及公开透明的内容更新与评测原则。';
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/about/">
+  <SiteHeader />
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '关于 2027梯子上网' }]} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <article class="gt-prose">
+        <span class="gt-eyebrow">About · 站点定位</span>
+        <h1 class="mt-2">关于 2027梯子上网</h1>
+        <p class="gt-lead">
+          2027梯子上网是一家专注网络技术文档整理与机场品牌横向评测的独立科技博客，致力于用清晰的工程语言与统一对比框架，降低普通用户与技术人员的信息检索成本。
+        </p>
+
+        <h2>核心内容方向</h2>
+        <p>本站内容围绕跨境网络使用与代理工具链的实际需求展开，划分为以下四个基础板块：</p>
+        <ul>
+          <li>
+            <strong>网络技术干货</strong>：梳理主流代理传输协议、TLS 与 QUIC 特性、DNS 解析防泄漏原理以及常见网络排障思路。
+          </li>
+          <li>
+            <strong>机场品牌测评</strong>：针对后续收录的品牌建立独立评测档案，重点记录协议支持、节点架构与客户端兼容性等可核查信息。
+          </li>
+          <li>
+            <strong>品牌横向对比</strong>：通过统一结构化的字段与对比视图呈现品牌差异，避免只看宣传口径的片面判断。
+          </li>
+          <li>
+            <strong>网络配置与使用指南</strong>：面向不同终端与日常场景整理客户端配置步骤、分流规则设计及流媒体与 AI 工具访问要点。
+          </li>
+        </ul>
+
+        <h2>内容更新与评测原则</h2>
+        <p>
+          网络基础设施与服务商状态具有较强时效性。2027梯子上网在后续发布每篇评测与技术文档时，将遵循以下基础规范：
+        </p>
+        <ul>
+          <li>明确区分可核验的客观参数与编辑基于场景给出的主观倾向，互不混淆。</li>
+          <li>每篇评测与指南均预留核验日期与修订记录字段，对失效或已变更信息及时标注。</li>
+          <li>严格区分内容判断与商业推广合作关系，相关规则见<a href="/disclosure/" class="gt-link">商业推广披露</a>。</li>
+        </ul>
+
+        <div class="gt-callout mt-8">
+          <div class="gt-callout-title">当前建设进度说明</div>
+          <p class="text-sm text-[var(--gt-text-muted)]">
+            2027梯子上网目前处于基础架构与站点页面建设阶段，尚未上线专栏文章与全站搜索功能，不会虚构团队规模、资质或过往历史数据。
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/" class="gt-btn gt-btn-primary">返回首页</a>
+          <a href="/disclosure/" class="gt-btn gt-btn-secondary">查看商业推广披露</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

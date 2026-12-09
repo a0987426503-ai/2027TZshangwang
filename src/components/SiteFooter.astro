@@ -1,0 +1,88 @@
+---
+import type { FooterGroup } from '../types/blog';
+
+const footerGroups: FooterGroup[] = [
+  {
+    title: '2027梯子上网',
+    links: [
+      { label: '关于本站', href: '/about/' },
+      { label: '联系本站', href: '/contact/' },
+    ],
+  },
+  {
+    title: '品牌评测',
+    links: [
+      { label: '品牌排行榜', href: '/ranking/' },
+      { label: '套餐对比', href: '/compare/' },
+      { label: '品牌测评', href: '/#core-entries' },
+      { label: '测评方法', href: '/#methodology' },
+    ],
+  },
+  {
+    title: '技术指南',
+    links: [
+      { label: '代理协议', href: '/#tech-topic-protocols' },
+      { label: '客户端教程', href: '/#tech-topic-clients' },
+      { label: '网络分流', href: '/#tech-topic-routing' },
+      { label: '网络排障', href: '/#tech-topic-troubleshooting' },
+    ],
+  },
+  {
+    title: '法律与声明',
+    links: [
+      { label: '免责声明', href: '/disclaimer/' },
+      { label: '隐私政策', href: '/privacy/' },
+      { label: '商业推广披露', href: '/disclosure/' },
+    ],
+  },
+];
+---
+
+<footer class="gt-footer">
+  <div class="gt-container">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <a href="/" class="gt-brand" aria-label="返回 2027梯子上网 首页">
+          <img
+            src="/favicon.svg"
+            alt="2027梯子上网 品牌标识"
+            width="28"
+            height="28"
+            class="h-7 w-7 rounded-md"
+          />
+          <span>2027梯子上网</span>
+        </a>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-[var(--gt-text-muted)]">
+          2027梯子上网是一家专注网络技术文档、代理协议解析与机场品牌横向评测的独立科技媒体，致力于用统一可核验的标准减少用户试错成本。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-8">
+        {footerGroups.map((group) => (
+          <div>
+            <h3 class="mb-3 text-xs font-bold tracking-wider text-[var(--gt-heading)] uppercase">
+              {group.title}
+            </h3>
+            <ul class="space-y-2 text-sm">
+              {group.links.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="inline-flex items-center text-[var(--gt-text-muted)] no-underline hover:text-[var(--gt-primary)]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="gt-footer-bottom">
+      <span>© 2026 2027梯子上网 · 独立网络技术与机场评测博客</span>
+      <span>客观参数与推广披露严格分离 · 站点基础页面均已就绪</span>
+    </div>
+  </div>
+</footer>

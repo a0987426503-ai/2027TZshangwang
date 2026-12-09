@@ -1,0 +1,573 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { affMapping, officialPlans } from '../lib/data-store';
+import { resolveRankedBrands } from '../lib/ranking';
+
+const pageTitle = '机场套餐横向对比 - 2027梯子上网';
+const pageDescription =
+  '支持最多同时选择 4 家机场品牌进行套餐横向对比，覆盖月付、年付、一次性不限时套餐价格、流量配额、有效期限、设备限制、最新优惠码与官方推广入口。';
+
+const rankedBrands = resolveRankedBrands();
+const affByBrandId = new Map(affMapping.officialBrandsAff.map((item) => [item.brandId, item]));
+
+const periodLabels: Record<string, string> = {
+  month: '月付',
+  year: '年付',
+  one_time: '一次性不限时',
+};
+
+function formatValidityAndReset(period: string, dataPeriod: string): string {
+  if (period === 'month') {
+    return dataPeriod === 'monthly_reset' ? '1 个月（每月重置）' : '1 个月';
+  }
+  if (period === 'year') {
+    if (dataPeriod === 'monthly_reset') return '1 年（每月重置）';
+    if (dataPeriod === 'annual_total') return '1 年（年度总量）';
+    return '1 年';
+  }
+  if (period === 'one_time') {
+    return '长期有效 / 不限时（用完为止）';
+  }
+  return '待验证';
+}
+
+const compareBrands = rankedBrands.map((brand, idx) => {
+  const aff = affByBrandId.get(brand.id);
+  return {
+    id: brand.id,
+    name: brand.name,
+    rank: idx + 1,
+    deviceLimit: `待验证（${brand.device_limit_type}）`,
+    affiliateUrl: aff?.affiliateUrl ?? brand.affiliateUrl,
+    discountCode: aff ? aff.discountCode : brand.discountCode,
+  };
+});
+
+const brandMap = new Map(compareBrands.map((b) => [b.id, b]));
+
+// 保留全部 57 条真实套餐，外加闪跃（无结构化套餐）的待验证记录用于横向对比展示
+const compareRows = [
+  ...officialPlans.map((plan) => {
+    const brand = brandMap.get(plan.brand_id);
+    if (!brand) {
+      throw new Error(`Orphan plan detected: ${plan.id}`);
+    }
+    return {
+      rowId: plan.id,
+      brandId: brand.id,
+      brandName: brand.name,
+      brandRank: brand.rank,
+      planName: plan.name,
+      hasStructuredPlan: true,
+      price: plan.price,
+      currency: plan.currency,
+      priceDisplay: `¥${plan.price} ${plan.currency}`,
+      period: plan.period,
+      periodDisplay: periodLabels[plan.period] ?? plan.period,
+      quotaDisplay: `${plan.data_gb} GB`,
+      validityDisplay: formatValidityAndReset(plan.period, plan.data_period),
+      deviceLimit: brand.deviceLimit,
+      discountCode: brand.discountCode,
+      affiliateUrl: brand.affiliateUrl,
+    };
+  }),
+  ...compareBrands
+    .filter((b) => !officialPlans.some((p) => p.brand_id === b.id))
+    .map((b) => ({
+      rowId: `${b.id}-pending`,
+      brandId: b.id,
+      brandName: b.name,
+      brandRank: b.rank,
+      planName: '暂无结构化套餐（待验证）',
+      hasStructuredPlan: false,
+      price: null,
+      currency: 'CNY',
+      priceDisplay: '待验证（官网实时报价）',
+      period: 'pending',
+      periodDisplay: '待验证',
+      quotaDisplay: '待验证',
+      validityDisplay: '待验证',
+      deviceLimit: b.deviceLimit,
+      discountCode: b.discountCode,
+      affiliateUrl: b.affiliateUrl,
+    })),
+].sort((a, b) => a.brandRank - b.brandRank);
+
+const defaultSelectedIds = compareBrands.slice(0, 4).map((b) => b.id);
+const serializedPayload = JSON.stringify({
+  brands: compareBrands,
+  rows: compareRows,
+  defaultSelectedIds,
+  totalPlansCount: officialPlans.length,
+});
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/compare/">
+  <SiteHeader />
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场套餐横向对比' }]} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <header class="max-w-3xl">
+        <span class="gt-eyebrow">Plan Comparison · 20 Brands · {officialPlans.length} Plans</span>
+        <h1 class="mt-2">机场套餐横向对比</h1>
+        <p class="gt-lead">
+          支持勾选最多 4 家机场品牌进行横向对比，或切换查看全部 20 家品牌的 {officialPlans.length} 条真实套餐记录；支持按月付、年付、一次性不限时及价格顺序筛选，绝不跨周期混算性价比，也不虚构每 GB 单价。
+        </p>
+      </header>
+
+      <div class="gt-callout gt-callout-accent mt-6">
+        <div class="gt-callout-title">周期区分与推广披露说明</div>
+        <p class="text-xs leading-relaxed text-[var(--gt-text-muted)] sm:text-sm">
+          月付、年付与一次性不限时套餐属于不同计费与有效期模型，不能直接将不同周期价格当作同等周期性价比排名；“闪跃”无结构化固定套餐，系统保留“待验证”标识。购买入口均使用最新官方推广链接（<code>rel="nofollow sponsored noopener"</code>），仅在完成符合规则的有效购买并经确认后产生佣金，详阅<a href="/disclosure/" class="gt-link">商业推广披露</a>。
+        </p>
+      </div>
+
+      <!-- 控制面板：多选品牌（最多4家）+ 单品牌筛选 + 周期筛选 + 价格排序 -->
+      <section aria-label="对比筛选与排序控制" class="gt-card mt-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="m-0 text-base font-bold text-[var(--gt-heading)]">
+              第一步：选择对比品牌（最多同时选择 4 家）
+            </h2>
+            <p id="selection-status" class="mt-1 text-xs text-[var(--gt-text-muted)]" role="status" aria-live="polite">
+              已选择 <strong id="selected-count">4</strong> / 4 家品牌参与横向对比
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-show-all-brands" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+              查看全部 20 家（57 条套餐）
+            </button>
+            <button type="button" id="btn-reset-top4" class="gt-btn gt-btn-ghost min-h-[44px] text-xs">
+              恢复前 4 名对比
+            </button>
+          </div>
+        </div>
+
+        <div id="brand-checkbox-grid" class="grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-5">
+          {compareBrands.map((brand) => {
+            const checked = defaultSelectedIds.includes(brand.id);
+            return (
+              <label
+                class:list={[
+                  'flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[var(--gt-radius-sm)] border px-2.5 py-2 text-xs transition-colors',
+                  checked
+                    ? 'border-[var(--gt-primary)] bg-[#E9F2EF] font-semibold text-[var(--gt-primary)]'
+                    : 'border-[var(--gt-border)] bg-[var(--gt-bg)] text-[var(--gt-text)]',
+                ]}
+              >
+                <input
+                  type="checkbox"
+                  class="brand-compare-checkbox h-4 w-4 shrink-0 accent-[var(--gt-primary)]"
+                  value={brand.id}
+                  checked={checked}
+                />
+                <span class="truncate">#{brand.rank} {brand.name}</span>
+              </label>
+            );
+          })}
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 border-t border-[var(--gt-border)] pt-4 md:grid-cols-12">
+          <div class="md:col-span-5">
+            <span class="mb-2 block text-xs font-semibold text-[var(--gt-heading)]">按套餐周期筛选</span>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="按套餐周期筛选">
+              <button type="button" data-period="all" class="period-btn gt-btn gt-btn-primary min-h-[44px] px-3 text-xs">
+                全部周期
+              </button>
+              <button type="button" data-period="month" class="period-btn gt-btn gt-btn-secondary min-h-[44px] px-3 text-xs">
+                月付
+              </button>
+              <button type="button" data-period="year" class="period-btn gt-btn gt-btn-secondary min-h-[44px] px-3 text-xs">
+                年付
+              </button>
+              <button type="button" data-period="one_time" class="period-btn gt-btn gt-btn-secondary min-h-[44px] px-3 text-xs">
+                一次性套餐
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="single-brand-select" class="mb-2 block text-xs font-semibold text-[var(--gt-heading)]">
+              按单一品牌筛选
+            </label>
+            <select id="single-brand-select" class="gt-input min-h-[44px] text-xs sm:text-sm">
+              <option value="use-selected">按上方勾选结果展示</option>
+              <option value="all-brands">全部 20 家品牌（57 条套餐）</option>
+              {compareBrands.map((b) => (
+                <option value={b.id}>#{b.rank} {b.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="price-sort-select" class="mb-2 block text-xs font-semibold text-[var(--gt-heading)]">
+              排序方式
+            </label>
+            <select id="price-sort-select" class="gt-input min-h-[44px] text-xs sm:text-sm">
+              <option value="rank">默认榜位顺序</option>
+              <option value="price-asc">价格从低到高</option>
+              <option value="price-desc">价格从高到低</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="sort-period-warning" class="hidden rounded-[var(--gt-radius-sm)] bg-[#FDF8F5] px-3 py-2 text-xs text-[var(--gt-accent)]">
+          提示：当前筛选为“全部周期”，按价格排序仅作标称金额顺序参考，不可将月付、年付与一次性买断价格等同为同一周期性价比。
+        </p>
+      </section>
+
+      <!-- 结果统计与清空/展示状态 -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div id="result-summary" class="text-sm font-medium text-[var(--gt-heading)]">
+          正在展示对比结果
+        </div>
+        <a href="/ranking/" class="gt-link text-sm">查看 20 家机场排行榜</a>
+      </div>
+
+      <!-- 桌面端：清晰横向对比表格 -->
+      <div class="mt-4 hidden md:block">
+        <div class="gt-table-wrap">
+          <table class="gt-table" aria-label="机场套餐横向对比表">
+            <thead>
+              <tr>
+                <th>品牌名称</th>
+                <th>套餐名称</th>
+                <th>套餐价格</th>
+                <th>套餐周期</th>
+                <th>流量配额</th>
+                <th>有效期限与重置周期</th>
+                <th>设备限制</th>
+                <th>优惠码</th>
+                <th>购买入口</th>
+              </tr>
+            </thead>
+            <tbody id="desktop-compare-tbody">
+              {compareRows
+                .filter((row) => defaultSelectedIds.includes(row.brandId))
+                .map((row) => (
+                  <tr>
+                    <td>
+                      <a href={`/brands/${row.brandId}/`} class="font-semibold text-[var(--gt-primary)] no-underline hover:underline">
+                        #{row.brandRank} {row.brandName}
+                      </a>
+                    </td>
+                    <td class="font-medium text-[var(--gt-heading)]">{row.planName}</td>
+                    <td class="gt-table-num font-semibold text-[var(--gt-heading)]">{row.priceDisplay}</td>
+                    <td>{row.periodDisplay}</td>
+                    <td class="gt-table-num">{row.quotaDisplay}</td>
+                    <td>{row.validityDisplay}</td>
+                    <td class="text-xs text-[var(--gt-text-muted)]">{row.deviceLimit}</td>
+                    <td>
+                      {row.discountCode ? (
+                        <code class="rounded border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--gt-accent)]">
+                          {row.discountCode}
+                        </code>
+                      ) : (
+                        <span class="text-xs text-[var(--gt-text-muted)]">未提供</span>
+                      )}
+                    </td>
+                    <td>
+                      <a
+                        href={`/go/${row.brandId}/`}
+                        target="_blank"
+                        rel="nofollow sponsored noopener"
+                        class="gt-btn gt-btn-accent min-h-[44px] px-3 text-xs whitespace-nowrap"
+                      >
+                        官方购买
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 手机端：单套餐对比卡片（零横向溢出） -->
+      <div id="mobile-compare-cards" class="mt-4 space-y-4 md:hidden">
+        {compareRows
+          .filter((row) => defaultSelectedIds.includes(row.brandId))
+          .map((row) => (
+            <article class="gt-card space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <a href={`/brands/${row.brandId}/`} class="text-base font-bold text-[var(--gt-primary)] no-underline">
+                  #{row.brandRank} {row.brandName}
+                </a>
+                <span class="gt-badge gt-badge-neutral">{row.periodDisplay}</span>
+              </div>
+              <div class="text-sm font-semibold text-[var(--gt-heading)]">{row.planName}</div>
+              <dl class="grid grid-cols-2 gap-2 border-t border-[var(--gt-border)] pt-3 text-xs">
+                <div>
+                  <dt class="text-[var(--gt-text-muted)]">套餐价格</dt>
+                  <dd class="mt-0.5 font-semibold text-[var(--gt-heading)]">{row.priceDisplay}</dd>
+                </div>
+                <div>
+                  <dt class="text-[var(--gt-text-muted)]">流量配额</dt>
+                  <dd class="mt-0.5 font-semibold text-[var(--gt-heading)]">{row.quotaDisplay}</dd>
+                </div>
+                <div class="col-span-2">
+                  <dt class="text-[var(--gt-text-muted)]">有效期限与重置周期</dt>
+                  <dd class="mt-0.5 text-[var(--gt-heading)]">{row.validityDisplay}</dd>
+                </div>
+                <div class="col-span-2">
+                  <dt class="text-[var(--gt-text-muted)]">设备限制</dt>
+                  <dd class="mt-0.5 text-[var(--gt-text-muted)]">{row.deviceLimit}</dd>
+                </div>
+                <div class="col-span-2 flex items-center justify-between">
+                  <dt class="text-[var(--gt-text-muted)]">优惠码</dt>
+                  <dd>
+                    {row.discountCode ? (
+                      <code class="rounded border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--gt-accent)]">
+                        {row.discountCode}
+                      </code>
+                    ) : (
+                      <span class="text-[var(--gt-text-muted)]">未提供</span>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+              <div class="flex gap-2 border-t border-[var(--gt-border)] pt-3">
+                <a
+                  href={`/go/${row.brandId}/`}
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="gt-btn gt-btn-accent min-h-[44px] flex-1 text-xs"
+                >
+                  官方购买入口
+                </a>
+                <a href={`/brands/${row.brandId}/`} class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+                  品牌档案
+                </a>
+              </div>
+            </article>
+          ))}
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<script id="compare-data" type="application/json" set:html={serializedPayload}></script>
+<script>
+  const rawJson = document.getElementById('compare-data')?.textContent || '{}';
+  const payload = JSON.parse(rawJson);
+
+  const checkboxes = Array.from(document.querySelectorAll('.brand-compare-checkbox')) as HTMLInputElement[];
+  const periodBtns = Array.from(document.querySelectorAll('.period-btn')) as HTMLButtonElement[];
+  const singleBrandSelect = document.getElementById('single-brand-select') as HTMLSelectElement | null;
+  const sortSelect = document.getElementById('price-sort-select') as HTMLSelectElement | null;
+  const statusEl = document.getElementById('selection-status');
+  const resultSummaryEl = document.getElementById('result-summary');
+  const sortWarningEl = document.getElementById('sort-period-warning');
+  const desktopTbody = document.getElementById('desktop-compare-tbody');
+  const mobileCards = document.getElementById('mobile-compare-cards');
+  const showAllBtn = document.getElementById('btn-show-all-brands');
+  const resetTop4Btn = document.getElementById('btn-reset-top4');
+
+  let selectedBrandIds: string[] = [...payload.defaultSelectedIds];
+  let viewAllMode = false;
+  let activePeriod = 'all';
+  let activeSingleBrand = 'use-selected';
+  let activeSort = 'rank';
+
+  const esc = (s: unknown) =>
+    String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  function syncCheckboxStyles(noticeMsg?: string) {
+    checkboxes.forEach((cb) => {
+      cb.checked = selectedBrandIds.includes(cb.value);
+      const label = cb.closest('label');
+      if (label) {
+        label.classList.toggle('border-[var(--gt-primary)]', cb.checked);
+        label.classList.toggle('bg-[#E9F2EF]', cb.checked);
+        label.classList.toggle('font-semibold', cb.checked);
+        label.classList.toggle('text-[var(--gt-primary)]', cb.checked);
+        label.classList.toggle('border-[var(--gt-border)]', !cb.checked);
+        label.classList.toggle('bg-[var(--gt-bg)]', !cb.checked);
+        label.classList.toggle('text-[var(--gt-text)]', !cb.checked);
+      }
+    });
+
+    if (statusEl) {
+      if (noticeMsg) {
+        statusEl.innerHTML = `<span class="font-semibold text-[var(--gt-accent)]">${esc(noticeMsg)}</span>`;
+      } else if (viewAllMode || activeSingleBrand === 'all-brands') {
+        statusEl.textContent = `当前正在浏览全部 20 家品牌（共 ${payload.totalPlansCount} 条结构化套餐）`;
+      } else if (activeSingleBrand !== 'use-selected') {
+        statusEl.textContent = `当前正在按单一品牌筛选`;
+      } else {
+        statusEl.innerHTML = `已选择 <strong id="selected-count">${selectedBrandIds.length}</strong> / 4 家品牌参与横向对比`;
+      }
+    }
+  }
+
+  function renderResults() {
+    let rows = [...payload.rows];
+
+    if (activeSingleBrand !== 'use-selected' && activeSingleBrand !== 'all-brands') {
+      rows = rows.filter((r: any) => r.brandId === activeSingleBrand);
+    } else if (!viewAllMode && activeSingleBrand === 'use-selected') {
+      rows = rows.filter((r: any) => selectedBrandIds.includes(r.brandId));
+    }
+
+    if (activePeriod !== 'all') {
+      rows = rows.filter((r: any) => r.period === activePeriod);
+    }
+
+    if (sortWarningEl) {
+      const showWarn = activePeriod === 'all' && activeSort !== 'rank';
+      sortWarningEl.classList.toggle('hidden', !showWarn);
+    }
+
+    if (activeSort === 'price-asc') {
+      rows.sort((a: any, b: any) => {
+        if (a.price === null && b.price === null) return a.brandRank - b.brandRank;
+        if (a.price === null) return 1;
+        if (b.price === null) return -1;
+        return a.price - b.price || a.brandRank - b.brandRank;
+      });
+    } else if (activeSort === 'price-desc') {
+      rows.sort((a: any, b: any) => {
+        if (a.price === null && b.price === null) return a.brandRank - b.brandRank;
+        if (a.price === null) return 1;
+        if (b.price === null) return -1;
+        return b.price - a.price || a.brandRank - b.brandRank;
+      });
+    } else {
+      rows.sort((a: any, b: any) => a.brandRank - b.brandRank);
+    }
+
+    if (resultSummaryEl) {
+      const structuredCount = rows.filter((r: any) => r.hasStructuredPlan).length;
+      const brandSetCount = new Set(rows.map((r: any) => r.brandId)).size;
+      resultSummaryEl.textContent = `当前展示 ${brandSetCount} 家品牌，共 ${structuredCount} 条真实套餐${rows.length > structuredCount ? `（含 ${rows.length - structuredCount} 条待验证无套餐品牌）` : ''}`;
+    }
+
+    if (desktopTbody) {
+      if (rows.length === 0) {
+        desktopTbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-sm text-[var(--gt-text-muted)]">当前筛选条件下暂无匹配的套餐记录（请调整周期或品牌筛选）。</td></tr>`;
+      } else {
+        desktopTbody.innerHTML = rows
+          .map(
+            (row: any) => `<tr>
+              <td><a href="/brands/${esc(row.brandId)}/" class="font-semibold text-[var(--gt-primary)] no-underline hover:underline">#${row.brandRank} ${esc(row.brandName)}</a></td>
+              <td class="font-medium text-[var(--gt-heading)]">${esc(row.planName)}</td>
+              <td class="gt-table-num font-semibold text-[var(--gt-heading)]">${esc(row.priceDisplay)}</td>
+              <td>${esc(row.periodDisplay)}</td>
+              <td class="gt-table-num">${esc(row.quotaDisplay)}</td>
+              <td>${esc(row.validityDisplay)}</td>
+              <td class="text-xs text-[var(--gt-text-muted)]">${esc(row.deviceLimit)}</td>
+              <td>${row.discountCode ? `<code class="rounded border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--gt-accent)]">${esc(row.discountCode)}</code>` : `<span class="text-xs text-[var(--gt-text-muted)]">未提供</span>`}</td>
+              <td><a href="/go/${esc(row.brandId)}/" target="_blank" rel="nofollow sponsored noopener" class="gt-btn gt-btn-accent min-h-[44px] px-3 text-xs whitespace-nowrap">官方购买</a></td>
+            </tr>`
+          )
+          .join('');
+      }
+    }
+
+    if (mobileCards) {
+      if (rows.length === 0) {
+        mobileCards.innerHTML = `<div class="gt-card text-center text-sm text-[var(--gt-text-muted)]">当前筛选条件下暂无匹配的套餐记录。</div>`;
+      } else {
+        mobileCards.innerHTML = rows
+          .map(
+            (row: any) => `<article class="gt-card space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <a href="/brands/${esc(row.brandId)}/" class="text-base font-bold text-[var(--gt-primary)] no-underline">#${row.brandRank} ${esc(row.brandName)}</a>
+                <span class="gt-badge gt-badge-neutral">${esc(row.periodDisplay)}</span>
+              </div>
+              <div class="text-sm font-semibold text-[var(--gt-heading)]">${esc(row.planName)}</div>
+              <dl class="grid grid-cols-2 gap-2 border-t border-[var(--gt-border)] pt-3 text-xs">
+                <div><dt class="text-[var(--gt-text-muted)]">套餐价格</dt><dd class="mt-0.5 font-semibold text-[var(--gt-heading)]">${esc(row.priceDisplay)}</dd></div>
+                <div><dt class="text-[var(--gt-text-muted)]">流量配额</dt><dd class="mt-0.5 font-semibold text-[var(--gt-heading)]">${esc(row.quotaDisplay)}</dd></div>
+                <div class="col-span-2"><dt class="text-[var(--gt-text-muted)]">有效期限与重置周期</dt><dd class="mt-0.5 text-[var(--gt-heading)]">${esc(row.validityDisplay)}</dd></div>
+                <div class="col-span-2"><dt class="text-[var(--gt-text-muted)]">设备限制</dt><dd class="mt-0.5 text-[var(--gt-text-muted)]">${esc(row.deviceLimit)}</dd></div>
+                <div class="col-span-2 flex items-center justify-between"><dt class="text-[var(--gt-text-muted)]">优惠码</dt><dd>${row.discountCode ? `<code class="rounded border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--gt-accent)]">${esc(row.discountCode)}</code>` : `<span class="text-[var(--gt-text-muted)]">未提供</span>`}</dd></div>
+              </dl>
+              <div class="flex gap-2 border-t border-[var(--gt-border)] pt-3">
+                <a href="/go/${esc(row.brandId)}/" target="_blank" rel="nofollow sponsored noopener" class="gt-btn gt-btn-accent min-h-[44px] flex-1 text-xs">官方购买入口</a>
+                <a href="/brands/${esc(row.brandId)}/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">品牌档案</a>
+              </div>
+            </article>`
+          )
+          .join('');
+      }
+    }
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      viewAllMode = false;
+      activeSingleBrand = 'use-selected';
+      if (singleBrandSelect) singleBrandSelect.value = 'use-selected';
+
+      if (cb.checked) {
+        if (selectedBrandIds.length >= 4) {
+          cb.checked = false;
+          syncCheckboxStyles('已达上限：最多同时对比 4 家机场，请先取消一家后再勾选。');
+          return;
+        }
+        if (!selectedBrandIds.includes(cb.value)) {
+          selectedBrandIds.push(cb.value);
+        }
+      } else {
+        selectedBrandIds = selectedBrandIds.filter((id) => id !== cb.value);
+      }
+      syncCheckboxStyles();
+      renderResults();
+    });
+  });
+
+  periodBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activePeriod = btn.dataset.period || 'all';
+      periodBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle('gt-btn-primary', isActive);
+        b.classList.toggle('gt-btn-secondary', !isActive);
+      });
+      renderResults();
+    });
+  });
+
+  singleBrandSelect?.addEventListener('change', () => {
+    activeSingleBrand = singleBrandSelect.value;
+    viewAllMode = activeSingleBrand === 'all-brands';
+    syncCheckboxStyles();
+    renderResults();
+  });
+
+  sortSelect?.addEventListener('change', () => {
+    activeSort = sortSelect.value;
+    renderResults();
+  });
+
+  showAllBtn?.addEventListener('click', () => {
+    viewAllMode = true;
+    activeSingleBrand = 'all-brands';
+    if (singleBrandSelect) singleBrandSelect.value = 'all-brands';
+    syncCheckboxStyles();
+    renderResults();
+  });
+
+  resetTop4Btn?.addEventListener('click', () => {
+    viewAllMode = false;
+    activeSingleBrand = 'use-selected';
+    if (singleBrandSelect) singleBrandSelect.value = 'use-selected';
+    selectedBrandIds = [...payload.defaultSelectedIds];
+    syncCheckboxStyles();
+    renderResults();
+  });
+
+  syncCheckboxStyles();
+  renderResults();
+</script>

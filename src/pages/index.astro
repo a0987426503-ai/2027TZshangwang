@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroSection from '../components/HeroSection.astro';
+import CoreEntriesSection from '../components/CoreEntriesSection.astro';
+import BrandSpotlightSection from '../components/BrandSpotlightSection.astro';
+import TechTopicsSection from '../components/TechTopicsSection.astro';
+import ScenarioSection from '../components/ScenarioSection.astro';
+import MethodologySection from '../components/MethodologySection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import type { BrandRecord } from '../types/blog';
+
+const pageTitle = '2027梯子上网 - 专业网络技术与机场品牌评测博客';
+const pageDescription =
+  '2027梯子上网是专注代理协议解析、客户端配置教程、网络分流排障与机场品牌横向评测的独立科技媒体，提供可核验的参数对比与透明披露说明。';
+
+// 预留 20 家品牌数据接入位（当前任务阶段保持为空，禁止虚构数据）
+const reservedBrands: BrandRecord[] = [];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/">
+  <SiteHeader />
+
+  <main id="main-content">
+    <HeroSection />
+    <CoreEntriesSection />
+    <BrandSpotlightSection brands={reservedBrands} plannedCapacity={20} />
+    <TechTopicsSection />
+    <ScenarioSection />
+    <MethodologySection />
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

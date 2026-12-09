@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 06-A 旧博客只读数据审计报告 - 环球梯</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2, h3 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 22px; font-weight: 700; color: #183B35; }
+    .table-wrap { overflow-x: auto; border: 1px solid #E4E9E3; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 1120px; font-size: 13px; }
+    th { background: #F0F3EE; text-align: left; padding: 10px 12px; border-bottom: 1px solid #E4E9E3; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #E4E9E3; vertical-align: top; }
+    .warn { border-left: 4px solid #C56A3D; background: #FDF8F5; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 06-A：旧博客只读数据恢复审计报告</h1>
+      <p><strong>只读来源</strong>：<code>D:\公司赞助\2027jichangsys.blog</code> ｜ <strong>迁移目标</strong>：<code>D:\公司赞助\2027tizishangwang</code> ｜ <strong>审计时间</strong>：2026-12-09T10:38:52.793Z</p>
+      <div class="stats">
+        <div class="stat"><div>正式品牌数</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>套餐总记录</div><div class="num">57 条</div></div>
+        <div class="stat"><div>有套餐品牌</div><div class="num">19 家</div></div>
+        <div class="stat"><div>历史 AFF 链接</div><div class="num">20 条</div></div>
+        <div class="stat"><div>历史非空优惠码</div><div class="num">17 个</div></div>
+        <div class="stat"><div>实测验证品牌</div><div class="num">0 / 20</div></div>
+      </div>
+    </div>
+
+    <div class="card warn">
+      <h2>AFF 保护与迁移门禁结论</h2>
+      <ul>
+        <li>在旧博客中成功提取原定 <strong>20 家正式品牌</strong>（ID 全部唯一，无重复）与 <strong>57 条套餐记录</strong>（全部关联到对应 <code>brand_id</code>，无孤立套餐；仅「闪跃 <code>shanyue</code>」无结构化套餐）。</li>
+        <li>负责人补充指令提供的 5 条最新 AFF 中，<strong>云界线、榴莲云、神行加速、快狸</strong> 与旧博客历史链接存在域名或参数差异；<strong>鲲鹏加速</strong> 不在原 20 家正式品牌中（属于 23 家候选扩展名单）。</li>
+        <li>严禁使用旧博客历史 AFF 覆盖最新记录；当前仍缺其余 19 条最新 AFF 完整源文。未获负责人确认前，未对新旧博客做任何修改或迁移。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>原有固定排名配置（来自 <code>lab-store.ts</code> &amp; <code>lab-ranking.ts</code>）</h2>
+      <ul>
+        <li><strong>第 1–3 名（固定）</strong>：huanqiuti (环球梯)、dalaoyun (大佬云)、yunjixiexian (云界线)</li>
+        <li><strong>第 4–6 名（池内随机）</strong>：shenxingjiasu (神行加速)、liulianyuan (榴莲云)、shandianshu (闪电鼠)</li>
+        <li><strong>第 7–8 名（固定）</strong>：jilian (极连云)、guangsuyun (光速云)</li>
+        <li><strong>第 9–20 名</strong>：其余 12 家按固定种子（<code>202797</code>）确定性打乱排列</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>20 家正式品牌、套餐与 AFF 对比明细</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>原榜位</th>
+              <th>品牌名称 / ID</th>
+              <th>线路 / 协议</th>
+              <th>月付最低 / 套餐数</th>
+              <th>套餐明细</th>
+              <th>历史优惠码</th>
+              <th>旧博客历史 AFF 链接</th>
+              <th>最新 AFF 比对状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+      <td>1</td>
+      <td><strong>环球梯</strong><br><code>huanqiuti</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥19<br><small>2 条套餐</small></td>
+      <td>月付 120GB：¥19（120GB/month）<br>年付特惠 60GB/月：¥96（60GB/year）</td>
+      <td><code>HQ66</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>2</td>
+      <td><strong>大佬云</strong><br><code>dalaoyun</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥19.99<br><small>3 条套餐</small></td>
+      <td>月付 100GB：¥19.99（100GB/month）<br>进阶 150GB：¥25（150GB/month）<br>年付活动包 60GB/月：¥96（60GB/year）</td>
+      <td><code>dly888</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>3</td>
+      <td><strong>云界线</strong><br><code>yunjixiexian</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥22<br><small>2 条套餐</small></td>
+      <td>月付 150GB：¥22（150GB/month）<br>年付特惠 60GB/月：¥96（60GB/year）</td>
+      <td><code>yjx888</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://pp01.yunjixiexianaft.com/#/?code=6Y9vSMcc</code></td>
+      <td><code style="word-break:break-all;font-size:12px;color:#C56A3D;">https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc</code><br><small>与负责人最新提供链接存在差异（最新链接优先级最高，严禁用旧链接覆盖）</small></td>
+    </tr>
+<tr>
+      <td>4</td>
+      <td><strong>神行加速</strong><br><code>shenxingjiasu</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥23<br><small>2 条套餐</small></td>
+      <td>月付 120GB：¥23（120GB/month）<br>年付特惠 60GB/月：¥96（60GB/year）</td>
+      <td><code>xs0077</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://pps123.shenxingaff.com/#/?code=6tQ7zHuC</code></td>
+      <td><code style="word-break:break-all;font-size:12px;color:#C56A3D;">https://pps123.shenxingaff.com/#/?code=6tQ7zHUc</code><br><small>与负责人最新提供链接存在差异（最新链接优先级最高，严禁用旧链接覆盖）</small></td>
+    </tr>
+<tr>
+      <td>5</td>
+      <td><strong>榴莲云</strong><br><code>liulianyuan</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥24<br><small>2 条套餐</small></td>
+      <td>月付 140GB：¥24（140GB/month）<br>年付特惠 60GB/月：¥96（60GB/year）</td>
+      <td><code>ll88</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://123pp01.liulianyunaft.com/#/?code=MsZP3u7G</code></td>
+      <td><code style="word-break:break-all;font-size:12px;color:#C56A3D;">https://pps123.liulianyunaff.com/#/?code=MsZP3u7G</code><br><small>与负责人最新提供链接存在差异（最新链接优先级最高，严禁用旧链接覆盖）</small></td>
+    </tr>
+<tr>
+      <td>6</td>
+      <td><strong>闪电鼠</strong><br><code>shandianshu</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥22<br><small>2 条套餐</small></td>
+      <td>月付 120GB：¥22（120GB/month）<br>年付特惠 60GB/月：¥96（60GB/year）</td>
+      <td><code>sd88</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>7</td>
+      <td><strong>极连云</strong><br><code>jilian</code></td>
+      <td>IPLC/IEPL<br><small>Trojan</small></td>
+      <td>¥9.9<br><small>3 条套餐</small></td>
+      <td>轻量月付 60GB：¥9.9（60GB/month）<br>标准月付 100GB：¥18（100GB/month）<br>进阶 200GB：¥30.5（200GB/month）</td>
+      <td><code>ji8888</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://guangs.jlyvipaff.com/#/?code=VM1rKGUu</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>8</td>
+      <td><strong>光速云</strong><br><code>guangsuyun</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥18<br><small>3 条套餐</small></td>
+      <td>入门月付 100GB：¥18（100GB/month）<br>进阶月付 200GB：¥28（200GB/month）<br>年付特惠 60GB/月：¥96（60GB/year）</td>
+      <td><code>无</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>9</td>
+      <td><strong>隐形人</strong><br><code>yinxingren</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥24<br><small>4 条套餐</small></td>
+      <td>月付 144GB：¥24（144GB/month）<br>黄金 360GB：¥48（360GB/month）<br>年付轻量 80GB/月：¥109（80GB/year）<br>一次性不限时流量包 160GB 起：¥229（160GB/one_time）</td>
+      <td><code>yxr888</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>10</td>
+      <td><strong>飞V</strong><br><code>feiv</code></td>
+      <td>IEPL/BGP专线<br><small>VLESS</small></td>
+      <td>¥25<br><small>4 条套餐</small></td>
+      <td>月付 150GB：¥25（150GB/month）<br>进阶 380GB：¥50（380GB/month）<br>高端 800GB：¥110（800GB/month）<br>一次性不限时流量包 130GB 起：¥189（130GB/one_time）</td>
+      <td><code>fv88</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>11</td>
+      <td><strong>闪跃</strong><br><code>shanyue</code></td>
+      <td>官网实时弹性专线<br><small>VLESS</small></td>
+      <td>官网实时<br><small>0 条套餐</small></td>
+      <td><small style="color:#6B7C73;">无结构化套餐（官网实时弹性）</small></td>
+      <td><code>无</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://7k7k.flapro.lol/#/?code=bXTk7wDp</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>12</td>
+      <td><strong>灵动云</strong><br><code>lingdongyun</code></td>
+      <td>IEPL<br><small>VLESS, Trojan</small></td>
+      <td>¥20<br><small>4 条套餐</small></td>
+      <td>月付 100GB：¥20（100GB/month）<br>进阶 300GB：¥50（300GB/month）<br>年付 70GB/年：¥99（70GB/year）<br>一次性不限时流量包 150GB 起：¥199（150GB/one_time）</td>
+      <td><code>ld888</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>13</td>
+      <td><strong>梯子云</strong><br><code>tiziyun</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥25<br><small>4 条套餐</small></td>
+      <td>月付 125GB：¥25（125GB/month）<br>中阶 350GB：¥60（350GB/month）<br>年付保活 60GB/月：¥89（60GB/year）<br>一次性不限时流量包 120GB 起：¥169（120GB/one_time）</td>
+      <td><code>tzy888</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>14</td>
+      <td><strong>暮光加速</strong><br><code>muguangjiasu</code></td>
+      <td>IPLC/BGP专线<br><small>VLESS</small></td>
+      <td>¥20<br><small>4 条套餐</small></td>
+      <td>月付 120GB：¥20（120GB/month）<br>标准 300GB：¥40（300GB/month）<br>年付轻量 70GB/年：¥109（70GB/year）<br>一次性不限时流量包 150GB 起：¥219（150GB/one_time）</td>
+      <td><code>mm88</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>15</td>
+      <td><strong>浪网</strong><br><code>langwang</code></td>
+      <td>BGP多线/专线出口<br><small>VLESS, Trojan</small></td>
+      <td>¥30<br><small>4 条套餐</small></td>
+      <td>月付 150GB：¥30（150GB/month）<br>进阶 400GB：¥70（400GB/month）<br>年付标准 80GB/月：¥119（80GB/year）<br>一次性不限时流量包 180GB 起：¥239（180GB/one_time）</td>
+      <td><code>lw888</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>16</td>
+      <td><strong>光年梯</strong><br><code>guangnianti</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥18<br><small>3 条套餐</small></td>
+      <td>入门月付 110GB：¥18（110GB/month）<br>晋级 220GB：¥34（220GB/month）<br>年付 50GB/月：¥89（50GB/year）</td>
+      <td><code>GNT80</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>17</td>
+      <td><strong>可信云</strong><br><code>kexin</code></td>
+      <td>IPLC/IEPL<br><small>VLESS</small></td>
+      <td>¥15<br><small>3 条套餐</small></td>
+      <td>月付小包 60GB：¥15（60GB/month）<br>基础版 150GB：¥25（150GB/month）<br>年费礼包 60GB/月：¥96（60GB/year）</td>
+      <td><code>kkk333</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://everett7623.kosingaff.com/#/?code=MABPRm7J</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>18</td>
+      <td><strong>速界</strong><br><code>sujie</code></td>
+      <td>IEPL<br><small>VLESS</small></td>
+      <td>¥15<br><small>3 条套餐</small></td>
+      <td>体验月付 50GB：¥15（50GB/month）<br>极速版 150GB：¥25（150GB/month）<br>年付 70GB/月：¥90（70GB/year）</td>
+      <td><code>sss1111</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://pygllc.speedworldaff.cc/#/code=f3fRpBfX</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>19</td>
+      <td><strong>边缘节点</strong><br><code>bianyuan</code></td>
+      <td>IPLC<br><small>VLESS</small></td>
+      <td>¥15<br><small>3 条套餐</small></td>
+      <td>限时月付 50GB：¥15（50GB/month）<br>标准 120GB：¥22（120GB/month）<br>年付 45GB/月：¥98（45GB/year）</td>
+      <td><code>xk808</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://wep.edgenovaaff.com/#/?code=nr2kdl68</code></td>
+      <td><small style="color:#6B7C73;">待核对最新24条清单</small></td>
+    </tr>
+<tr>
+      <td>20</td>
+      <td><strong>快狸</strong><br><code>kuaili</code></td>
+      <td>IPLC/专线<br><small>VLESS</small></td>
+      <td>¥15<br><small>2 条套餐</small></td>
+      <td>月付小包 30~50GB：¥15（30GB/month）<br>年付 30~50GB/月：¥120（30GB/year）</td>
+      <td><code>无</code></td>
+      <td><code style="word-break:break-all;font-size:12px;">https://fanxiaobin.kuailiaff.com/#/?code=MOD3Jbg2</code></td>
+      <td><code style="word-break:break-all;font-size:12px;color:#C56A3D;">https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F</code><br><small>与负责人最新提供链接存在差异（最新链接优先级最高，严禁用旧链接覆盖）</small></td>
+    </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>缺失资料与新旧项目差异</h2>
+      <ul>
+        <li>独立实测测速/延迟/稳定性字段（speedTest、stability、latency、testDate、testSource、testMethod），旧博客仅含基于规则参数的启发式评分</li>
+<li>流媒体解锁与 AI 兼容性实测记录（streamingSupport、aiCompatibility）及隐私信息核验字段</li>
+<li>品牌官网非推广直连域名（website）与品牌独立 Logo（logo）</li>
+<li>明确国家/地区节点覆盖列表（supportedRegions）与具体设备并发数（旧库统一标为“以官网实时并发规则为准”）</li>
+<li>闪跃（shanyue）具体定价与套餐档位（旧库为官网实时弹性机制，plans.json 中无对应套餐记录）</li>
+<li>套餐级独立 originalPrice / currentPrice / purchaseUrl / source / verifiedAt 字段及季付（quarter）档位</li>
+<li>完整 24 条最新 AFF 原始记录与 23 家去重候选品牌（旧库仅含原定 20 家历史 AFF，不含鲲鹏加速及极连云重复记录等）</li>
+<li>302 跳转接口配置与订单/佣金统计字段（clickId、orderId、orderStatus、confirmedCommission、settlementStatus）</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

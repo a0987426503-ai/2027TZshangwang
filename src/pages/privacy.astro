@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const pageTitle = '隐私政策 - 访问日志、Cookie 与数据保护说明 | 2027梯子上网';
+const pageDescription =
+  '2027梯子上网隐私政策基础框架：说明访问日志、Cookie、用户主动提交信息、数据使用目的、保存与保护、第三方服务及用户隐私权利。';
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/privacy/">
+  <SiteHeader />
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '隐私政策' }]} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <article class="gt-prose">
+        <span class="gt-eyebrow">Privacy · 隐私政策</span>
+        <h1 class="mt-2">隐私政策</h1>
+        <p class="gt-lead">
+          2027梯子上网重视访问者隐私与最小化数据原则。本文档说明本站当前静态阶段及未来扩展时对各类数据的基本处理框架。
+        </p>
+
+        <h2>1. 访问日志</h2>
+        <p>
+          本站目前为纯静态网站架构。实际部署至静态托管或边缘服务器后，基础设施提供商可能会按行业常规记录基础服务端访问日志（例如请求时间、访问路径、HTTP 状态码、浏览器 User-Agent 及来源 IP），用于保障站点运行安全与排查异常流量。本站现阶段未接入任何第三方流量统计或行为分析脚本。
+        </p>
+
+        <h2>2. Cookie 使用说明</h2>
+        <p>
+          当前版本网站不主动写入用于广告定向或跨站追踪的 Cookie，亦未接入第三方广告联盟追踪像素。未来如因站点功能（例如交互偏好保存）需要引入必要技术性本地存储，将在本页明确更新说明。
+        </p>
+
+        <h2>3. 用户主动提交的信息</h2>
+        <p>
+          当前站点尚未上线注册系统、评论区或表单提交功能，不会主动收集您的姓名、邮箱、电话或支付信息。未来若开放纠错表单或联系渠道，您主动提交的信息仅会在对应沟通场景中予以接收。
+        </p>
+
+        <h2>4. 数据使用目的</h2>
+        <p>
+          任何在后续阶段可能产生的最小化必要信息，仅用于以下明确目的：维护站点稳定与防滥用、响应用户主动发起的内容勘误或反馈沟通，以及履行必要的合规披露义务。不会将访问者数据出售或出租给无关第三方。
+        </p>
+
+        <h2>5. 数据保存和保护</h2>
+        <p>
+          我们将遵循最小必要保存期限原则，仅在实现上述目的所需的最短时间内保留相关记录，并采取合理的传输加密（HTTPS）与访问权限控制措施降低数据泄露风险。
+        </p>
+
+        <h2>6. 第三方服务与外部链接</h2>
+        <p>
+          本站页面可能包含指向外部文档、开源工具或第三方品牌官网的跳转链接。一旦您离开 2027梯子上网 进入第三方网站，该网站对您数据的收集与处理将受其自身隐私政策约束，建议您在交互前先行查阅。
+        </p>
+
+        <h2>7. 用户隐私权利</h2>
+        <p>
+          对于未来在沟通或反馈过程中留存的个人相关联系信息，您有权依法请求查询、更正或删除，亦可通过浏览器设置自主管理本地缓存与 Cookie 权限。
+        </p>
+
+        <h2>8. 联系方式</h2>
+        <p>
+          如对本隐私政策有任何疑问或行使隐私权利的请求，请参阅<a href="/contact/" class="gt-link">联系本站</a>页面（当前对外联系通道处于待配置状态，启用后将同步更新于该页）。
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/" class="gt-btn gt-btn-primary">返回首页</a>
+          <a href="/disclaimer/" class="gt-btn gt-btn-secondary">查看免责声明</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

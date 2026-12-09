@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 07-A 排行榜验收报告 - 环球梯</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 22px; font-weight: 700; color: #183B35; }
+    .table-wrap { overflow-x: auto; border: 1px solid #E4E9E3; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 13px; }
+    th { background: #F0F3EE; text-align: left; padding: 10px 12px; border-bottom: 1px solid #E4E9E3; }
+    td { padding: 10px 12px; border-bottom: 1px solid #E4E9E3; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 07-A：20 家机场品牌排行榜验收报告</h1>
+      <p>页面路径：<code>/ranking/</code> ｜ 页面标题：<code>环球梯机场排行榜 - 20家品牌参数与真实套餐汇总 | 环球梯</code></p>
+      <div class="stats">
+        <div class="stat"><div>渲染品牌数</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>AFF 逐字匹配</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>安全新窗口属性</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>桌面横向溢出</div><div class="num">无</div></div>
+        <div class="stat"><div>手机横向溢出</div><div class="num">无</div></div>
+        <div class="stat"><div>手机最小按钮高</div><div class="num">44 px</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>排行榜渲染顺序与 AFF 逐字校验明细</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>最终排名</th><th>品牌</th><th>ID</th><th>最新 AFF 链接（与 aff-links.json 一致）</th><th>优惠码</th><th>属性核验</th></tr></thead>
+          <tbody>
+            <tr><td>#1</td><td><strong>环球梯</strong></td><td><code>huanqiuti</code></td><td><code>https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0</code></td><td><code>HQ66</code></td><td>通过</td></tr>
+<tr><td>#2</td><td><strong>大佬云</strong></td><td><code>dalaoyun</code></td><td><code>https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa</code></td><td><code>dly88</code></td><td>通过</td></tr>
+<tr><td>#3</td><td><strong>云界线</strong></td><td><code>yunjixiexian</code></td><td><code>https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc</code></td><td><code>yjx888</code></td><td>通过</td></tr>
+<tr><td>#4</td><td><strong>闪电鼠</strong></td><td><code>shandianshu</code></td><td><code>https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB</code></td><td><code>sds88</code></td><td>通过</td></tr>
+<tr><td>#5</td><td><strong>榴莲云</strong></td><td><code>liulianyuan</code></td><td><code>https://pps123.liulianyunaff.com/#/?code=MsZP3u7G</code></td><td><code>ll88</code></td><td>通过</td></tr>
+<tr><td>#6</td><td><strong>神行加速</strong></td><td><code>shenxingjiasu</code></td><td><code>https://pps123.shenxingaff.com/#/?code=6tQ7zHUc</code></td><td><code>sx0077</code></td><td>通过</td></tr>
+<tr><td>#7</td><td><strong>极连云</strong></td><td><code>jilian</code></td><td><code>https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO</code></td><td><code>JLY888</code></td><td>通过</td></tr>
+<tr><td>#8</td><td><strong>光速云</strong></td><td><code>guangsuyun</code></td><td><code>https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90</code></td><td><code>null（未提供）</code></td><td>通过</td></tr>
+<tr><td>#9</td><td><strong>飞V</strong></td><td><code>feiv</code></td><td><code>https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB</code></td><td><code>null（未提供）</code></td><td>通过</td></tr>
+<tr><td>#10</td><td><strong>可信云</strong></td><td><code>kexin</code></td><td><code>https://everett7623.kosingaff.com/#/?code=sFKkfEYs</code></td><td><code>kxy80</code></td><td>通过</td></tr>
+<tr><td>#11</td><td><strong>灵动云</strong></td><td><code>lingdongyun</code></td><td><code>https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH</code></td><td><code>null（未提供）</code></td><td>通过</td></tr>
+<tr><td>#12</td><td><strong>快狸</strong></td><td><code>kuaili</code></td><td><code>https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F</code></td><td><code>kl888</code></td><td>通过</td></tr>
+<tr><td>#13</td><td><strong>边缘节点</strong></td><td><code>bianyuan</code></td><td><code>https://wep.edgenovaaff.com/#/?code=mLLL6h6F</code></td><td><code>xk808</code></td><td>通过</td></tr>
+<tr><td>#14</td><td><strong>隐形人</strong></td><td><code>yinxingren</code></td><td><code>https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7</code></td><td><code>null（未提供）</code></td><td>通过</td></tr>
+<tr><td>#15</td><td><strong>梯子云</strong></td><td><code>tiziyun</code></td><td><code>https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB</code></td><td><code>null（未提供）</code></td><td>通过</td></tr>
+<tr><td>#16</td><td><strong>暮光加速</strong></td><td><code>muguangjiasu</code></td><td><code>https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV</code></td><td><code>null（未提供）</code></td><td>通过</td></tr>
+<tr><td>#17</td><td><strong>浪网</strong></td><td><code>langwang</code></td><td><code>https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH</code></td><td><code>null（未提供）</code></td><td>通过</td></tr>
+<tr><td>#18</td><td><strong>闪跃</strong></td><td><code>shanyue</code></td><td><code>https://7k7k.flapro.lol/#/?code=bXTk7wDp</code></td><td><code>null（未提供）</code></td><td>通过</td></tr>
+<tr><td>#19</td><td><strong>速界</strong></td><td><code>sujie</code></td><td><code>https://pygllc.speedworldaff.cc/#/?code=kcoensXG</code></td><td><code>sujie888</code></td><td>通过</td></tr>
+<tr><td>#20</td><td><strong>光年梯</strong></td><td><code>guangnianti</code></td><td><code>https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO</code></td><td><code>GNT80</code></td><td>通过</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

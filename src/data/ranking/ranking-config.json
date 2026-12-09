@@ -1,0 +1,27 @@
+{
+  "sourceProject": "D:\\公司赞助\\2027jichangsys.blog",
+  "sourceFiles": [
+    "src/data/site.json",
+    "src/lib/lab-store.ts",
+    "src/lib/lab-ranking.ts"
+  ],
+  "algorithm": "mulberry32_deterministicShuffle",
+  "shuffleSeed": 202797,
+  "championId": "huanqiuti",
+  "fixedTop1To3": [
+    "huanqiuti",
+    "dalaoyun",
+    "yunjixiexian"
+  ],
+  "shuffle4To6": [
+    "shenxingjiasu",
+    "liulianyuan",
+    "shandianshu"
+  ],
+  "fixed7To8": [
+    "jilian",
+    "guangsuyun"
+  ],
+  "shuffle9To20Rule": "其余12家品牌按id升序排列后使用deterministicShuffle(seed: 202797)排序",
+  "totalBrands": 20
+}

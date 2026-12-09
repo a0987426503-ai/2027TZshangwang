@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { affMapping, getPlansForBrand, rankingConfig } from '../lib/data-store';
+import { resolveRankedBrands } from '../lib/ranking';
+
+const pageTitle = '机场排行榜 - 20家品牌参数与真实套餐汇总 | 2027梯子上网';
+const pageDescription =
+  '2027梯子上网机场排行榜集中展示 20 家正式收录机场品牌的最新推广入口、真实套餐周期与价格、优惠码及固定与确定性随机排序说明，未实测字段统一标注待验证。';
+
+const rankedBrands = resolveRankedBrands();
+const affByBrandId = new Map(affMapping.officialBrandsAff.map((item) => [item.brandId, item]));
+
+const periodLabels: Record<string, string> = {
+  month: '月付',
+  year: '年付',
+  one_time: '一次性不限时',
+};
+
+function formatPeriod(period: string): string {
+  return periodLabels[period] ?? period;
+}
+
+function getRankTierLabel(rankPosition: number): { label: string; isTop3: boolean; isFixed78: boolean } {
+  if (rankPosition <= 3) {
+    return { label: `第 ${rankPosition} 名 · 固定推荐位`, isTop3: true, isFixed78: false };
+  }
+  if (rankPosition <= 6) {
+    return { label: `第 ${rankPosition} 名 · 4–6 池内随机`, isTop3: false, isFixed78: false };
+  }
+  if (rankPosition <= 8) {
+    return { label: `第 ${rankPosition} 名 · 固定推荐位`, isTop3: false, isFixed78: true };
+  }
+  return { label: `第 ${rankPosition} 名 · 种子 ${rankingConfig.shuffleSeed} 排序`, isTop3: false, isFixed78: false };
+}
+
+const brandEntries = rankedBrands.map((brand, index) => {
+  const position = index + 1;
+  const plans = getPlansForBrand(brand.id);
+  const aff = affByBrandId.get(brand.id);
+  const rankMeta = getRankTierLabel(position);
+  const uniquePeriods = Array.from(new Set(plans.map((p) => formatPeriod(p.period))));
+
+  return {
+    brand,
+    position,
+    plans,
+    uniquePeriods,
+    affiliateUrl: aff?.affiliateUrl ?? brand.affiliateUrl,
+    discountCode: aff ? aff.discountCode : brand.discountCode,
+    rankMeta,
+  };
+});
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/ranking/">
+  <SiteHeader />
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场排行榜' }]} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <header class="max-w-3xl">
+        <span class="gt-eyebrow">Official Directory · 20 Brands</span>
+        <h1 class="mt-2">2027 机场排行榜</h1>
+        <p class="gt-lead">
+          汇集已迁移的 {brandEntries.length} 家正式机场品牌档案、{brandEntries.reduce((sum, e) => sum + e.plans.length, 0)} 条真实套餐及最新官方推广入口。尚未完成独立实测的指标统一标注为“待验证”，不展示虚构评分或用户评价。
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="/compare/" class="gt-btn gt-btn-secondary min-h-[44px]">进入套餐横向对比</a>
+        </div>
+      </header>
+
+      <div class="gt-callout gt-callout-accent mt-6">
+        <div class="gt-callout-title">排序规则与商业推广说明</div>
+        <p class="text-xs leading-relaxed text-[var(--gt-text-muted)] sm:text-sm">
+          本榜严格沿用既定规则：第 1–3 名（环球梯、大佬云、云界线）与第 7–8 名（极连云、光速云）为固定展示位；第 4–6 名在对应候选池内随机排列；第 9–20 名按确定性算法（种子 <code>{rankingConfig.shuffleSeed}</code>）排序。访客通过官方推广入口进入机场并完成符合规则的有效购买且经服务商确认后，方可能产生合作佣金；单纯点击链接不代表成交或佣金收入。详细原则见<a href="/disclosure/" class="gt-link">商业推广披露</a>。
+        </p>
+      </div>
+
+      <section aria-label="20家机场品牌排行榜列表" class="mt-8 space-y-5">
+        {brandEntries.map(({ brand, position, plans, uniquePeriods, affiliateUrl, discountCode, rankMeta }) => (
+          <article
+            id={`brand-${brand.id}`}
+            class:list={[
+              'gt-card flex flex-col gap-5',
+              rankMeta.isTop3 && 'border-l-4 border-l-[var(--gt-primary)]',
+              rankMeta.isFixed78 && 'border-l-4 border-l-[var(--gt-accent)]',
+            ]}
+          >
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class:list={['gt-rank', rankMeta.isTop3 && 'gt-rank-top']}>
+                    #{position}
+                  </span>
+                  <h2 class="m-0 text-xl font-bold text-[var(--gt-heading)] break-words">
+                    {brand.name}
+                  </h2>
+                  <span
+                    class:list={[
+                      'gt-badge',
+                      rankMeta.isTop3
+                        ? 'gt-badge-primary'
+                        : rankMeta.isFixed78
+                          ? 'gt-badge-accent'
+                          : 'gt-badge-neutral',
+                    ]}
+                  >
+                    {rankMeta.label}
+                  </span>
+                </div>
+
+                <p class="mt-3 text-sm leading-relaxed text-[var(--gt-text)]">
+                  {brand.highlight_summary}
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="gt-tag">线路：{brand.line_type_raw}</span>
+                  <span class="gt-tag">协议：{brand.protocols.join(' / ')}</span>
+                  <span class="gt-tag">上线：{brand.launched_year} 年</span>
+                  <span class="gt-tag">实测状态：{brand.verificationStatus === 'pending_verification' ? '待验证' : brand.verificationStatus}</span>
+                </div>
+              </div>
+
+              <div class="grid w-full shrink-0 grid-cols-1 gap-3 rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)] p-4 sm:grid-cols-2 lg:w-[360px]">
+                <div class="min-w-0">
+                  <div class="text-xs text-[var(--gt-text-muted)]">套餐数量</div>
+                  <div class="mt-0.5 text-sm font-semibold text-[var(--gt-heading)]">
+                    {plans.length > 0 ? `${plans.length} 个套餐` : '0 个（待验证）'}
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs text-[var(--gt-text-muted)]">套餐周期</div>
+                  <div class="mt-0.5 text-sm font-semibold text-[var(--gt-heading)]">
+                    {uniquePeriods.length > 0 ? uniquePeriods.join(' / ') : '待验证'}
+                  </div>
+                </div>
+                <div class="min-w-0 sm:col-span-2">
+                  <div class="text-xs text-[var(--gt-text-muted)]">套餐价格信息</div>
+                  <div class="mt-0.5 text-sm font-medium text-[var(--gt-heading)] break-words">
+                    {plans.length > 0 ? brand.plans_summary : '暂无固定报价（官网实时弹性方案，待验证）'}
+                  </div>
+                </div>
+                <div class="min-w-0 sm:col-span-2">
+                  <div class="text-xs text-[var(--gt-text-muted)]">最新优惠码</div>
+                  <div class="mt-1 flex items-center gap-2">
+                    {discountCode ? (
+                      <code class="rounded border border-[var(--gt-border)] bg-white px-2 py-0.5 font-mono text-xs font-bold text-[var(--gt-accent)]">
+                        {discountCode}
+                      </code>
+                    ) : (
+                      <span class="text-xs font-medium text-[var(--gt-text-muted)]">
+                        未提供优惠码（按官网直购价）
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 border-t border-[var(--gt-border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href={`/go/${brand.id}/`}
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="gt-btn gt-btn-accent min-h-[44px]"
+                >
+                  官方推广入口
+                </a>
+                <a
+                  href={`/brands/${brand.id}/`}
+                  class="gt-btn gt-btn-secondary min-h-[44px]"
+                >
+                  查看详情
+                </a>
+              </div>
+              <span class="text-xs text-[var(--gt-text-muted)]">
+                档案 ID：<code>{brand.id}</code> ｜ 资料更新：{brand.data_updated_at}
+              </span>
+            </div>
+
+            <details id={`detail-${brand.id}`} class="rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-bg)] p-4">
+              <summary class="cursor-pointer text-sm font-semibold text-[var(--gt-primary)]">
+                展开 {brand.name} 套餐明细与待验证状态
+              </summary>
+
+              <div class="mt-4 space-y-4">
+                {plans.length > 0 ? (
+                  <div class="gt-table-wrap">
+                    <table class="gt-table">
+                      <thead>
+                        <tr>
+                          <th>套餐名称</th>
+                          <th>计费周期</th>
+                          <th>价格</th>
+                          <th>流量配额</th>
+                          <th>备注</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {plans.map((plan) => (
+                          <tr>
+                            <td class="font-medium text-[var(--gt-heading)]">{plan.name}</td>
+                            <td>{formatPeriod(plan.period)}</td>
+                            <td class="gt-table-num font-semibold text-[var(--gt-primary)]">
+                              ¥{plan.price} {plan.currency}
+                            </td>
+                            <td class="gt-table-num">{plan.data_gb} GB</td>
+                            <td class="text-xs text-[var(--gt-text-muted)]">{plan.note || '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p class="m-0 text-sm text-[var(--gt-text-muted)]">
+                    当前暂无结构化固定套餐记录，价格与流量规则以服务商官网实时公示为准（状态：待验证）。
+                  </p>
+                )}
+
+                <div class="grid grid-cols-1 gap-2 border-t border-[var(--gt-border)] pt-3 text-xs text-[var(--gt-text-muted)] sm:grid-cols-3">
+                  <div>测速与延迟：{brand.speedTest} / {brand.latency}</div>
+                  <div>流媒体与 AI 兼容：{brand.streamingSupport} / {brand.aiCompatibility}</div>
+                  <div>独立测评详情页：待后续阶段上线</div>
+                </div>
+              </div>
+            </details>
+          </article>
+        ))}
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

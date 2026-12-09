@@ -1,0 +1,74 @@
+---
+import type { ScenarioTopic } from '../types/blog';
+
+interface Props {
+  scenarios?: ScenarioTopic[];
+}
+
+const defaultScenarios: ScenarioTopic[] = [
+  {
+    id: 'remote-work',
+    kicker: '专题预留 01',
+    title: '跨境研发与远程办公',
+    description: '聚焦代码托管、文档协同、SSH 与视频会议对低抖动与长连接稳定性的需求框架。',
+    targetAudience: '面向开发者、远程团队与跨境运营人员',
+    href: '#scenarios',
+  },
+  {
+    id: 'ai-research',
+    kicker: '专题预留 02',
+    title: 'AI 工具与海外文献检索',
+    description: '整理生成式 AI 平台与学术资源访问时的出口一致性、会话保活与分流配置要点。',
+    targetAudience: '面向科研人员、内容创作者与高频 AI 使用者',
+    href: '#scenarios',
+  },
+  {
+    id: 'multi-device',
+    kicker: '专题预留 03',
+    title: '多端协同与软路由分流',
+    description: '梳理手机、桌面设备与家庭网关之间的规则同步思路，避免重复维护配置。',
+    targetAudience: '面向拥有多台终端的进阶网络用户',
+    href: '#scenarios',
+  },
+  {
+    id: 'onboarding',
+    kicker: '专题预留 04',
+    title: '零基础入门与安全基线',
+    description: '帮助新手理解节点、订阅、规则分流与本地隐私防护的基本概念，降低踩坑概率。',
+    targetAudience: '面向首次接触代理工具链的入门读者',
+    href: '#scenarios',
+  },
+];
+
+const { scenarios = defaultScenarios } = Astro.props;
+---
+
+<section id="scenarios" class="gt-section border-t border-[var(--gt-border)] bg-[var(--gt-surface)]">
+  <div class="gt-container">
+    <div class="max-w-2xl">
+      <span class="gt-eyebrow">Use-Case Hubs</span>
+      <h2 class="mt-2">场景专题规划区</h2>
+      <p class="gt-muted">
+        不同网络场景对带宽、延迟抖动和出口 IP 洁净度的侧重点各不相同。本区域预留四大核心需求专题框架，后续将结合实测数据陆续填充，不预设虚构案例。
+      </p>
+    </div>
+
+    <div class="gt-grid-two mt-8">
+      {scenarios.map((item) => (
+        <article class="gt-card gt-topic-card">
+          <div class="flex items-center justify-between gap-2">
+            <span class="gt-topic-kicker">{item.kicker}</span>
+            <span class="gt-badge gt-badge-neutral">专题框架预留</span>
+          </div>
+          <h3 class="mt-1 text-lg">{item.title}</h3>
+          <p class="text-sm leading-relaxed text-[var(--gt-text-muted)]">
+            {item.description}
+          </p>
+          <div class="mt-auto border-t border-[var(--gt-border)] pt-3 text-xs text-[var(--gt-secondary)]">
+            适用人群：{item.targetAudience}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
