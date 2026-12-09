@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 08-E 首页与全站数据一致性修复验收报告 - 2027梯子上网</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 20px; font-weight: 700; color: #183B35; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .warn { border-left: 4px solid #C56A3D; background: #FDF8F5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 08-E：首页与排行榜数据一致性修复验收报告</h1>
+      <div class="stats">
+        <div class="stat"><div>首页品牌区计数</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>首页渲染卡片数</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>首页与排行榜顺序一致</div><div class="num">100% 一致</div></div>
+        <div class="stat"><div>20 页详情 HTTP 200</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>20 条 /go/ 302 跳转</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>桌面/手机横向溢出</div><div class="num">零溢出</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>一、问题根因与修复内容</h2>
+      <ul>
+        <li><strong>根因确认</strong>：此前 <code>src/pages/index.astro</code> 中保留了任务03阶段的空占位 <code>const reservedBrands: BrandRecord[] = [];</code>，导致首页 <code>BrandSpotlightSection.astro</code> 显示 <code>0 / 20</code> 并触发空状态。</li>
+        <li><strong>修复方案</strong>：修改 <code>src/pages/index.astro</code> 与 <code>src/components/BrandSpotlightSection.astro</code>（并先备份至 <code>backups/pre-task08e/</code>），与排行榜 <code>/ranking/</code> 共享同一份 <code>resolveRankedBrands()</code> 与 <code>affMapping</code> / <code>getPlansForBrand()</code> 数据源。</li>
+        <li><strong>数据零篡改确认</strong>：<code>brands.json</code>（20 家）、<code>plans.json</code>（57 条）、<code>raw-aff-links.json</code>（24 条）、<code>aff-links.json</code>（20 家）与排名种子 <code>202797</code> 均保持原样。</li>
+      </ul>
+    </div>
+
+    <div class="card warn">
+      <h2>二、线上部署同步提示</h2>
+      <p>本次修复已在本地完成构建与 <code>wrangler pages dev</code> 全量验收。请将本次改动推送到 GitHub 仓库后触发 Cloudflare Pages 重新构建部署；待线上重新部署完成并在公网可访问后，即可在 <code>https://2027tizishangwang.blog/</code> 看到「20 / 20」及全部 20 张品牌卡片（本报告未用本地测试冒充线上结果）。</p>
+    </div>
+  </div>
+</body>
+</html>

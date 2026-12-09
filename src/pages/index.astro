@@ -8,14 +8,34 @@ import TechTopicsSection from '../components/TechTopicsSection.astro';
 import ScenarioSection from '../components/ScenarioSection.astro';
 import MethodologySection from '../components/MethodologySection.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { affMapping, getPlansForBrand } from '../lib/data-store';
+import { resolveRankedBrands } from '../lib/ranking';
 import type { BrandRecord } from '../types/blog';
 
 const pageTitle = '2027梯子上网 - 专业网络技术与机场品牌评测博客';
 const pageDescription =
   '2027梯子上网是专注代理协议解析、客户端配置教程、网络分流排障与机场品牌横向评测的独立科技媒体，提供可核验的参数对比与透明披露说明。';
 
-// 预留 20 家品牌数据接入位（当前任务阶段保持为空，禁止虚构数据）
-const reservedBrands: BrandRecord[] = [];
+const rankedBrands = resolveRankedBrands();
+const affByBrandId = new Map(affMapping.officialBrandsAff.map((item) => [item.brandId, item]));
+
+const officialBrandCards: BrandRecord[] = rankedBrands.map((brand) => {
+  const aff = affByBrandId.get(brand.id);
+  const plans = getPlansForBrand(brand.id);
+  return {
+    slug: brand.id,
+    name: brand.name,
+    summary: brand.plans_summary,
+    protocols: brand.protocols,
+    regions: [],
+    lineType: brand.line_type_raw,
+    plansCount: plans.length,
+    reviewHref: `/brands/${brand.id}/`,
+    affiliateRedirectPath: `/go/${brand.id}/`,
+    discountCode: aff ? aff.discountCode : brand.discountCode,
+    affiliateDisclosure: brand.affiliateEnabled,
+  };
+});
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/">
@@ -24,7 +44,7 @@ const reservedBrands: BrandRecord[] = [];
   <main id="main-content">
     <HeroSection />
     <CoreEntriesSection />
-    <BrandSpotlightSection brands={reservedBrands} plannedCapacity={20} />
+    <BrandSpotlightSection brands={officialBrandCards} plannedCapacity={20} />
     <TechTopicsSection />
     <ScenarioSection />
     <MethodologySection />

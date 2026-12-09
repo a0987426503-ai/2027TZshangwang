@@ -8,7 +8,11 @@ export interface BrandRecord {
   summary: string;
   protocols: string[];
   regions: string[];
+  lineType?: string;
+  plansCount?: number;
   reviewHref?: string;
+  affiliateRedirectPath?: string;
+  discountCode?: string | null;
   affiliateDisclosure?: boolean;
 }
 
