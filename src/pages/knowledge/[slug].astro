@@ -1,0 +1,20 @@
+---
+import KnowledgeArticleView from '../../components/KnowledgeArticleView.astro';
+import { enrichedKnowledgeArticles } from '../../lib/knowledge';
+import type { EnrichedKnowledgeArticle } from '../../lib/knowledge';
+
+export function getStaticPaths() {
+  return enrichedKnowledgeArticles.map((entry) => ({
+    params: { slug: entry.article.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: EnrichedKnowledgeArticle;
+}
+
+const { entry } = Astro.props;
+---
+
+<KnowledgeArticleView entry={entry} />

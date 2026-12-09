@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>TASK 18 全站智能搜索功能验收报告</title><style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f8f5; color: #25312c; max-width: 1120px; margin: 28px auto; padding: 0 20px; line-height: 1.6; }
+    h1, h2, h3 { color: #183b35; }
+    .card { background: #fff; border: 1px solid #e4e9e3; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid #e4e9e3; padding: 8px 10px; text-align: left; }
+    th { background: #f0f4ef; color: #183b35; }
+    .ok { color: #166534; font-weight: 700; }
+    .bad { color: #991b1b; font-weight: 700; }
+    code { background: #eef2ed; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style></head><body>
+  <h1>TASK 18：全站智能搜索系统与内容发现功能验收报告</h1>
+  <div class="card">
+    <p><strong>总体状态：</strong><span class="ok">全部通过</span></p>
+    <ul>
+      <li>路由 <code>/search/</code> HTTP 200：<span class="ok">68/68 全站路由正常</span></li>
+      <li>索引覆盖条目总数：<strong>115 条</strong>（page: 2，brand: 20，plan: 57，review: 20，knowledge: 12，topic: 4）</li>
+      <li>弹窗快捷搜索（<code>#header-search-trigger</code> + <code>Esc</code> 焦点恢复）：<span class="ok">PASS</span></li>
+      <li>首页 Hero 搜索建议：<code>#hero-search-suggestions</code> 条数 5，<span class="ok">PASS</span></li>
+      <li>本地搜索历史（仅 <code>localStorage</code> 存储，零 POST 上传）：<span class="ok">PASS</span></li>
+      <li>空状态与一键清空：<code>#search-empty-state</code> + <code>#empty-reset-btn</code> <span class="ok">PASS</span></li>
+      <li><code>/compare/?brand=huanqiuti</code> 跳转联动预选：<span class="ok">PASS</span></li>
+      <li>品牌详情 / 评测详情快捷搜索入口（&gt;=44px）：<span class="ok">PASS</span></li>
+      <li>移动端 390px 汉堡菜单搜索入口：<span class="ok">PASS</span></li>
+      <li>触控高度检查（<code>&gt;= 44px</code>）：<span class="ok">全部达标</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>搜索场景实测记录（Headless Chrome）</h2>
+    <table><thead><tr><th>测试场景</th><th>查询词</th><th>分类过滤</th><th>命中数量</th><th>关键词高亮</th><th>示例跳转</th></tr></thead><tbody>
+      <tr><td>中文品牌名检索</td><td><code>环球梯</code></td><td><code>all</code></td><td>4</td><td><span class="ok">&lt;mark&gt;</span></td><td><code>/reviews/huanqiuti/, /compare/?brand=huanqiuti</code></td></tr><tr><td>英文ID检索</td><td><code>dalaoyun</code></td><td><code>all</code></td><td>5</td><td><span class="ok">&lt;mark&gt;</span></td><td><code>/reviews/dalaoyun/, /brands/dalaoyun/</code></td></tr><tr><td>拼音首字母检索 (hqt)</td><td><code>hqt</code></td><td><code>all</code></td><td>4</td><td>N/A（字段匹配）</td><td><code>/brands/huanqiuti/, /reviews/huanqiuti/</code></td></tr><tr><td>拼音全拼检索 (liulian)</td><td><code>liulian</code></td><td><code>all</code></td><td>4</td><td><span class="ok">&lt;mark&gt;</span></td><td><code>/reviews/liulianyuan/, /brands/liulianyuan/</code></td></tr><tr><td>套餐价格检索 (96元)</td><td><code>96元</code></td><td><code>plan</code></td><td>8</td><td>N/A（字段匹配）</td><td><code>/compare/?brand=huanqiuti, /compare/?brand=dalaoyun</code></td></tr><tr><td>多关键词AND检索 (96元 年付)</td><td><code>96元 年付</code></td><td><code>all</code></td><td>23</td><td><span class="ok">&lt;mark&gt;</span></td><td><code>/compare/?brand=huanqiuti, /compare/?brand=dalaoyun</code></td></tr><tr><td>技术协议多关键词 (VLESS Reality)</td><td><code>VLESS Reality</code></td><td><code>knowledge</code></td><td>1</td><td><span class="ok">&lt;mark&gt;</span></td><td><code>/knowledge/vless-reality-protocol-guide/</code></td></tr><tr><td>无结果空状态</td><td><code>不存在的测试关键词xyz999</code></td><td><code>all</code></td><td>0（触发空状态）</td><td>N/A（字段匹配）</td><td><code>-</code></td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h2>四端视口横向溢出检查（1440 / 768 / 430 / 390）</h2>
+    <table><thead><tr><th>视口</th><th>页面</th><th>scrollWidth / innerWidth</th><th>结果</th></tr></thead><tbody>
+      <tr><td><code>desktop_1440</code></td><td><code>/</code></td><td>1425 / 1440</td><td class="ok">0 溢出</td></tr><tr><td><code>desktop_1440</code></td><td><code>/search/</code></td><td>1425 / 1440</td><td class="ok">0 溢出</td></tr><tr><td><code>desktop_1440</code></td><td><code>/search/?q=%E7%8E%AF%E7%90%83%E6%A2%AF</code></td><td>1425 / 1440</td><td class="ok">0 溢出</td></tr><tr><td><code>desktop_1440</code></td><td><code>/brands/huanqiuti/</code></td><td>1425 / 1440</td><td class="ok">0 溢出</td></tr><tr><td><code>desktop_1440</code></td><td><code>/reviews/huanqiuti/</code></td><td>1425 / 1440</td><td class="ok">0 溢出</td></tr><tr><td><code>desktop_1440</code></td><td><code>/compare/</code></td><td>1425 / 1440</td><td class="ok">0 溢出</td></tr><tr><td><code>tablet_768</code></td><td><code>/</code></td><td>753 / 768</td><td class="ok">0 溢出</td></tr><tr><td><code>tablet_768</code></td><td><code>/search/</code></td><td>753 / 768</td><td class="ok">0 溢出</td></tr><tr><td><code>tablet_768</code></td><td><code>/search/?q=%E7%8E%AF%E7%90%83%E6%A2%AF</code></td><td>753 / 768</td><td class="ok">0 溢出</td></tr><tr><td><code>tablet_768</code></td><td><code>/brands/huanqiuti/</code></td><td>753 / 768</td><td class="ok">0 溢出</td></tr><tr><td><code>tablet_768</code></td><td><code>/reviews/huanqiuti/</code></td><td>753 / 768</td><td class="ok">0 溢出</td></tr><tr><td><code>tablet_768</code></td><td><code>/compare/</code></td><td>753 / 768</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_430</code></td><td><code>/</code></td><td>430 / 430</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_430</code></td><td><code>/search/</code></td><td>430 / 430</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_430</code></td><td><code>/search/?q=%E7%8E%AF%E7%90%83%E6%A2%AF</code></td><td>430 / 430</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_430</code></td><td><code>/brands/huanqiuti/</code></td><td>430 / 430</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_430</code></td><td><code>/reviews/huanqiuti/</code></td><td>430 / 430</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_430</code></td><td><code>/compare/</code></td><td>430 / 430</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_390</code></td><td><code>/</code></td><td>390 / 390</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_390</code></td><td><code>/search/</code></td><td>390 / 390</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_390</code></td><td><code>/search/?q=%E7%8E%AF%E7%90%83%E6%A2%AF</code></td><td>390 / 390</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_390</code></td><td><code>/brands/huanqiuti/</code></td><td>390 / 390</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_390</code></td><td><code>/reviews/huanqiuti/</code></td><td>390 / 390</td><td class="ok">0 溢出</td></tr><tr><td><code>mobile_390</code></td><td><code>/compare/</code></td><td>390 / 390</td><td class="ok">0 溢出</td></tr>
+    </tbody></table>
+  </div>
+  </body></html>

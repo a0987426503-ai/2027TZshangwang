@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TASK 16 性能与本地 Core Web Vitals 测试报告 - 2027梯子上网</title>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;background:#F7F8F5;color:#25312C;margin:0;padding:32px 20px;line-height:1.65}.wrap{max-width:1180px;margin:0 auto}.card{background:#FFF;border:1px solid #E4E9E3;border-radius:10px;padding:22px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}.stat{background:#F0F3EE;padding:12px 14px;border-radius:8px}.stat b{display:block;font-size:20px;color:#183B35}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #E4E9E3;padding:8px 10px;text-align:left}th{background:#F0F3EE}.ok{color:#183B35;font-weight:700}.notice{border-left:4px solid #AD582E;background:#FDF8F5;padding:12px 16px;border-radius:6px;font-size:13px;margin:12px 0}img{max-width:100%;border:1px solid #E4E9E3;border-radius:8px}</style></head><body><div class="wrap">
+<div class="card"><h1>TASK 16：全站性能优化与本地 Core Web Vitals 实测报告</h1>
+<div class="notice"><strong>声明：</strong>以下 LCP / CLS / 交互延迟为本地 <code>127.0.0.1</code>（<code>wrangler pages dev ./dist</code> + 无头 Chrome 1440×900）实测模拟数据，不代表真实公网用户群体现场（CrUX）统计数据。</div>
+<div class="grid">
+  <div class="stat"><span>构建静态包总体积</span><b>47.6 KB</b></div>
+  <div class="stat"><span>系统字体零阻塞加载</span><b>0 远程字体文件</b></div>
+  <div class="stat"><span>静态资源缓存规则</span><b>_astro 1年 / SVG 7天</b></div>
+  <div class="stat"><span>4端视口 40项检查</span><b>0 横向溢出</b></div>
+</div></div>
+<div class="card"><h2>一、构建产物 (_astro) 与核心页面资源优化情况</h2>
+<ul>
+  <li>公共样式单包 <code>SiteFooter.CFUwpAgp.css</code>：<strong>41.0 KB</strong>，无冗余第三方 CSS 框架。</li>
+  <li>全站仅 <code>/compare/</code> 搭载按需客户端筛选脚本（<strong>6.6 KB</strong>），无 React/Vue 运行时水合体积开销。</li>
+  <li>首页 <code>/hero-topology.svg</code>（2.3 KB）已新增 <code>&lt;link rel="preload" as="image"&gt;</code> 与 <code>loading="eager" fetchpriority="high"</code>；内页 8 张 SVG 图表平均 5.9 KB 均采用显式尺寸 + <code>loading="lazy"</code>。</li>
+  <li><code>public/_headers</code> 为 <code>/_astro/*</code> 下发 <code>public, max-age=31536000, immutable</code>，实测返回：<code>public, max-age=31536000, immutable</code>。</li>
+</ul></div>
+<div class="card"><h2>二、本地可重复 Core Web Vitals（LCP / CLS / 交互响应）实测表</h2>
+<table><thead><tr><th>测试页面路由</th><th>DOM 节点数</th><th>本地 LCP (ms)</th><th>本地 CLS</th><th>交互响应耗时 (ms)</th><th>DOMContentLoaded (ms)</th></tr></thead>
+<tbody><tr><td><code>/</code></td><td>828</td><td>336 ms</td><td class="ok">0</td><td>6.2 ms</td><td>310.9 ms</td></tr><tr><td><code>/ranking/</code></td><td>1589</td><td>236 ms</td><td class="ok">0</td><td>12.7 ms</td><td>40.8 ms</td></tr><tr><td><code>/compare/</code></td><td>2494</td><td>172 ms</td><td class="ok">0</td><td>41.4 ms</td><td>150.7 ms</td></tr><tr><td><code>/reviews/</code></td><td>631</td><td>232 ms</td><td class="ok">0</td><td>9.8 ms</td><td>36.1 ms</td></tr><tr><td><code>/knowledge/</code></td><td>464</td><td>252 ms</td><td class="ok">0</td><td>12.9 ms</td><td>34.1 ms</td></tr><tr><td><code>/topics/annual-and-monthly-tiers/</code></td><td>402</td><td>244 ms</td><td class="ok">0</td><td>11.4 ms</td><td>212 ms</td></tr></tbody></table></div>
+<div class="card"><h2>三、桌面端与移动端渲染截图</h2>
+<p>桌面端首页（1440px）：</p><img src="./task16-desktop.png" alt="TASK 16 桌面端截图"/>
+<p style="margin-top:20px;">手机端排行榜（390px 含 AA 对比度按钮优化）：</p><img src="./task16-mobile.png" alt="TASK 16 移动端截图" style="max-width:420px;"/></div>
+</div></body></html>

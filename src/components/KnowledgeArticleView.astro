@@ -1,0 +1,401 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import SiteFooter from './SiteFooter.astro';
+import ArticleReadingEnhancements from './ArticleReadingEnhancements.astro';
+import {
+  getKnowledgePrevNext,
+  getRelatedGuides,
+  getSameThemeGuides,
+} from '../lib/knowledge';
+import type { EnrichedKnowledgeArticle } from '../lib/knowledge';
+import {
+  buildBlogPostingSchema,
+  buildFaqPageSchema,
+  resolveCanonicalUrl,
+  resolveSiteOrigin,
+} from '../lib/seo';
+
+interface Props {
+  entry: EnrichedKnowledgeArticle;
+}
+
+const { entry } = Astro.props;
+const { article, hub, urlPath, theme, toc, chineseCharCount, relatedBrands } = entry;
+const relatedGuides = getRelatedGuides(entry, 3);
+const sameThemeGuides = getSameThemeGuides(entry);
+const { prev, next } = getKnowledgePrevNext(entry);
+
+const hubLabel = hub === 'topics' ? '对比与场景专题' : '知识中心';
+const hubHref = hub === 'topics' ? '/topics/' : '/knowledge/';
+const badgeLabel = hub === 'topics' ? '专题与成本对比原创文章' : '知识中心原创指南';
+
+const breadcrumbItems = [
+  { label: '首页', href: '/' },
+  { label: hubLabel, href: hubHref },
+  { label: article.title },
+];
+
+const siteOrigin = resolveSiteOrigin(Astro.site);
+const canonicalUrl = resolveCanonicalUrl(urlPath, Astro.site);
+const extraSchemas =
+  siteOrigin && canonicalUrl
+    ? [
+        buildBlogPostingSchema({
+          siteOrigin,
+          url: canonicalUrl,
+          headline: article.title,
+          description: article.seoDescription,
+          datePublished: article.publishedAt,
+          dateModified: article.updatedAt,
+          brandName: article.category,
+        }),
+        ...(article.faq && article.faq.length > 0
+          ? [buildFaqPageSchema(canonicalUrl, article.faq)]
+          : []),
+      ]
+    : [];
+---
+
+<BaseLayout
+  title={article.seoTitle}
+  description={article.seoDescription}
+  canonicalPath={urlPath}
+  ogType="article"
+  ogImageAlt={article.title}
+  breadcrumbs={breadcrumbItems}
+  extraSchemas={extraSchemas}
+>
+  <SiteHeader />
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <article class="min-w-0 lg:col-span-8">
+          <header class="gt-card">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="gt-badge gt-badge-primary">{article.category}</span>
+              <span class="gt-badge gt-badge-accent">主题聚合：{theme}</span>
+              <span class="gt-badge gt-badge-neutral">
+                约 {chineseCharCount} 字 · 预计阅读 {Math.max(2, Math.ceil(chineseCharCount / 400))} 分钟
+              </span>
+              <span class="gt-badge gt-badge-neutral">{badgeLabel}</span>
+            </div>
+
+            <h1 class="mt-3 break-words">{article.title}</h1>
+            <p class="gt-lead mt-3">{article.summary}</p>
+
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--gt-border)] pt-3 text-xs text-[var(--gt-text-muted)]">
+              <span>发布日期：<time datetime={article.publishedAt}>{article.publishedAt}</time></span>
+              <span>最后更新：<time datetime={article.updatedAt}>{article.updatedAt}</time></span>
+              <span>标签：{article.tags.join(' / ')}</span>
+            </div>
+
+            {article.riskNotice && (
+              <div class="gt-callout gt-callout-accent mt-5">
+                <div class="gt-callout-title">适用边界与客观风险说明</div>
+                <p class="mb-0 text-xs leading-relaxed text-[var(--gt-text-muted)] sm:text-sm">
+                  {article.riskNotice}
+                </p>
+              </div>
+            )}
+          </header>
+
+          <!-- 移动端快捷折叠目录 -->
+          <details id="mobile-article-toc" class="gt-card gt-details mt-5 lg:hidden">
+            <summary class="flex cursor-pointer items-center justify-between gap-2 text-sm font-bold text-[var(--gt-heading)]">
+              <span>展开本文目录（{toc.length} 节 · 点击直达章节）</span>
+            </summary>
+            <nav class="gt-toc mt-3 border-0 p-0 shadow-none" aria-label="移动端文章目录">
+              <ul class="gt-toc-list">
+                {toc.map((item) => (
+                  <li>
+                    <a href={`#${item.id}`} class="gt-toc-link">{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+
+          <!-- 正文分节内容 -->
+          <div class="gt-card mt-6">
+            <div class="gt-prose max-w-none">
+              {article.sections.map((section) => (
+                <section id={section.id} class="scroll-mt-20">
+                  <h2>{section.heading}</h2>
+                  {section.paragraphs.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                  {section.bullets && section.bullets.length > 0 && (
+                    <ul>
+                      {section.bullets.map((b) => (
+                        <li>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.subsections && section.subsections.length > 0 && (
+                    <div class="mt-4 space-y-4">
+                      {section.subsections.map((sub) => (
+                        <div class="border-l-2 border-[var(--gt-border)] pl-4">
+                          <h3 class="mt-0 text-base font-bold text-[var(--gt-heading)]">{sub.heading}</h3>
+                          {sub.paragraphs.map((sp) => (
+                            <p>{sp}</p>
+                          ))}
+                          {sub.bullets && sub.bullets.length > 0 && (
+                            <ul>
+                              {sub.bullets.map((sb) => (
+                                <li>{sb}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {section.diagram && (
+                    <figure class="my-5 rounded-[var(--gt-radius-md)] border border-[var(--gt-border)] bg-[var(--gt-bg)] p-3 sm:p-4">
+                      <img
+                        src={section.diagram.src}
+                        alt={section.diagram.alt}
+                        width={section.diagram.width}
+                        height={section.diagram.height}
+                        loading="lazy"
+                        decoding="async"
+                        class="h-auto w-full rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-white"
+                      />
+                      <figcaption class="mt-2.5 text-center text-xs text-[var(--gt-text-muted)]">
+                        {section.diagram.caption}
+                      </figcaption>
+                    </figure>
+                  )}
+                  {section.table && (
+                    <div class="gt-table-wrap my-5">
+                      <table class="gt-table">
+                        <thead>
+                          <tr>
+                            {section.table.headers.map((th) => (
+                              <th>{th}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row) => (
+                            <tr>
+                              {row.map((cell, ci) => (
+                                <td class={ci === 0 ? 'font-semibold text-[var(--gt-heading)]' : ''}>
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                  {section.codeBlock && (
+                    <div class="my-4 overflow-hidden rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)]">
+                      <div class="border-b border-[var(--gt-border)] px-3.5 py-2 text-xs font-semibold text-[var(--gt-heading)]">
+                        {section.codeBlock.label}
+                      </div>
+                      <pre class="m-0 overflow-x-auto p-3.5 text-xs leading-relaxed text-[var(--gt-text)]"><code>{section.codeBlock.code}</code></pre>
+                    </div>
+                  )}
+                  {section.callout && (
+                    <div class="gt-callout gt-callout-accent my-4">
+                      <div class="gt-callout-title">{section.callout.title}</div>
+                      <p class="mb-0 text-sm text-[var(--gt-text-muted)]">{section.callout.text}</p>
+                    </div>
+                  )}
+                </section>
+              ))}
+
+              {article.faq && article.faq.length > 0 && (
+                <section id="article-faq" class="scroll-mt-20 border-t border-[var(--gt-border)] pt-6">
+                  <h2>常见问题（FAQ）</h2>
+                  <div class="mt-4 space-y-4">
+                    {article.faq.map((item, idx) => (
+                      <div class="rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-bg)] p-4">
+                        <h3 class="mt-0 flex items-start gap-2 text-base font-bold text-[var(--gt-heading)]">
+                          <span class="gt-badge gt-badge-primary mt-0.5 shrink-0 font-mono">Q{idx + 1}</span>
+                          <span>{item.question}</span>
+                        </h3>
+                        <p class="mb-0 mt-2 text-sm leading-relaxed text-[var(--gt-text)]">{item.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+          </div>
+
+          <!-- 上一篇 / 下一篇同栏目导航 -->
+          {(prev || next) && (
+            <nav
+              class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+              aria-label={hub === 'topics' ? '专题文章上下篇导航' : '知识文章上下篇导航'}
+            >
+              {prev ? (
+                <a
+                  href={prev.urlPath}
+                  class="gt-card gt-card-interactive block no-underline"
+                >
+                  <div class="text-xs font-semibold text-[var(--gt-text-muted)]">← 上一篇：{prev.article.category}</div>
+                  <div class="mt-1 text-sm font-bold text-[var(--gt-heading)]">{prev.article.title}</div>
+                </a>
+              ) : (
+                <div class="hidden sm:block" aria-hidden="true" />
+              )}
+              {next && (
+                <a
+                  href={next.urlPath}
+                  class="gt-card gt-card-interactive block text-left no-underline sm:text-right"
+                >
+                  <div class="text-xs font-semibold text-[var(--gt-text-muted)]">下一篇：{next.article.category} →</div>
+                  <div class="mt-1 text-sm font-bold text-[var(--gt-heading)]">{next.article.title}</div>
+                </a>
+              )}
+            </nav>
+          )}
+
+          <!-- 关联品牌档案与深度评测推荐 -->
+          {relatedBrands.length > 0 && (
+            <section class="gt-card mt-6" aria-label="相关机场品牌与评测推荐">
+              <h2 class="mt-0 text-lg">相关机场品牌档案与评测入口</h2>
+              <p class="mt-1 text-sm text-[var(--gt-text-muted)]">
+                可结合本文技术或成本分析直接核对以下已收录品牌的真实参数与深度评测文章：
+              </p>
+              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {relatedBrands.slice(0, 6).map(({ brand, review }) => (
+                  <div class="flex flex-col justify-between gap-3 rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-bg)] p-4">
+                    <div>
+                      <div class="text-sm font-bold text-[var(--gt-heading)]">{brand.name}</div>
+                      <div class="mt-1 text-xs text-[var(--gt-text-muted)]">
+                        {brand.line_type_raw} · {brand.protocols.join(' / ')}
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <a
+                        href={`/brands/${brand.id}/`}
+                        class="gt-btn gt-btn-secondary min-h-[44px] flex-1 text-xs"
+                      >
+                        品牌档案
+                      </a>
+                      {review && (
+                        <a
+                          href={`/reviews/${review.article.slug}/`}
+                          class="gt-btn gt-btn-primary min-h-[44px] flex-1 text-xs"
+                        >
+                          评测全文
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <!-- 同主题聚合同系列指南 -->
+          {sameThemeGuides.length > 0 && (
+            <section class="gt-card mt-6 border-l-4 border-l-[var(--gt-primary)]" aria-label="同主题系列文章聚合">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="m-0 text-lg">「{theme}」主题系列延伸</h2>
+                <a href={`/knowledge/?theme=${encodeURIComponent(theme)}`} class="gt-link text-xs font-semibold">
+                  浏览全部{theme}内容 →
+                </a>
+              </div>
+              <div class="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {sameThemeGuides.map((g) => (
+                  <a
+                    href={g.urlPath}
+                    class="rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-bg)] p-3.5 no-underline transition-colors hover:border-[var(--gt-primary)]"
+                  >
+                    <div class="text-xs font-semibold text-[var(--gt-primary)]">{g.article.category}</div>
+                    <div class="mt-1 text-sm font-bold leading-snug text-[var(--gt-heading)]">{g.article.title}</div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <!-- 相关专题与延伸阅读 -->
+          <section class="gt-card mt-6" aria-label="相关延伸阅读">
+            <h2 class="mt-0 text-lg">延伸阅读：相关指南与专题</h2>
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {relatedGuides.map((rel) => (
+                <a
+                  href={rel.urlPath}
+                  class="gt-card gt-card-interactive flex flex-col justify-between gap-2 no-underline"
+                >
+                  <div>
+                    <div class="text-xs font-semibold text-[var(--gt-accent)]">{rel.article.category}</div>
+                    <div class="mt-1.5 text-sm font-bold leading-snug text-[var(--gt-heading)]">
+                      {rel.article.title}
+                    </div>
+                  </div>
+                  <span class="text-xs font-medium text-[var(--gt-primary)]">阅读全文 →</span>
+                </a>
+              ))}
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2.5 border-t border-[var(--gt-border)] pt-4">
+              <a href={hubHref} class="gt-btn gt-btn-primary min-h-[44px] text-xs">
+                返回{hubLabel}
+              </a>
+              <a href={hub === 'topics' ? '/knowledge/' : '/topics/'} class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+                {hub === 'topics' ? '进入知识中心' : '浏览对比与场景专题'}
+              </a>
+              <a href="/compare/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+                57 款套餐横向对比
+              </a>
+            </div>
+          </section>
+        </article>
+
+        <!-- 右侧粘性目录与导航栏 -->
+        <aside class="lg:col-span-4">
+          <div class="space-y-5 lg:sticky lg:top-20">
+            <nav class="gt-toc" aria-label="文章目录">
+              <div class="gt-toc-title">文章目录</div>
+              <ul class="gt-toc-list">
+                {toc.map((item) => (
+                  <li>
+                    <a href={`#${item.id}`} class="gt-toc-link">{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div class="gt-card space-y-3">
+              <div class="text-xs font-semibold tracking-wide text-[var(--gt-text-muted)] uppercase">
+                站内关联快捷通道
+              </div>
+              <a href={hubHref} class="gt-btn gt-btn-primary min-h-[44px] w-full text-xs">
+                返回{hubLabel}首页
+              </a>
+              <a href="/compare/" class="gt-btn gt-btn-secondary min-h-[44px] w-full text-xs">
+                57 款套餐横向对比
+              </a>
+              <a href="/reviews/" class="gt-btn gt-btn-secondary min-h-[44px] w-full text-xs">
+                浏览 20 家机场评测
+              </a>
+              <a href="/ranking/" class="gt-btn gt-btn-ghost min-h-[44px] w-full text-xs">
+                查看 20 家机场排行榜
+              </a>
+              <a
+                href={`/search/?q=${encodeURIComponent(article.tags[0] || theme)}`}
+                class="gt-btn gt-btn-ghost min-h-[44px] w-full border border-[var(--gt-border)] text-xs"
+              >
+                搜索「{article.tags[0] || theme}」相关指南
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <ArticleReadingEnhancements />
+  <SiteFooter />
+</BaseLayout>

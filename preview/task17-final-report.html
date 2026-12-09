@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TASK 17 综合验收总报告 - 2027梯子上网</title>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;background:#F7F8F5;color:#25312C;margin:0;padding:32px 20px;line-height:1.65}.wrap{max-width:1180px;margin:0 auto}.card{background:#FFF;border:1px solid #E4E9E3;border-radius:10px;padding:22px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}.stat{background:#F0F3EE;padding:12px 14px;border-radius:8px}.stat b{display:block;font-size:20px;color:#183B35}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #E4E9E3;padding:8px 10px;text-align:left;vertical-align:top}th{background:#F0F3EE}.ok{color:#183B35;font-weight:700}.warn{color:#9E4E27;font-weight:700}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}.b-pass{background:rgba(24,59,53,0.1);color:#183B35}.b-warn{background:rgba(197,106,61,0.14);color:#9E4E27}code{font-size:12px;background:#F0F3EE;padding:2px 5px;border-radius:4px}.nav-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.nav-links a{font-size:12px;font-weight:600;padding:6px 12px;border-radius:6px;background:#FFF;border:1px solid #E4E9E3;color:#183B35;text-decoration:none}img{max-width:100%;border:1px solid #E4E9E3;border-radius:8px}</style></head><body><div class="wrap">
+<nav class="nav-links">
+  <a href="./task17-final-report.html">TASK 17 综合总报告</a>
+  <a href="./task17-content-audit.html">内容可信度审计</a>
+  <a href="./task17-data-integrity-report.html">数据一致性与依赖影响</a>
+  <a href="./task17-seo-maintenance-report.html">SEO维护与孤立页核验</a>
+</nav><div class="card"><h1>TASK 17：全站内容可信度、更新机制与 SEO 维护系统验收总报告</h1>
+      <p>验证时间：2026-12-09T15:21:21.466Z ｜ 本地服务：<code>wrangler pages dev ./dist</code> ｜ 说明：所有统计来自真实磁盘文件与本地运行时实测。</p>
+      <div class="grid">
+        <div class="stat"><span>67 条静态路由 HTTP 200</span><b>67 / 67 PASS</b></div>
+        <div class="stat"><span>20 个 /go/ 防劫持 302</span><b>20/20 PASS · 未知404</b></div>
+        <div class="stat"><span>自动化内容审计 CLI</span><b>PASS=9 · WARN=1 · FAIL=0</b></div>
+        <div class="stat"><span>4 视口 36 项响应式</span><b>0 横向溢出</b></div>
+        <div class="stat"><span>核心数据 8 份 SHA-256</span><b>8 / 8 零修改 PASS</b></div>
+        <div class="stat"><span>控制台 / 运行异常</span><b>0 / 0</b></div>
+      </div></div>
+      <div class="card"><h2>交付产物快捷索引</h2>
+      <ul>
+        <li>自动化审计脚本：<code>scripts/audit-site-content.mjs</code>（可通过 <code>npm.cmd run audit:content</code> 运行）</li>
+        <li>内容维护与影响机制模块：<code>src/types/content-governance.ts</code>、<code>src/lib/content-governance.ts</code></li>
+        <li>内容可信度与核验报告：<a href="./task17-content-audit.html">preview/task17-content-audit.html</a></li>
+        <li>数据一致性与联动依赖报告：<a href="./task17-data-integrity-report.html">preview/task17-data-integrity-report.html</a></li>
+        <li>SEO 维护与孤立页报告：<a href="./task17-seo-maintenance-report.html">preview/task17-seo-maintenance-report.html</a></li>
+      </ul></div></div></body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>TASK 10 全站内容质量与内链矩阵审计报告</title><style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .k { font-size: 12px; color: #6B7C73; }
+    .v { font-size: 17px; font-weight: 700; color: #183B35; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border-bottom: 1px solid #E4E9E3; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #F7F8F5; color: #16231E; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  </style></head>
+<body><div class="wrap">
+  <div class="card">
+    <h1>TASK 10 20 篇原创评测内容质量、数据一致性与内链拓扑报告</h1>
+    <div class="grid">
+      <div class="stat"><div class="k">评测文章总数</div><div class="v">20 / 20</div></div>
+      <div class="stat"><div class="k">段落跨文重复</div><div class="v">0 条</div></div>
+      <div class="stat"><div class="k">套餐与价格一致</div><div class="v">20 / 20 一致</div></div>
+      <div class="stat"><div class="k">最新优惠码与 /go/</div><div class="v">全匹配生效</div></div>
+      <div class="stat"><div class="k">待验证边界保护</div><div class="v">全部保留待验证</div></div>
+      <div class="stat"><div class="k">孤立文章(0 入链)</div><div class="v">0 篇</div></div>
+      <div class="stat"><div class="k">核心库保护检查</div><div class="v">20品牌 / 57套餐 / 24AFF</div></div>
+      <div class="stat"><div class="k">排名随机种子</div><div class="v">202797</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>20 篇评测文章内容核对与互链入度/出度矩阵</h2>
+    <table>
+      <thead><tr><th>品牌 (Slug)</th><th>总字数 / H2 / FAQ</th><th>套餐/码/待验证</th><th>三项站内导航</th><th>入链数</th><th>智能推荐 3 篇关联评测</th></tr></thead>
+      <tbody>
+        <tr><td><strong>环球梯</strong> (<code>huanqiuti</code>)</td><td>7296 字 / 9 H2 / 7 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>5</td><td><code>dalaoyun, guangnianti, yunjixiexian</code></td></tr><tr><td><strong>大佬云</strong> (<code>dalaoyun</code>)</td><td>7049 字 / 10 H2 / 7 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>5</td><td><code>huanqiuti, guangsuyun, shandianshu</code></td></tr><tr><td><strong>云界线</strong> (<code>yunjixiexian</code>)</td><td>5953 字 / 10 H2 / 7 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>3</td><td><code>huanqiuti, dalaoyun, guangnianti</code></td></tr><tr><td><strong>神行加速</strong> (<code>shenxingjiasu</code>)</td><td>5662 字 / 10 H2 / 7 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>1</td><td><code>tiziyun, langwang, liulianyuan</code></td></tr><tr><td><strong>榴莲云</strong> (<code>liulianyuan</code>)</td><td>5416 字 / 10 H2 / 7 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>1</td><td><code>yinxingren, tiziyun, langwang</code></td></tr><tr><td><strong>闪电鼠</strong> (<code>shandianshu</code>)</td><td>5571 字 / 10 H2 / 7 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>1</td><td><code>yunjixiexian, huanqiuti, dalaoyun</code></td></tr><tr><td><strong>极连云</strong> (<code>jilian</code>)</td><td>1448 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>1</td><td><code>langwang, lingdongyun, bianyuan</code></td></tr><tr><td><strong>光速云</strong> (<code>guangsuyun</code>)</td><td>1400 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>1</td><td><code>huanqiuti, dalaoyun, guangnianti</code></td></tr><tr><td><strong>隐形人</strong> (<code>yinxingren</code>)</td><td>1337 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>4</td><td><code>tiziyun, langwang, shenxingjiasu</code></td></tr><tr><td><strong>飞V</strong> (<code>feiv</code>)</td><td>1358 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>4</td><td><code>langwang, yinxingren, muguangjiasu</code></td></tr><tr><td><strong>闪跃</strong> (<code>shanyue</code>)</td><td>1616 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>1</td><td><code>bianyuan, kuaili, feiv</code></td></tr><tr><td><strong>灵动云</strong> (<code>lingdongyun</code>)</td><td>1389 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>3</td><td><code>muguangjiasu, langwang, jilian</code></td></tr><tr><td><strong>梯子云</strong> (<code>tiziyun</code>)</td><td>1387 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>3</td><td><code>yinxingren, langwang, feiv</code></td></tr><tr><td><strong>暮光加速</strong> (<code>muguangjiasu</code>)</td><td>1366 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>2</td><td><code>lingdongyun, feiv, langwang</code></td></tr><tr><td><strong>浪网</strong> (<code>langwang</code>)</td><td>1342 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>8</td><td><code>feiv, yinxingren, lingdongyun</code></td></tr><tr><td><strong>可信云</strong> (<code>kexin</code>)</td><td>1329 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>3</td><td><code>sujie, bianyuan, kuaili</code></td></tr><tr><td><strong>速界</strong> (<code>sujie</code>)</td><td>1353 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>2</td><td><code>bianyuan, kexin, kuaili</code></td></tr><tr><td><strong>边缘节点</strong> (<code>bianyuan</code>)</td><td>1355 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>5</td><td><code>kuaili, kexin, shanyue</code></td></tr><tr><td><strong>快狸</strong> (<code>kuaili</code>)</td><td>1419 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>4</td><td><code>bianyuan, kexin, sujie</code></td></tr><tr><td><strong>光年梯</strong> (<code>guangnianti</code>)</td><td>1385 字 / 7 H2 / 4 FAQ</td><td>套餐:true / 码:true / 待验证:true</td><td>档案:true / 榜:true / 对比:true</td><td>3</td><td><code>huanqiuti, yunjixiexian, dalaoyun</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></body></html>

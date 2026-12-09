@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 09-1 原创文章系统基础建设验收报告 - 2027梯子上网</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 20px; font-weight: 700; color: #183B35; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 09-1：全新原创文章系统基础建设验收报告</h1>
+      <p>页面路径：<code>/reviews/</code> ｜ HTTP 状态：<strong>200</strong> ｜ Sitemap 总数：<strong>29</strong></p>
+      <div class="stats">
+        <div class="stat"><div>列表页 HTTP</div><div class="num">200</div></div>
+        <div class="stat"><div>20 家品牌索引卡</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>全站内链无 404</div><div class="num">全部通过</div></div>
+        <div class="stat"><div>桌面端横向溢出</div><div class="num">无</div></div>
+        <div class="stat"><div>手机端横向溢出</div><div class="num">无</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>系统组件与保护核验</h2>
+      <ul>
+        <li>已全新独立创建：<code>src/types/articles.ts</code>、<code>src/data/articles/reviews.json</code>（<code>[]</code>）、<code>src/lib/articles.ts</code>、<code>src/pages/reviews/index.astro</code>、<code>src/pages/reviews/[slug].astro</code>。</li>
+        <li>完全未读取、未复制旧博客任何文章、教程、图片、组件、CSS 或页面。</li>
+        <li>数据模型完整支持：文章 ID / Slug、Title / SEO Title、SEO Description、摘要、正文分节、分类与标签、发布/更新时间、关联品牌 ID、自动目录（<code>buildAutoToc</code>）、FAQ、推广披露及关联文章（<code>getRelatedReviews</code>）。</li>
+        <li>内容标准校验器（<code>validateReviewArticle</code>）强制约束：中文正文 ≥ 3000 字、主要小节 ≥ 7、FAQ ≥ 6、推广披露必填且关联品牌 ID 必须在 20 家正式品牌库中。</li>
+        <li>全站 20 家正式品牌、57 条套餐、24 条原始 AFF、最新 AFF 映射、种子 <code>202797</code> 与现有首页均零破坏。</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

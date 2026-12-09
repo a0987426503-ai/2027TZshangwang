@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" width="760" height="365" role="img" aria-labelledby="arch-title">
+  <title id="arch-title">IEPL、IPLC 与 BGP 多线网络架构对比示意图</title>
+  <defs>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#183B35"/>
+    </marker>
+    <marker id="ar-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#C56A3D"/>
+    </marker>
+  </defs>
+  <rect width="760" height="365" rx="12" fill="#F7F8F5" stroke="#E4E9E3"/>
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">网络传输分层对比：境内 BGP 入口 vs 跨境 IEPL/IPLC 专线 vs 公网直连</text>
+  <text x="28" y="55" font-size="12" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">BGP 决定“国内最后一公里三网接驳”，IEPL / IPLC 决定“跨境私有传输段结构”</text>
+
+  <!-- 左侧用户宽带 -->
+  <rect x="26" y="102" width="130" height="190" rx="10" fill="#FFFFFF" stroke="#CFD7CE"/>
+  <text x="91" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">本地用户宽带</text>
+  <rect x="42" y="148" width="98" height="28" rx="6" fill="#F0F3EE"/><text x="91" y="166" text-anchor="middle" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">中国电信</text>
+  <rect x="42" y="186" width="98" height="28" rx="6" fill="#F0F3EE"/><text x="91" y="204" text-anchor="middle" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">中国联通</text>
+  <rect x="42" y="224" width="98" height="28" rx="6" fill="#F0F3EE"/><text x="91" y="242" text-anchor="middle" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">中国移动 / 校园</text>
+
+  <!-- 上路：BGP + IEPL / IPLC 专线 -->
+  <rect x="196" y="84" width="166" height="106" rx="10" fill="#FFFFFF" stroke="#183B35" stroke-width="2"/>
+  <rect x="196" y="84" width="166" height="26" rx="10" fill="#183B35"/>
+  <text x="279" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">境内入口 (含 BGP 多线)</text>
+  <text x="279" y="130" text-anchor="middle" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">动态优化三网回源路径</text>
+  <text x="279" y="150" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">避免电信/移动单线跨网拥堵</text>
+  <text x="279" y="172" text-anchor="middle" font-size="11" font-weight="600" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">站内 19 家主要采用中转专线</text>
+
+  <rect x="404" y="84" width="180" height="106" rx="10" fill="#183B35"/>
+  <text x="494" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">IEPL / IPLC 跨境专网段</text>
+  <text x="494" y="136" text-anchor="middle" font-size="12" fill="#E4E9E3" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">点对点私有线路，不走拥挤</text>
+  <text x="494" y="154" text-anchor="middle" font-size="12" fill="#E4E9E3" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">公共国际互联网出海网关</text>
+  <text x="494" y="174" text-anchor="middle" font-size="11" fill="#F2B799" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">IEPL 以太网调配灵活性更高</text>
+
+  <!-- 下路：普通公网直连 -->
+  <rect x="196" y="216" width="388" height="86" rx="10" fill="#FDF8F5" stroke="#C56A3D" stroke-dasharray="5,4"/>
+  <text x="390" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">对照路径：普通公网直连出海网关</text>
+  <text x="390" y="266" text-anchor="middle" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">全程经公共骨干网路由器多跳接力 · 成本低但晚高峰易出现抖动与阻断</text>
+  <text x="390" y="286" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">实际体感受节点负载与本地接入质量影响，以月付试线为准</text>
+
+  <!-- 右侧落地与出口 -->
+  <rect x="620" y="122" width="114" height="146" rx="10" fill="#FFFFFF" stroke="#183B35" stroke-width="2"/>
+  <text x="677" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">境外落地机房</text>
+  <text x="677" y="184" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">解封装请求后</text>
+  <text x="677" y="204" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">连接海外应用与</text>
+  <text x="677" y="224" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">文档研发资源</text>
+
+  <line x1="156" y1="160" x2="192" y2="140" stroke="#183B35" stroke-width="2" marker-end="url(#ar-g)"/>
+  <line x1="362" y1="137" x2="400" y2="137" stroke="#183B35" stroke-width="2" marker-end="url(#ar-g)"/>
+  <line x1="584" y1="137" x2="616" y2="164" stroke="#183B35" stroke-width="2" marker-end="url(#ar-g)"/>
+  <line x1="156" y1="234" x2="192" y2="255" stroke="#C56A3D" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ar-c)"/>
+  <line x1="584" y1="258" x2="616" y2="232" stroke="#C56A3D" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ar-c)"/>
+
+  <text x="380" y="344" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">注：本站尚未接入单节点客观测速延迟数据（均标待验证），架构类别引自 20 家正式品牌档案库</text>
+</svg>

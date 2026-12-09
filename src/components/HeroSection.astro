@@ -2,7 +2,8 @@
 import type { SearchInterfaceConfig } from '../types/blog';
 
 const searchConfig: SearchInterfaceConfig = {
-  mode: 'section-anchor',
+  mode: 'full-site',
+  endpoint: '/search-index.json',
 };
 
 const quickTopics = [
@@ -27,37 +28,67 @@ const quickTopics = [
         </h1>
 
         <p class="gt-lead max-w-2xl">
-          2027梯子上网面向国内技术用户与跨境办公人群，持续整理代理协议原理、客户端配置与网络排障干货，并建立结构化的 20 家机场品牌横向评测档案。
+          2027梯子上网面向国内技术用户与跨境办公人群，持续整理代理协议原理、客户端配置与网络排障干货，并建立结构化的 20 家机场品牌与 57 款套餐横向评测档案。
         </p>
 
-        <div class="mt-6 rounded-[var(--gt-radius-md)] border border-[var(--gt-border)] bg-[var(--gt-surface)] p-3.5 sm:p-4">
+        <div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <a href="/ranking/" class="gt-stat-box block no-underline transition-colors hover:border-[var(--gt-primary)]">
+            <div class="text-[11px] font-medium text-[var(--gt-text-muted)]">收录机场</div>
+            <div class="mt-0.5 font-mono text-base font-bold text-[var(--gt-heading)]">20 家</div>
+          </a>
+          <a href="/compare/" class="gt-stat-box block no-underline transition-colors hover:border-[var(--gt-primary)]">
+            <div class="text-[11px] font-medium text-[var(--gt-text-muted)]">结构化套餐</div>
+            <div class="mt-0.5 font-mono text-base font-bold text-[var(--gt-heading)]">57 款</div>
+          </a>
+          <a href="/reviews/" class="gt-stat-box block no-underline transition-colors hover:border-[var(--gt-primary)]">
+            <div class="text-[11px] font-medium text-[var(--gt-text-muted)]">原创评测</div>
+            <div class="mt-0.5 font-mono text-base font-bold text-[var(--gt-heading)]">20 篇</div>
+          </a>
+          <a href="/knowledge/" class="gt-stat-box block no-underline transition-colors hover:border-[var(--gt-primary)]">
+            <div class="text-[11px] font-medium text-[var(--gt-text-muted)]">知识与专题</div>
+            <div class="mt-0.5 font-mono text-base font-bold text-[var(--gt-heading)]">16 篇</div>
+          </a>
+        </div>
+
+        <div class="relative mt-5 rounded-[var(--gt-radius-md)] border border-[var(--gt-border)] bg-[var(--gt-surface)] p-3.5 shadow-[var(--gt-shadow-xs)] sm:p-4">
           <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-semibold text-[var(--gt-heading)]">首页栏目定位入口</span>
-            <span class="gt-badge gt-badge-neutral">全站搜索接口已预留</span>
+            <span class="font-semibold text-[var(--gt-heading)]">全站智能搜索（品牌 / 套餐 / 协议 / 排障）</span>
+            <a href="/search/" class="gt-badge gt-badge-primary no-underline hover:opacity-90">全站搜索已上线</a>
           </div>
 
           <form
             id="hero-search"
             role="search"
+            action="/search/"
+            method="get"
             data-search-mode={searchConfig.mode}
-            aria-label="首页栏目定位入口（未来全站搜索预留）"
+            aria-label="全站智能搜索入口"
             class="flex flex-col gap-3 sm:flex-row sm:items-stretch"
           >
             <label for="hero-search-input" class="sr-only">
-              输入关键词定位首页栏目（如：代理协议、客户端、分流、排障、排行榜）
+              输入关键词或拼音搜索机场品牌、套餐、代理协议或故障排查指南
             </label>
             <input
               id="hero-search-input"
               type="search"
               name="q"
               class="gt-input sm:flex-1"
-              placeholder="输入关键词定位栏目，例如：代理协议、分流、AI、排障、排行榜"
+              placeholder="输入机场名、拼音（hqt）、套餐（96元 年付）或协议（VLESS Reality）"
               autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="hero-search-suggestions"
             />
-            <button type="submit" class="gt-btn gt-btn-primary shrink-0">
-              定位栏目
+            <button type="submit" class="gt-btn gt-btn-primary min-h-[44px] shrink-0">
+              全站搜索
             </button>
           </form>
+
+          <div
+            id="hero-search-suggestions"
+            role="listbox"
+            aria-label="首页搜索实时建议"
+            class="mt-2 hidden rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-bg)] p-1.5"
+          ></div>
 
           <p
             id="hero-search-feedback"
@@ -67,9 +98,10 @@ const quickTopics = [
           ></p>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a href="/#brands" class="gt-btn gt-btn-accent">进入 20 家品牌档案区</a>
-          <a href="/#tech-topics" class="gt-btn gt-btn-secondary">浏览技术干货分类</a>
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <a href="/ranking/" class="gt-btn gt-btn-accent">查看 20 家机场排行榜</a>
+          <a href="/compare/" class="gt-btn gt-btn-primary">57 款套餐横向对比</a>
+          <a href="/knowledge/" class="gt-btn gt-btn-secondary">进入知识中心</a>
         </div>
 
         <div class="mt-6 flex flex-wrap items-center gap-2 text-xs text-[var(--gt-text-muted)]">
@@ -89,6 +121,9 @@ const quickTopics = [
             alt="2027梯子上网网络链路分流与多维评测结构示意图"
             width="520"
             height="340"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
             class="w-full rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)]"
           />
           <figcaption class="mt-4 grid grid-cols-3 gap-2 border-t border-[var(--gt-border)] pt-3 text-center">
@@ -112,48 +147,70 @@ const quickTopics = [
 </section>
 
 <script>
-  const searchForm = document.getElementById('hero-search');
-  const searchInput = document.getElementById('hero-search-input');
+  import { escHtml, fetchSiteSearchIndex, highlightQueryTerms, runLocalSearch, tokenizeQuery } from '../lib/search-client';
+  import type { SiteSearchItem } from '../lib/search-client';
+
+  const searchForm = document.getElementById('hero-search') as HTMLFormElement | null;
+  const searchInput = document.getElementById('hero-search-input') as HTMLInputElement | null;
+  const suggestBox = document.getElementById('hero-search-suggestions');
   const feedbackEl = document.getElementById('hero-search-feedback');
+  let heroIndex: SiteSearchItem[] | null = null;
 
-  const routeRules: Array<{ keywords: string[]; target: string; label: string }> = [
-    { keywords: ['协议', 'tls', 'quic'], target: '#tech-topic-protocols', label: '技术干货 · 代理协议' },
-    { keywords: ['客户端', '教程', '订阅'], target: '#tech-topic-clients', label: '技术干货 · 客户端教程' },
-    { keywords: ['分流', 'dns', '规则', '路由'], target: '#tech-topic-routing', label: '技术干货 · 网络分流' },
-    { keywords: ['排障', '丢包', '故障', '延迟'], target: '#tech-topic-troubleshooting', label: '技术干货 · 网络排障' },
-    { keywords: ['流媒体', 'ai', '解锁'], target: '#tech-topic-streaming-ai', label: '技术干货 · 流媒体与 AI 使用' },
-    { keywords: ['排行', '品牌', '机场', '对比', '套餐'], target: '#brands', label: '品牌推荐与横向对比档案区' },
-    { keywords: ['技术', '干货'], target: '#tech-topics', label: '网络技术干货分类' },
-    { keywords: ['场景', '专题', '办公', '游戏', '学术'], target: '#scenarios', label: '场景专题规划区' },
-    { keywords: ['方法', '披露', '数据', '原则', '可信'], target: '#methodology', label: '测评方法与信任说明' },
-  ];
-
-  if (searchForm && searchInput instanceof HTMLInputElement && feedbackEl) {
-    searchForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const query = searchInput.value.trim().toLowerCase();
-      feedbackEl.classList.remove('hidden');
-
-      if (!query) {
-        feedbackEl.textContent =
-          '当前为首页栏目定位模式：请输入关键词（如“代理协议”“分流”或“排行榜”）。未来全站搜索将在品牌、文章与专题数据接入后启用。';
-        return;
-      }
-
-      const matched = routeRules.find((rule) =>
-        rule.keywords.some((kw) => query.includes(kw))
-      );
-
-      if (matched) {
-        feedbackEl.textContent = `已通过首页栏目定位跳转至「${matched.label}」。全站文章与品牌全文搜索将在后续阶段接入。`;
-        const targetEl = document.querySelector(matched.target);
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      } else {
-        feedbackEl.textContent =
-          '未匹配到对应首页栏目。当前仅支持首页栏目定位，完整站内全文搜索（品牌/文章/专题）接口已预留，将在内容上线后开放。';
-      }
-    });
+  async function ensureHeroIndex() {
+    if (!heroIndex) heroIndex = await fetchSiteSearchIndex();
+    return heroIndex;
   }
+
+  async function updateHeroSuggestions() {
+    if (!suggestBox || !searchInput) return;
+    const q = searchInput.value.trim();
+    if (!q) {
+      suggestBox.classList.add('hidden');
+      suggestBox.innerHTML = '';
+      return;
+    }
+    const data = await ensureHeroIndex();
+    const hits = runLocalSearch(data, q, 'all').slice(0, 5);
+    if (hits.length === 0) {
+      suggestBox.classList.remove('hidden');
+      suggestBox.innerHTML = `<div class="px-3 py-2 text-xs text-[var(--gt-text-muted)]">未即时命中词条，点击“全站搜索”查看推荐内容 →</div>`;
+      return;
+    }
+    const tokens = tokenizeQuery(q);
+    suggestBox.classList.remove('hidden');
+    suggestBox.innerHTML = hits
+      .map(
+        ({ item }) => `
+        <a href="${escHtml(item.url)}" role="option" class="flex min-h-[44px] items-center justify-between gap-2 rounded px-3 py-1.5 text-xs text-[var(--gt-heading)] no-underline hover:bg-[var(--gt-surface)]">
+          <span class="truncate">${highlightQueryTerms(item.title, tokens)}</span>
+          <span class="gt-badge gt-badge-neutral shrink-0">${escHtml(item.categoryLabel)}</span>
+        </a>`
+      )
+      .join('');
+  }
+
+  searchInput?.addEventListener('focus', () => {
+    ensureHeroIndex();
+  });
+  searchInput?.addEventListener('input', updateHeroSuggestions);
+  searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      suggestBox?.classList.add('hidden');
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (suggestBox && searchInput && !suggestBox.contains(e.target as Node) && e.target !== searchInput) {
+      suggestBox.classList.add('hidden');
+    }
+  });
+
+  searchForm?.addEventListener('submit', (event) => {
+    const query = (searchInput?.value || '').trim();
+    if (!query && feedbackEl) {
+      event.preventDefault();
+      feedbackEl.classList.remove('hidden');
+      feedbackEl.textContent = '请输入搜索关键词（例如“环球梯”、“96元 年付”、“VLESS Reality”或拼音“hqt”）。';
+      searchInput?.focus();
+    }
+  });
 </script>

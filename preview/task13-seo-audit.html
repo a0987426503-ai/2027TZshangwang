@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TASK 13-5：全站 56 页真实 SEO 技术与结构审计报告 - 2027梯子上网</title>
+<style>
+  :root { --bg:#F7F8F5; --surface:#FFFFFF; --subtle:#F0F3EE; --primary:#183B35; --accent:#C56A3D; --text:#25312C; --heading:#16231E; --muted:#6B7C73; --border:#E4E9E3; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 20px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1,h2,h3 { color:var(--heading); margin-top:0; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:14px; }
+  .stat { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+  .stat span { font-size:12px; color:var(--muted); display:block; }
+  .stat b { font-size:20px; color:var(--primary); }
+  .nav-pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .nav-pills a { text-decoration:none; font-size:12px; font-weight:600; padding:6px 12px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--primary); }
+  .nav-pills a:hover { background:var(--subtle); }
+  .tbl-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; background:var(--surface); }
+  th, td { border-bottom:1px solid var(--border); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--subtle); color:var(--heading); font-weight:700; white-space:nowrap; }
+  tr:nth-child(even) td { background:rgba(240,243,238,0.35); }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:12px; background:var(--subtle); padding:2px 5px; border-radius:4px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
+  .b-ok { background:rgba(24,59,53,0.1); color:var(--primary); }
+  .b-warn { background:rgba(197,106,61,0.13); color:#9E4E27; }
+  .b-muted { background:#EEF2EC; color:#4F5E56; }
+  .notice { border-left:4px solid var(--accent); background:#FDF8F5; padding:12px 16px; border-radius:6px; font-size:13px; margin:14px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav-pills">
+    <a href="./task13-final-report.html">综合总报告</a>
+    <a href="./task13-keyword-map.html">四大关键词总库</a>
+    <a href="./task13-keyword-mapping.html">56页URL映射与防蚕食</a>
+    <a href="./task13-content-gap.html">内容缺口分析</a>
+    <a href="./task13-content-calendar.html">30天运营日历</a>
+    <a href="./task13-seo-audit.html">全站SEO真实审计</a>
+  </nav>
+  <div class="card">
+    <h1>TASK 13-5：全站 56 页真实 SEO 技术与结构审计报告</h1>
+    <p style="color:var(--muted);margin:6px 0 0;">基于 dist/ 真实生成的全部 56 个静态 HTML 页面自动扫描校验，不编造结论、不无故改动已合理配置 ｜ 生成日期：2026-12-09 ｜ 站点：<code>https://2027tizishangwang.blog</code></p>
+  </div>
+  
+    <div class="card">
+      <div class="grid">
+        <div class="stat"><span>已审计 HTML 页面</span><b>56 页</b></div>
+        <div class="stat"><span>Title / Desc 重复</span><b>0 / 0</b></div>
+        <div class="stat"><span>H1 异常 / 缺 Alt 图片</span><b>0 / 0</b></div>
+        <div class="stat"><span>Canonical 与 Sitemap</span><b>56 / 56 匹配</b></div>
+        <div class="stat"><span>JSON-LD 有效无冲突</span><b>56 / 56 PASS</b></div>
+        <div class="stat"><span>实测警告数</span><b>0 项</b></div>
+      </div>
+      <div class="notice"><strong>审计决策说明：</strong>全站 56 个已上线页面在 Title 长度（29–58 字符）、Description 长度（57–135 字符）、单一 H1、H2 分节、图片 Alt、Canonical 正式域名、JSON-LD 图谱去重及 Sitemap 收录方面均通过零错误核验。遵循“只修复有明确依据的问题，不为了修改而修改”准则，本阶段保留现有全站 SEO 与 Schema 实现零破坏。</div>
+    </div>
+    <div class="card">
+      <h2>全部 56 页面逐页 SEO 核验清单</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>路由</th><th>Title (字符数)</th><th>Desc 字数</th><th>H1 / H2 / H3</th><th>Alt缺失</th><th>Canonical</th><th>Sitemap</th><th>JSON-LD 节点类型</th></tr></thead>
+          <tbody>
+            <tr>
+                  <td><code>/about/</code></td>
+                  <td style="font-size:12px;">关于本站 - 网络技术与机场品牌评测媒体定位 - 2027梯子上网 <span style="color:var(--muted);">(33)</span></td>
+                  <td>70</td>
+                  <td>1 / 2 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/bianyuan/</code></td>
+                  <td style="font-size:12px;">边缘节点评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(40)</span></td>
+                  <td>63</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/dalaoyun/</code></td>
+                  <td style="font-size:12px;">大佬云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>62</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/feiv/</code></td>
+                  <td style="font-size:12px;">飞V评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(38)</span></td>
+                  <td>57</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/guangnianti/</code></td>
+                  <td style="font-size:12px;">光年梯评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>65</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/guangsuyun/</code></td>
+                  <td style="font-size:12px;">光速云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>64</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/huanqiuti/</code></td>
+                  <td style="font-size:12px;">环球梯评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>63</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/jilian/</code></td>
+                  <td style="font-size:12px;">极连云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>60</td>
+                  <td>1 / 3 / 5</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/kexin/</code></td>
+                  <td style="font-size:12px;">可信云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>59</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/kuaili/</code></td>
+                  <td style="font-size:12px;">快狸评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(38)</span></td>
+                  <td>59</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/langwang/</code></td>
+                  <td style="font-size:12px;">浪网评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(38)</span></td>
+                  <td>61</td>
+                  <td>1 / 3 / 7</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/lingdongyun/</code></td>
+                  <td style="font-size:12px;">灵动云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>65</td>
+                  <td>1 / 3 / 7</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/liulianyuan/</code></td>
+                  <td style="font-size:12px;">榴莲云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>65</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/muguangjiasu/</code></td>
+                  <td style="font-size:12px;">暮光加速评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(40)</span></td>
+                  <td>67</td>
+                  <td>1 / 3 / 7</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/shandianshu/</code></td>
+                  <td style="font-size:12px;">闪电鼠评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>65</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/shanyue/</code></td>
+                  <td style="font-size:12px;">闪跃评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(38)</span></td>
+                  <td>64</td>
+                  <td>1 / 3 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/shenxingjiasu/</code></td>
+                  <td style="font-size:12px;">神行加速评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(40)</span></td>
+                  <td>68</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/sujie/</code></td>
+                  <td style="font-size:12px;">速界评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(38)</span></td>
+                  <td>58</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/tiziyun/</code></td>
+                  <td style="font-size:12px;">梯子云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>61</td>
+                  <td>1 / 3 / 7</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/yinxingren/</code></td>
+                  <td style="font-size:12px;">隐形人评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>64</td>
+                  <td>1 / 3 / 7</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/brands/yunjixiexian/</code></td>
+                  <td style="font-size:12px;">云界线评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>66</td>
+                  <td>1 / 3 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/compare/</code></td>
+                  <td style="font-size:12px;">机场套餐横向对比与价格比较 - 月付年付不限时方案核验 - 2027梯子上网 <span style="color:var(--muted);">(38)</span></td>
+                  <td>72</td>
+                  <td>1 / 1 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, CollectionPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/contact/</code></td>
+                  <td style="font-size:12px;">联系本站 - 商务合作、内容纠错与资料更新 - 2027梯子上网 <span style="color:var(--muted);">(32)</span></td>
+                  <td>57</td>
+                  <td>1 / 2 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/disclaimer/</code></td>
+                  <td style="font-size:12px;">免责声明 - 信息参考与合规使用说明 - 2027梯子上网 <span style="color:var(--muted);">(29)</span></td>
+                  <td>70</td>
+                  <td>1 / 5 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/disclosure/</code></td>
+                  <td style="font-size:12px;">商业推广披露 - 客观参数与推广佣金分离原则 - 2027梯子上网 <span style="color:var(--muted);">(33)</span></td>
+                  <td>69</td>
+                  <td>1 / 2 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/</code></td>
+                  <td style="font-size:12px;">2027梯子上网 - 机场品牌评测、套餐参数对比与网络技术博客 <span style="color:var(--muted);">(31)</span></td>
+                  <td>74</td>
+                  <td>1 / 5 / 40</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebSite, WebPage</td>
+                </tr><tr>
+                  <td><code>/knowledge/airport-basics-guide/</code></td>
+                  <td style="font-size:12px;">机场入门指南 - 订阅链接原理、IEPL专线概念与首月试线规范 - 2027梯子上网 <span style="color:var(--muted);">(42)</span></td>
+                  <td>79</td>
+                  <td>1 / 6 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting</td>
+                </tr><tr>
+                  <td><code>/knowledge/client-routing-dns-setup/</code></td>
+                  <td style="font-size:12px;">网络连接与客户端配置 - 规则分流设置、DNS 策略与防偷流指南 - 2027梯子上网 <span style="color:var(--muted);">(43)</span></td>
+                  <td>88</td>
+                  <td>1 / 6 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting</td>
+                </tr><tr>
+                  <td><code>/knowledge/connection-troubleshooting/</code></td>
+                  <td style="font-size:12px;">常见连接问题排查指南 - 订阅拉取超时、系统时间校验与端口冲突定位 - 2027梯子上网 <span style="color:var(--muted);">(44)</span></td>
+                  <td>79</td>
+                  <td>1 / 6 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting</td>
+                </tr><tr>
+                  <td><code>/knowledge/how-to-choose-plans/</code></td>
+                  <td style="font-size:12px;">机场套餐选择指南 - 月重置、年度总量与一次性不限时流量包区别 - 2027梯子上网 <span style="color:var(--muted);">(42)</span></td>
+                  <td>99</td>
+                  <td>1 / 6 / 6</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting</td>
+                </tr><tr>
+                  <td><code>/knowledge/</code></td>
+                  <td style="font-size:12px;">知识中心 - 机场入门、代理协议、套餐选择与排障原创指南 - 2027梯子上网 <span style="color:var(--muted);">(39)</span></td>
+                  <td>83</td>
+                  <td>1 / 7 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, CollectionPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/knowledge/network-privacy-security/</code></td>
+                  <td style="font-size:12px;">网络安全与隐私基础 - TLS 传输边界、订阅保护与终端权限隔离 - 2027梯子上网 <span style="color:var(--muted);">(43)</span></td>
+                  <td>75</td>
+                  <td>1 / 6 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting</td>
+                </tr><tr>
+                  <td><code>/knowledge/proxy-protocols-vless-trojan/</code></td>
+                  <td style="font-size:12px;">代理协议知识 - VLESS 与 Trojan 技术特性、客户端内核及版本选型 - 2027梯子上网 <span style="color:var(--muted);">(50)</span></td>
+                  <td>75</td>
+                  <td>1 / 6 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting</td>
+                </tr><tr>
+                  <td><code>/privacy/</code></td>
+                  <td style="font-size:12px;">隐私政策 - 访问日志、Cookie 与数据保护说明 - 2027梯子上网 <span style="color:var(--muted);">(37)</span></td>
+                  <td>66</td>
+                  <td>1 / 8 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/ranking/</code></td>
+                  <td style="font-size:12px;">机场品牌排行榜与评测参数汇总 - 20家机场横向对比 - 2027梯子上网 <span style="color:var(--muted);">(37)</span></td>
+                  <td>76</td>
+                  <td>1 / 20 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, CollectionPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/reviews/bianyuan/</code></td>
+                  <td style="font-size:12px;">边缘节点评测与套餐解析 - IPLC专线、15元50GB月付及xk808优惠码核验 - 2027梯子上网 <span style="color:var(--muted);">(52)</span></td>
+                  <td>133</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/dalaoyun/</code></td>
+                  <td style="font-size:12px;">大佬云深度评测与套餐价格解析 - 3档方案对比、IEPL/VLESS架构及优惠码dly88核验 - 2027梯子上网 <span style="color:var(--muted);">(58)</span></td>
+                  <td>135</td>
+                  <td>1 / 12 / 27</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/feiv/</code></td>
+                  <td style="font-size:12px;">飞V评测与套餐解析 - 800GB大流量月付、IEPL/BGP架构与189元不限时包核验 - 2027梯子上网 <span style="color:var(--muted);">(55)</span></td>
+                  <td>117</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/guangnianti/</code></td>
+                  <td style="font-size:12px;">光年梯评测与套餐解析 - 18元110GB月付、89元年付及GNT80优惠码核验 - 2027梯子上网 <span style="color:var(--muted);">(51)</span></td>
+                  <td>127</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/guangsuyun/</code></td>
+                  <td style="font-size:12px;">光速云评测与套餐解析 - 18元100GB月付、28元200GB与96元年付解析 - 2027梯子上网 <span style="color:var(--muted);">(51)</span></td>
+                  <td>107</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/huanqiuti/</code></td>
+                  <td style="font-size:12px;">环球梯深度档案与套餐解析 - IEPL与VLESS配置、优惠码HQ66及待验证说明 - 2027梯子上网 <span style="color:var(--muted);">(52)</span></td>
+                  <td>110</td>
+                  <td>1 / 11 / 11</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/</code></td>
+                  <td style="font-size:12px;">机场品牌评测文章专栏 - 原创实测框架与档案目录 - 2027梯子上网 <span style="color:var(--muted);">(35)</span></td>
+                  <td>77</td>
+                  <td>1 / 20 / 4</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, CollectionPage, BreadcrumbList</td>
+                </tr><tr>
+                  <td><code>/reviews/jilian/</code></td>
+                  <td style="font-size:12px;">极连云评测与套餐解析 - 9.9元60GB月付、Trojan协议与JLY888优惠码核验 - 2027梯子上网 <span style="color:var(--muted);">(55)</span></td>
+                  <td>120</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/kexin/</code></td>
+                  <td style="font-size:12px;">可信云评测与套餐解析 - 15元60GB月付、25元150GB与kxy80优惠码核验 - 2027梯子上网 <span style="color:var(--muted);">(53)</span></td>
+                  <td>118</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/kuaili/</code></td>
+                  <td style="font-size:12px;">快狸评测与套餐解析 - 15元30至50GB月付、120元年付及kl888优惠码核验 - 2027梯子上网 <span style="color:var(--muted);">(53)</span></td>
+                  <td>122</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/langwang/</code></td>
+                  <td style="font-size:12px;">浪网评测与套餐解析 - 30元至70元大流量月付、双协议及119元年付核验 - 2027梯子上网 <span style="color:var(--muted);">(48)</span></td>
+                  <td>131</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/lingdongyun/</code></td>
+                  <td style="font-size:12px;">灵动云评测与套餐解析 - 双协议IEPL、20元100GB月付及70GB整年包解读 - 2027梯子上网 <span style="color:var(--muted);">(52)</span></td>
+                  <td>129</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/liulianyuan/</code></td>
+                  <td style="font-size:12px;">榴莲云深度评测与套餐解析 - 24元140GB月付、96元年付及ll88优惠码核验 - 2027梯子上网 <span style="color:var(--muted);">(52)</span></td>
+                  <td>118</td>
+                  <td>1 / 12 / 29</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/muguangjiasu/</code></td>
+                  <td style="font-size:12px;">暮光加速评测与套餐解析 - IPLC/BGP双线、40元300GB月付及109元年付解读 - 2027梯子上网 <span style="color:var(--muted);">(55)</span></td>
+                  <td>123</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/shandianshu/</code></td>
+                  <td style="font-size:12px;">闪电鼠深度评测与套餐解析 - 22元120GB月付、96元年付及sds88优惠码校对 - 2027梯子上网 <span style="color:var(--muted);">(53)</span></td>
+                  <td>128</td>
+                  <td>1 / 12 / 29</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/shanyue/</code></td>
+                  <td style="font-size:12px;">闪跃评测与档案解析 - 2027官网实时弹性专线、VLESS协议与无预设报价说明 - 2027梯子上网 <span style="color:var(--muted);">(51)</span></td>
+                  <td>88</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/shenxingjiasu/</code></td>
+                  <td style="font-size:12px;">神行加速深度评测与套餐解析 - 23元120GB月付、96元年付及sx0077优惠码校对 - 2027梯子上网 <span style="color:var(--muted);">(55)</span></td>
+                  <td>125</td>
+                  <td>1 / 12 / 29</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/sujie/</code></td>
+                  <td style="font-size:12px;">速界评测与套餐解析 - 15元体验月付、90元年付每月70GB及sujie888核验 - 2027梯子上网 <span style="color:var(--muted);">(53)</span></td>
+                  <td>126</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/tiziyun/</code></td>
+                  <td style="font-size:12px;">梯子云评测与套餐解析 - 89元年付保活、169元不限时包与四档IEPL对比 - 2027梯子上网 <span style="color:var(--muted);">(49)</span></td>
+                  <td>108</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/yinxingren/</code></td>
+                  <td style="font-size:12px;">隐形人评测与套餐解析 - 360GB月付、109元年付及229元不限时流量包解析 - 2027梯子上网 <span style="color:var(--muted);">(51)</span></td>
+                  <td>118</td>
+                  <td>1 / 9 / 8</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr><tr>
+                  <td><code>/reviews/yunjixiexian/</code></td>
+                  <td style="font-size:12px;">云界线深度评测与套餐解析 - 22元150GB月付、96元年付及yjx888优惠码核验 - 2027梯子上网 <span style="color:var(--muted);">(54)</span></td>
+                  <td>128</td>
+                  <td>1 / 12 / 29</td>
+                  <td>0</td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td><span class="badge b-ok">PASS</span></td>
+                  <td style="font-size:11px;">Organization, WebPage, BreadcrumbList, BlogPosting, FAQPage</td>
+                </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+</div>
+</body>
+</html>

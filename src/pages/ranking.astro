@@ -4,11 +4,12 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { affMapping, getPlansForBrand, rankingConfig } from '../lib/data-store';
+import { getReviewByBrandId } from '../lib/articles';
 import { resolveRankedBrands } from '../lib/ranking';
 
-const pageTitle = '机场排行榜 - 20家品牌参数与真实套餐汇总 | 2027梯子上网';
+const pageTitle = '机场品牌排行榜与评测参数汇总 - 20家机场横向对比 - 2027梯子上网';
 const pageDescription =
-  '2027梯子上网机场排行榜集中展示 20 家正式收录机场品牌的最新推广入口、真实套餐周期与价格、优惠码及固定与确定性随机排序说明，未实测字段统一标注待验证。';
+  '2027梯子上网机场排行榜集中展示 20 家正式收录机场品牌的固定与确定性随机排序、真实套餐周期与价格、最新优惠码及官方推广入口，未实测指标标为待验证。';
 
 const rankedBrands = resolveRankedBrands();
 const affByBrandId = new Map(affMapping.officialBrandsAff.map((item) => [item.brandId, item]));
@@ -40,6 +41,7 @@ const brandEntries = rankedBrands.map((brand, index) => {
   const position = index + 1;
   const plans = getPlansForBrand(brand.id);
   const aff = affByBrandId.get(brand.id);
+  const review = getReviewByBrandId(brand.id);
   const rankMeta = getRankTierLabel(position);
   const uniquePeriods = Array.from(new Set(plans.map((p) => formatPeriod(p.period))));
 
@@ -48,6 +50,7 @@ const brandEntries = rankedBrands.map((brand, index) => {
     position,
     plans,
     uniquePeriods,
+    reviewSlug: review?.article.slug ?? null,
     affiliateUrl: aff?.affiliateUrl ?? brand.affiliateUrl,
     discountCode: aff ? aff.discountCode : brand.discountCode,
     rankMeta,
@@ -55,7 +58,13 @@ const brandEntries = rankedBrands.map((brand, index) => {
 });
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/ranking/">
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/ranking/"
+  pageSchemaType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场排行榜' }]}
+>
   <SiteHeader />
   <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场排行榜' }]} />
 
@@ -67,8 +76,30 @@ const brandEntries = rankedBrands.map((brand, index) => {
         <p class="gt-lead">
           汇集已迁移的 {brandEntries.length} 家正式机场品牌档案、{brandEntries.reduce((sum, e) => sum + e.plans.length, 0)} 条真实套餐及最新官方推广入口。尚未完成独立实测的指标统一标注为“待验证”，不展示虚构评分或用户评价。
         </p>
+        <div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div class="gt-stat-box">
+            <div class="text-[11px] text-[var(--gt-text-muted)]">收录品牌</div>
+            <div class="mt-0.5 font-mono text-base font-bold text-[var(--gt-heading)]">{brandEntries.length} 家</div>
+          </div>
+          <div class="gt-stat-box">
+            <div class="text-[11px] text-[var(--gt-text-muted)]">结构化套餐</div>
+            <div class="mt-0.5 font-mono text-base font-bold text-[var(--gt-heading)]">
+              {brandEntries.reduce((sum, e) => sum + e.plans.length, 0)} 款
+            </div>
+          </div>
+          <div class="gt-stat-box">
+            <div class="text-[11px] text-[var(--gt-text-muted)]">固定展示席位</div>
+            <div class="mt-0.5 font-mono text-base font-bold text-[var(--gt-primary)]">1–3 / 7–8 名</div>
+          </div>
+          <div class="gt-stat-box">
+            <div class="text-[11px] text-[var(--gt-text-muted)]">随机种子</div>
+            <div class="mt-0.5 font-mono text-base font-bold text-[var(--gt-heading)]">{rankingConfig.shuffleSeed}</div>
+          </div>
+        </div>
+
         <div class="mt-4 flex flex-wrap gap-3">
-          <a href="/compare/" class="gt-btn gt-btn-secondary min-h-[44px]">进入套餐横向对比</a>
+          <a href="/compare/" class="gt-btn gt-btn-primary min-h-[44px]">进入套餐横向对比</a>
+          <a href="/reviews/" class="gt-btn gt-btn-secondary min-h-[44px]">浏览 20 篇品牌深度评测</a>
         </div>
       </header>
 
@@ -79,12 +110,21 @@ const brandEntries = rankedBrands.map((brand, index) => {
         </p>
       </div>
 
-      <section aria-label="20家机场品牌排行榜列表" class="mt-8 space-y-5">
-        {brandEntries.map(({ brand, position, plans, uniquePeriods, affiliateUrl, discountCode, rankMeta }) => (
+      <nav class="mt-6 flex flex-wrap items-center gap-1.5 rounded-[var(--gt-radius-md)] border border-[var(--gt-border)] bg-[var(--gt-surface)] p-3" aria-label="20家品牌快速跳转目录">
+        <span class="px-1 text-xs font-semibold text-[var(--gt-text-muted)]">快速跳转：</span>
+        {brandEntries.map(({ brand, position }) => (
+          <a href={`#brand-${brand.id}`} class="gt-tag hover:border-[var(--gt-primary)]">
+            #{position} {brand.name}
+          </a>
+        ))}
+      </nav>
+
+      <section aria-label="20家机场品牌排行榜列表" class="mt-6 space-y-5">
+        {brandEntries.map(({ brand, position, plans, uniquePeriods, reviewSlug, affiliateUrl, discountCode, rankMeta }) => (
           <article
             id={`brand-${brand.id}`}
             class:list={[
-              'gt-card flex flex-col gap-5',
+              'gt-card scroll-mt-20 flex flex-col gap-5',
               rankMeta.isTop3 && 'border-l-4 border-l-[var(--gt-primary)]',
               rankMeta.isFixed78 && 'border-l-4 border-l-[var(--gt-accent)]',
             ]}
@@ -92,7 +132,13 @@ const brandEntries = rankedBrands.map((brand, index) => {
             <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class:list={['gt-rank', rankMeta.isTop3 && 'gt-rank-top']}>
+                  <span
+                    class:list={[
+                      'gt-rank',
+                      rankMeta.isTop3 && 'gt-rank-top',
+                      rankMeta.isFixed78 && 'gt-rank-featured',
+                    ]}
+                  >
                     #{position}
                   </span>
                   <h2 class="m-0 text-xl font-bold text-[var(--gt-heading)] break-words">
@@ -147,7 +193,7 @@ const brandEntries = rankedBrands.map((brand, index) => {
                   <div class="text-xs text-[var(--gt-text-muted)]">最新优惠码</div>
                   <div class="mt-1 flex items-center gap-2">
                     {discountCode ? (
-                      <code class="rounded border border-[var(--gt-border)] bg-white px-2 py-0.5 font-mono text-xs font-bold text-[var(--gt-accent)]">
+                      <code class="gt-promo-code">
                         {discountCode}
                       </code>
                     ) : (
@@ -161,11 +207,11 @@ const brandEntries = rankedBrands.map((brand, index) => {
             </div>
 
             <div class="flex flex-col gap-3 border-t border-[var(--gt-border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
-              <div class="flex flex-wrap items-center gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
                 <a
                   href={`/go/${brand.id}/`}
                   target="_blank"
-                  rel="nofollow sponsored noopener"
+                  rel="nofollow sponsored noopener noreferrer"
                   class="gt-btn gt-btn-accent min-h-[44px]"
                 >
                   官方推广入口
@@ -174,17 +220,25 @@ const brandEntries = rankedBrands.map((brand, index) => {
                   href={`/brands/${brand.id}/`}
                   class="gt-btn gt-btn-secondary min-h-[44px]"
                 >
-                  查看详情
+                  品牌档案
                 </a>
+                {reviewSlug && (
+                  <a
+                    href={`/reviews/${reviewSlug}/`}
+                    class="gt-btn gt-btn-primary min-h-[44px]"
+                  >
+                    阅读评测全文
+                  </a>
+                )}
               </div>
               <span class="text-xs text-[var(--gt-text-muted)]">
                 档案 ID：<code>{brand.id}</code> ｜ 资料更新：{brand.data_updated_at}
               </span>
             </div>
 
-            <details id={`detail-${brand.id}`} class="rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-bg)] p-4">
-              <summary class="cursor-pointer text-sm font-semibold text-[var(--gt-primary)]">
-                展开 {brand.name} 套餐明细与待验证状态
+            <details id={`detail-${brand.id}`} class="gt-details rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-bg)] p-4">
+              <summary class="flex cursor-pointer items-center justify-between gap-2 text-sm font-semibold text-[var(--gt-primary)]">
+                <span>展开 {brand.name} 套餐明细与待验证状态（{plans.length > 0 ? `${plans.length} 款` : '待验证'}）</span>
               </summary>
 
               <div class="mt-4 space-y-4">
@@ -224,7 +278,16 @@ const brandEntries = rankedBrands.map((brand, index) => {
                 <div class="grid grid-cols-1 gap-2 border-t border-[var(--gt-border)] pt-3 text-xs text-[var(--gt-text-muted)] sm:grid-cols-3">
                   <div>测速与延迟：{brand.speedTest} / {brand.latency}</div>
                   <div>流媒体与 AI 兼容：{brand.streamingSupport} / {brand.aiCompatibility}</div>
-                  <div>独立测评详情页：待后续阶段上线</div>
+                  <div>
+                    独立深度评测：
+                    {reviewSlug ? (
+                      <a href={`/reviews/${reviewSlug}/`} class="gt-link font-medium">
+                        阅读 {brand.name} 评测全文 →
+                      </a>
+                    ) : (
+                      '待补充'
+                    )}
+                  </div>
                 </div>
               </div>
             </details>

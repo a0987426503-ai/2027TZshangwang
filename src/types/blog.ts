@@ -11,6 +11,7 @@ export interface BrandRecord {
   lineType?: string;
   plansCount?: number;
   reviewHref?: string;
+  articleHref?: string;
   affiliateRedirectPath?: string;
   discountCode?: string | null;
   affiliateDisclosure?: boolean;

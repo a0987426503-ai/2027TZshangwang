@@ -1,0 +1,497 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const pageTitle = '全站搜索与内容发现 - 机场、套餐、评测与技术指南';
+const pageDescription =
+  '支持中文关键词、品牌名称、英文 ID、拼音及多关键词组合检索 2027梯子上网 全站 20 家机场档案、57 款套餐报价、20 篇深度评测与 16 篇知识及专题内容。';
+
+const breadcrumbItems = [
+  { label: '首页', href: '/' },
+  { label: '全站搜索' },
+];
+
+const exampleQueries = [
+  '环球梯',
+  'huanqiuti',
+  'dly',
+  '96元 年付',
+  '一次性 不限时',
+  'VLESS Reality',
+  'SSH 分流',
+  'Trojan 专线',
+];
+
+const filterCategories = [
+  { key: 'all', label: '全部结果' },
+  { key: 'brand', label: '品牌档案' },
+  { key: 'review', label: '深度评测' },
+  { key: 'plan', label: '套餐方案' },
+  { key: 'knowledge', label: '知识指南' },
+  { key: 'topic', label: '专题分析' },
+  { key: 'page', label: '排行榜与对比' },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/search/"
+  robots="noindex, follow"
+  pageSchemaType="CollectionPage"
+  breadcrumbs={breadcrumbItems}
+>
+  <SiteHeader />
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <header class="max-w-3xl">
+        <span class="gt-eyebrow">Site Search & Content Discovery</span>
+        <h1 class="mt-2">全站智能搜索与内容发现</h1>
+        <p class="gt-lead">
+          支持中文名称、品牌英文 ID、拼音及多关键词（空格分隔）即时检索，覆盖 20 家品牌档案、57 款真实套餐、20 篇深度评测、16 篇知识与专题内容。
+        </p>
+      </header>
+
+      <!-- 主搜索表单与即时建议 -->
+      <section class="gt-card mt-6 space-y-4" aria-label="全站搜索控制区">
+        <div class="relative">
+          <form id="site-search-form" role="search" aria-label="全站检索表单" class="flex flex-col gap-3 sm:flex-row">
+            <label for="site-search-input" class="sr-only">
+              输入关键词搜索机场、套餐价格、拼音、协议或排障指南
+            </label>
+            <input
+              id="site-search-input"
+              type="search"
+              name="q"
+              class="gt-input sm:flex-1"
+              placeholder="输入关键词或拼音，例如：环球梯、hqt、96元 年付、VLESS Reality、一次性"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="site-search-suggestions"
+            />
+            <div class="flex gap-2">
+              <button type="submit" id="site-search-submit" class="gt-btn gt-btn-primary min-h-[44px] flex-1 sm:flex-none">
+                立即搜索
+              </button>
+              <button type="button" id="site-search-clear" class="gt-btn gt-btn-secondary min-h-[44px] shrink-0">
+                清空条件
+              </button>
+            </div>
+          </form>
+
+          <!-- 输入即时建议弹层 -->
+          <div
+            id="site-search-suggestions"
+            role="listbox"
+            aria-label="搜索输入建议"
+            class="mt-1 hidden rounded-[var(--gt-radius-sm)] border border-[var(--gt-border-strong)] bg-[var(--gt-surface)] p-1.5 shadow-[var(--gt-shadow-sm)]"
+          ></div>
+        </div>
+
+        <!-- 分类筛选胶囊 -->
+        <div class="flex flex-wrap items-center gap-2 border-t border-[var(--gt-border)] pt-3" role="group" aria-label="搜索结果分类筛选">
+          <span class="text-xs font-semibold text-[var(--gt-heading)]">分类筛选：</span>
+          {filterCategories.map((cat) => (
+            <button
+              type="button"
+              data-search-cat={cat.key}
+              aria-pressed={cat.key === 'all' ? 'true' : 'false'}
+              class="gt-tag min-h-[44px] cursor-pointer"
+            >
+              <span>{cat.label}</span>
+              <span data-cat-count={cat.key} class="font-mono text-[11px] opacity-80"></span>
+            </button>
+          ))}
+        </div>
+
+        <!-- 本地搜索历史（仅保存于浏览器 localStorage，不上传） -->
+        <div id="search-history-wrap" class="hidden border-t border-[var(--gt-border)] pt-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-[var(--gt-text-muted)]">本地最近搜索记录（仅存本地，不上传）：</span>
+            <button type="button" id="search-history-clear-all" class="gt-btn gt-btn-ghost min-h-[44px] px-2 text-xs">
+              清除全部历史
+            </button>
+          </div>
+          <div id="search-history-list" class="mt-2 flex flex-wrap gap-2"></div>
+        </div>
+      </section>
+
+      <!-- 结果统计条 -->
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <p id="search-status-text" class="mb-0 font-medium text-[var(--gt-heading)]" role="status" aria-live="polite">
+          请输入关键词开始检索，或直接点击下方精选入口浏览
+        </p>
+        <span class="text-xs text-[var(--gt-text-muted)]">
+          索引模式：本地轻量只读索引（不含商业隐私数据）
+        </span>
+      </div>
+
+      <!-- 搜索结果列表 -->
+      <section id="search-results-section" class="mt-4 hidden space-y-3" aria-label="搜索结果列表">
+        <div id="search-results-list" class="space-y-3"></div>
+      </section>
+
+      <!-- 无结果空状态与推荐内容 -->
+      <section id="search-empty-state" class="gt-card mt-6 hidden space-y-4" aria-label="无搜索结果推荐">
+        <div>
+          <h2 class="mt-0 text-lg">未找到匹配「<span id="empty-query-echo" class="text-[var(--gt-accent)]"></span>」的内容</h2>
+          <p class="mt-1 text-sm text-[var(--gt-text-muted)]">
+            建议尝试精简关键词（如拆分为多个词组）、输入品牌拼音首字母（如 <code>hqt</code> / <code>dly</code>），或重置分类筛选查看站内精选专栏：
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button type="button" id="empty-reset-btn" class="gt-btn gt-btn-primary min-h-[44px] text-xs">
+              清空搜索与筛选条件
+            </button>
+            <a href="/ranking/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">查看 20 家机场排行榜</a>
+            <a href="/compare/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">57 款套餐横向对比</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 默认内容发现引导（未输入搜索词或无结果时辅助发现） -->
+      <section id="search-discovery-state" class="mt-6 space-y-6" aria-label="内容发现引导">
+        <div class="gt-card">
+          <h2 class="mt-0 text-base font-bold text-[var(--gt-heading)]">示例检索词（点击一键体验）</h2>
+          <p class="mt-1 text-xs text-[var(--gt-text-muted)]">
+            以下为覆盖品牌、拼音、套餐报价与协议排障的功能示例词条（不代表搜索引擎热度或统计数据）：
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {exampleQueries.map((eq) => (
+              <button
+                type="button"
+                data-example-query={eq}
+                class="gt-tag min-h-[44px] cursor-pointer"
+              >
+                {eq}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="/ranking/" class="gt-card gt-card-interactive block min-h-[44px] no-underline">
+            <div class="gt-badge gt-badge-primary">榜单入口</div>
+            <div class="mt-2 text-base font-bold text-[var(--gt-heading)]">20 家机场排行榜</div>
+            <p class="mt-1 mb-0 text-xs text-[var(--gt-text-muted)]">查看固定位与种子 202797 排序及最新优惠码</p>
+          </a>
+          <a href="/compare/" class="gt-card gt-card-interactive block min-h-[44px] no-underline">
+            <div class="gt-badge gt-badge-primary">比价工具</div>
+            <div class="mt-2 text-base font-bold text-[var(--gt-heading)]">57 款套餐横向对比</div>
+            <p class="mt-1 mb-0 text-xs text-[var(--gt-text-muted)]">支持月付、年付、一次性不限时过滤</p>
+          </a>
+          <a href="/reviews/" class="gt-card gt-card-interactive block min-h-[44px] no-underline">
+            <div class="gt-badge gt-badge-neutral">深度评测</div>
+            <div class="mt-2 text-base font-bold text-[var(--gt-heading)]">20 篇机场独立评测</div>
+            <p class="mt-1 mb-0 text-xs text-[var(--gt-text-muted)]">按协议、线路类别及周期定位具体测评报告</p>
+          </a>
+          <a href="/knowledge/" class="gt-card gt-card-interactive block min-h-[44px] no-underline">
+            <div class="gt-badge gt-badge-neutral">知识中心</div>
+            <div class="mt-2 text-base font-bold text-[var(--gt-heading)]">12 篇指南 + 4 篇专题</div>
+            <p class="mt-1 mb-0 text-xs text-[var(--gt-text-muted)]">VLESS Reality、Hysteria2、SSH 分流与安全基线</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  import {
+    clearSearchHistory,
+    escHtml,
+    fetchSiteSearchIndex,
+    getSearchHistory,
+    highlightQueryTerms,
+    removeSearchHistoryItem,
+    runLocalSearch,
+    saveSearchHistory,
+    tokenizeQuery,
+  } from '../lib/search-client';
+  import type { SiteSearchItem } from '../lib/search-client';
+
+  const form = document.getElementById('site-search-form');
+  const input = document.getElementById('site-search-input') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('site-search-clear');
+  const emptyResetBtn = document.getElementById('empty-reset-btn');
+  const suggestionsBox = document.getElementById('site-search-suggestions');
+  const statusText = document.getElementById('search-status-text');
+  const resultsSection = document.getElementById('search-results-section');
+  const resultsList = document.getElementById('search-results-list');
+  const emptyState = document.getElementById('search-empty-state');
+  const emptyQueryEcho = document.getElementById('empty-query-echo');
+  const discoveryState = document.getElementById('search-discovery-state');
+  const catButtons = Array.from(document.querySelectorAll('[data-search-cat]')) as HTMLButtonElement[];
+  const exampleBtns = Array.from(document.querySelectorAll('[data-example-query]')) as HTMLButtonElement[];
+  const historyWrap = document.getElementById('search-history-wrap');
+  const historyList = document.getElementById('search-history-list');
+  const historyClearAll = document.getElementById('search-history-clear-all');
+
+  let indexData: SiteSearchItem[] = [];
+  let activeCategory = 'all';
+  let activeSuggestionIdx = -1;
+
+  function renderHistory() {
+    const history = getSearchHistory();
+    if (!historyWrap || !historyList) return;
+    if (history.length === 0) {
+      historyWrap.classList.add('hidden');
+      historyList.innerHTML = '';
+      return;
+    }
+    historyWrap.classList.remove('hidden');
+    historyList.innerHTML = history
+      .map(
+        (term) => `
+        <div class="inline-flex items-center overflow-hidden rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)]">
+          <button type="button" data-history-run="${escHtml(term)}" class="min-h-[44px] cursor-pointer border-0 bg-transparent px-3 text-xs font-medium text-[var(--gt-heading)] hover:text-[var(--gt-primary)]">
+            ${escHtml(term)}
+          </button>
+          <button type="button" data-history-del="${escHtml(term)}" aria-label="删除历史记录：${escHtml(term)}" class="min-h-[44px] min-w-[36px] cursor-pointer border-0 border-l border-[var(--gt-border)] bg-transparent px-2 text-xs text-[var(--gt-text-muted)] hover:text-[var(--gt-accent-hover)]">
+            ×
+          </button>
+        </div>`
+      )
+      .join('');
+  }
+
+  function updateCategoryCounters(rawQuery: string) {
+    const allMatches = runLocalSearch(indexData, rawQuery, 'all');
+    const counts: Record<string, number> = { all: allMatches.length };
+    for (const m of allMatches) {
+      counts[m.item.kind] = (counts[m.item.kind] || 0) + 1;
+    }
+    for (const btn of catButtons) {
+      const key = btn.dataset.searchCat || 'all';
+      btn.setAttribute('aria-pressed', String(key === activeCategory));
+      const badge = btn.querySelector(`[data-cat-count="${key}"]`);
+      if (badge) {
+        badge.textContent = rawQuery.trim() ? `(${counts[key] || 0})` : '';
+      }
+    }
+  }
+
+  function renderSuggestions(rawQuery: string) {
+    if (!suggestionsBox) return;
+    const q = rawQuery.trim();
+    if (!q || indexData.length === 0) {
+      suggestionsBox.classList.add('hidden');
+      suggestionsBox.innerHTML = '';
+      activeSuggestionIdx = -1;
+      return;
+    }
+    const topMatches = runLocalSearch(indexData, q, 'all').slice(0, 6);
+    if (topMatches.length === 0) {
+      suggestionsBox.classList.add('hidden');
+      suggestionsBox.innerHTML = '';
+      activeSuggestionIdx = -1;
+      return;
+    }
+    const tokens = tokenizeQuery(q);
+    suggestionsBox.classList.remove('hidden');
+    suggestionsBox.innerHTML = topMatches
+      .map(
+        ({ item }, idx) => `
+        <a
+          href="${escHtml(item.url)}"
+          role="option"
+          data-suggestion-idx="${idx}"
+          aria-selected="${idx === activeSuggestionIdx ? 'true' : 'false'}"
+          class="flex min-h-[44px] items-center justify-between gap-3 rounded px-3 py-2 text-xs no-underline transition-colors ${idx === activeSuggestionIdx ? 'bg-[var(--gt-primary-soft)] font-semibold text-[var(--gt-primary)]' : 'text-[var(--gt-text)] hover:bg-[var(--gt-surface-subtle)]'}"
+        >
+          <span class="truncate">${highlightQueryTerms(item.title, tokens)}</span>
+          <span class="gt-badge gt-badge-neutral shrink-0">${escHtml(item.categoryLabel)}</span>
+        </a>`
+      )
+      .join('');
+  }
+
+  function executeSearch(recordHistory = false) {
+    const rawQuery = input?.value || '';
+    const trimmed = rawQuery.trim();
+
+    const url = new URL(window.location.href);
+    if (trimmed) url.searchParams.set('q', trimmed);
+    else url.searchParams.delete('q');
+    window.history.replaceState({}, '', url.toString());
+
+    updateCategoryCounters(trimmed);
+
+    if (!trimmed) {
+      resultsSection?.classList.add('hidden');
+      if (resultsList) resultsList.innerHTML = '';
+      emptyState?.classList.add('hidden');
+      discoveryState?.classList.remove('hidden');
+      if (statusText) {
+        statusText.textContent = `已就绪（索引覆盖全站 ${indexData.length} 条记录），请输入关键词开始检索`;
+      }
+      return;
+    }
+
+    if (recordHistory) {
+      saveSearchHistory(trimmed);
+      renderHistory();
+    }
+
+    discoveryState?.classList.add('hidden');
+    const tokens = tokenizeQuery(trimmed);
+    const matches = runLocalSearch(indexData, trimmed, activeCategory);
+
+    if (matches.length === 0) {
+      resultsSection?.classList.add('hidden');
+      if (resultsList) resultsList.innerHTML = '';
+      emptyState?.classList.remove('hidden');
+      if (emptyQueryEcho) emptyQueryEcho.textContent = trimmed;
+      if (statusText) statusText.textContent = `未找到与“${trimmed}”匹配的结果`;
+      return;
+    }
+
+    emptyState?.classList.add('hidden');
+    resultsSection?.classList.remove('hidden');
+    if (statusText) {
+      statusText.textContent = `针对“${trimmed}”共匹配到 ${matches.length} 条站内结果（按相关度排序）`;
+    }
+
+    if (resultsList) {
+      resultsList.innerHTML = matches
+        .map(
+          ({ item }) => `
+          <article class="gt-card gt-card-interactive">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="gt-badge gt-badge-primary">${escHtml(item.categoryLabel)}</span>
+                <span class="font-mono text-[var(--gt-text-muted)]">${escHtml(item.url)}</span>
+              </div>
+              ${item.date ? `<span class="font-mono text-[var(--gt-text-muted)]">更新：${escHtml(item.date)}</span>` : ''}
+            </div>
+            <h2 class="mt-2 text-lg leading-snug">
+              <a href="${escHtml(item.url)}" class="inline-flex min-h-[44px] items-center text-[var(--gt-heading)] no-underline hover:text-[var(--gt-primary)]">
+                <span>${highlightQueryTerms(item.title, tokens)}</span>
+              </a>
+            </h2>
+            <p class="mt-1 mb-0 text-sm leading-relaxed text-[var(--gt-text-muted)]">
+              ${highlightQueryTerms(item.summary, tokens)}
+            </p>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--gt-border)] pt-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.keywords
+                  .slice(0, 4)
+                  .map((kw) => `<span class="gt-tag">${highlightQueryTerms(kw, tokens)}</span>`)
+                  .join('')}
+              </div>
+              <a href="${escHtml(item.url)}" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+                查看详情 →
+              </a>
+            </div>
+          </article>`
+        )
+        .join('');
+    }
+  }
+
+  async function init() {
+    renderHistory();
+    indexData = await fetchSiteSearchIndex();
+    const initialQ = new URLSearchParams(window.location.search).get('q') || '';
+    if (input && initialQ) {
+      input.value = initialQ;
+    }
+    executeSearch(false);
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    suggestionsBox?.classList.add('hidden');
+    executeSearch(true);
+  });
+
+  input?.addEventListener('input', () => {
+    renderSuggestions(input.value);
+    executeSearch(false);
+  });
+
+  input?.addEventListener('keydown', (e) => {
+    if (!suggestionsBox || suggestionsBox.classList.contains('hidden')) return;
+    const items = Array.from(suggestionsBox.querySelectorAll('a[role="option"]')) as HTMLAnchorElement[];
+    if (e.key === 'Escape') {
+      suggestionsBox.classList.add('hidden');
+      activeSuggestionIdx = -1;
+      return;
+    }
+    if (items.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeSuggestionIdx = (activeSuggestionIdx + 1) % items.length;
+      renderSuggestions(input.value);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeSuggestionIdx = (activeSuggestionIdx - 1 + items.length) % items.length;
+      renderSuggestions(input.value);
+    } else if (e.key === 'Enter' && activeSuggestionIdx >= 0 && items[activeSuggestionIdx]) {
+      e.preventDefault();
+      window.location.href = items[activeSuggestionIdx].href;
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (suggestionsBox && input && !suggestionsBox.contains(e.target as Node) && e.target !== input) {
+      suggestionsBox.classList.add('hidden');
+    }
+  });
+
+  const resetAll = () => {
+    if (input) input.value = '';
+    activeCategory = 'all';
+    suggestionsBox?.classList.add('hidden');
+    executeSearch(false);
+    input?.focus();
+  };
+
+  clearBtn?.addEventListener('click', resetAll);
+  emptyResetBtn?.addEventListener('click', resetAll);
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.searchCat || 'all';
+      executeSearch(false);
+    });
+  });
+
+  exampleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (input && btn.dataset.exampleQuery) {
+        input.value = btn.dataset.exampleQuery;
+        activeCategory = 'all';
+        suggestionsBox?.classList.add('hidden');
+        executeSearch(true);
+      }
+    });
+  });
+
+  historyList?.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const runTerm = target.closest('[data-history-run]')?.getAttribute('data-history-run');
+    const delTerm = target.closest('[data-history-del]')?.getAttribute('data-history-del');
+    if (delTerm) {
+      removeSearchHistoryItem(delTerm);
+      renderHistory();
+      return;
+    }
+    if (runTerm && input) {
+      input.value = runTerm;
+      executeSearch(false);
+    }
+  });
+
+  historyClearAll?.addEventListener('click', () => {
+    clearSearchHistory();
+    renderHistory();
+  });
+
+  init();
+</script>

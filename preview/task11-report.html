@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 11 全站内容中心与用户体验升级验收报告</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .k { font-size: 12px; color: #6B7C73; }
+    .v { font-size: 17px; font-weight: 700; color: #183B35; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #E4E9E3; padding: 8px 10px; text-align: left; }
+    th { background: #F7F8F5; color: #16231E; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 11 全站内容中心与用户体验升级验收报告</h1>
+      <div class="grid">
+        <div class="stat"><div class="k">全站页面 HTTP 200</div><div class="v">56 / 56 (全通过)</div></div>
+        <div class="stat"><div class="k">知识中心文章</div><div class="v">6 篇 (目录全有效)</div></div>
+        <div class="stat"><div class="k">评测中心筛选交互</div><div class="v">20 / 20 篇 → 1 / 20 篇 / 清空:20 / 20 篇</div></div>
+        <div class="stat"><div class="k">H1 / Title / Schema</div><div class="v">0 重复全合法</div></div>
+        <div class="stat"><div class="k">阅读进度/高亮/回顶</div><div class="v">进度 22.1% / 激活 2 / 回顶 true</div></div>
+        <div class="stat"><div class="k">1440 / 768 / 390 溢出</div><div class="v">全 0 溢出</div></div>
+        <div class="stat"><div class="k">原有 20 篇评测零改动</div><div class="v">SHA256 严格一致</div></div>
+        <div class="stat"><div class="k">核心数据与 302</div><div class="v">20 品牌 / 57 套餐 / 20 个 302(true)</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>交互测试与知识文章逐页检查</h2>
+      <table>
+        <thead><tr><th>项目</th><th>实测输出</th></tr></thead>
+        <tbody>
+          <tr><td>评测中心筛选（/reviews/）</td><td>初始：20 / 20 篇 ｜ 搜「极连云」：1 / 20 篇 ｜ 一次性周期：6 / 20 篇 ｜ Trojan 协议：3 / 20 篇 ｜ 名称排序首项：边缘节点 ｜ 空状态显示：true ｜ 清空恢复：20 / 20 篇</td></tr>
+          <tr><td>知识中心筛选（/knowledge/）</td><td>平板 768px 溢出：false ｜ 选「代理协议知识」：1 / 6 篇 ｜ 重置：6 / 6 篇</td></tr>
+          <tr><td>手机端阅读增强（390px）</td><td>折叠快捷目录存在：true ｜ 横向溢出：false</td></tr>
+          <tr><td><code>/knowledge/airport-basics-guide/</code></td><td>H1:1 ｜ 目录:4 项全部有效(true) ｜ 上下篇:true ｜ 桌面溢出:false</td></tr><tr><td><code>/knowledge/proxy-protocols-vless-trojan/</code></td><td>H1:1 ｜ 目录:4 项全部有效(true) ｜ 上下篇:true ｜ 桌面溢出:false</td></tr><tr><td><code>/knowledge/how-to-choose-plans/</code></td><td>H1:1 ｜ 目录:4 项全部有效(true) ｜ 上下篇:true ｜ 桌面溢出:false</td></tr><tr><td><code>/knowledge/client-routing-dns-setup/</code></td><td>H1:1 ｜ 目录:4 项全部有效(true) ｜ 上下篇:true ｜ 桌面溢出:false</td></tr><tr><td><code>/knowledge/network-privacy-security/</code></td><td>H1:1 ｜ 目录:4 项全部有效(true) ｜ 上下篇:true ｜ 桌面溢出:false</td></tr><tr><td><code>/knowledge/connection-troubleshooting/</code></td><td>H1:1 ｜ 目录:4 项全部有效(true) ｜ 上下篇:true ｜ 桌面溢出:false</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

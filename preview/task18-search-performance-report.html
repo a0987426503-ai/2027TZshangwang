@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>TASK 18 搜索索引与性能检测报告（本地模拟环境）</title><style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f8f5; color: #25312c; max-width: 1120px; margin: 28px auto; padding: 0 20px; line-height: 1.6; }
+    h1, h2, h3 { color: #183b35; }
+    .card { background: #fff; border: 1px solid #e4e9e3; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid #e4e9e3; padding: 8px 10px; text-align: left; }
+    th { background: #f0f4ef; color: #183b35; }
+    .ok { color: #166534; font-weight: 700; }
+    .bad { color: #991b1b; font-weight: 700; }
+    code { background: #eef2ed; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style></head><body>
+  <h1>TASK 18：搜索性能与资源加载报告（本地 Wrangler Dev 模拟环境）</h1>
+  <div class="card">
+    <p><em>说明：以下数据均在本地 <code>wrangler pages dev ./dist</code> + Headless Chrome 环境中实测所得，非线上真实用户 CrUX 数据。</em></p>
+    <ul>
+      <li><code>/search-index.json</code> 原始体积：<strong>64.67 KB</strong>（66225 字节）</li>
+      <li><code>/search-index.json</code> Gzip 压缩后体积：<strong>13.93 KB</strong>（14263 字节）</li>
+      <li><code>/search-index.json</code> 响应头 <code>Cache-Control</code>：<code>public, max-age=3600, stale-while-revalidate=86400</code>；<code>Content-Type</code>：<code>application/json</code></li>
+      <li>首页 <code>/</code> 首屏按需延迟加载校验：首屏加载时请求 <code>/search-index.json</code> = <strong>否（0KB 阻塞，PASS）</strong>；触发搜索弹层后请求 = <strong>是（按需加载）</strong></li>
+      <li>首页本地模拟性能指标：DOM 节点 882，DOMInteractive 37 ms，LoadEvent 254 ms，子资源数 8，解码子资源总大小 118.9 KB</li>
+      <li><code>/search/?q=环球梯</code> 本地模拟性能指标：DOM 节点 329，DOMInteractive 37 ms，LoadEvent 146 ms，渲染结果卡片 4 张</li>
+      <li>浏览器零报错检查：Runtime 异常 0，Console 错误 0，失败请求 0</li>
+    </ul>
+  </div>
+  </body></html>

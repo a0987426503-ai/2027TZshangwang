@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TASK 16 无障碍 (WCAG 2.2 AA) 审计与修复报告 - 2027梯子上网</title>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;background:#F7F8F5;color:#25312C;margin:0;padding:32px 20px;line-height:1.65}.wrap{max-width:1180px;margin:0 auto}.card{background:#FFF;border:1px solid #E4E9E3;border-radius:10px;padding:22px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}.stat{background:#F0F3EE;padding:12px 14px;border-radius:8px}.stat b{display:block;font-size:20px;color:#183B35}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #E4E9E3;padding:8px 10px;text-align:left}th{background:#F0F3EE}.ok{color:#183B35;font-weight:700}code{font-size:12px;background:#F0F3EE;padding:2px 5px;border-radius:4px}</style></head><body><div class="wrap">
+<div class="card"><h1>TASK 16：全站无障碍（WCAG 2.2 AA 目标）优化与核验报告</h1>
+<div class="grid">
+  <div class="stat"><span>颜色对比度基准</span><b>全部 ≥ 4.99:1 (AA)</b></div>
+  <div class="stat"><span>键盘与焦点恢复</span><b>PASS (Escape回退焦点)</b></div>
+  <div class="stat"><span>表单标签 / 按钮命名</span><b>0 缺失</b></div>
+  <div class="stat"><span>触控高度 ≥ 44px</span><b>0 过小主控按钮</b></div>
+  <div class="stat"><span>全站图片 Alt 属性</span><b>67 页零缺失</b></div>
+</div></div>
+<div class="card"><h2>一、已实施的对比度与无障碍改进点</h2>
+<ul>
+  <li><strong>强调按钮对比度修复</strong>：原 <code>#FFFFFF / #C56A3D</code> 为 <code>3.82:1</code>，调整 <code>.gt-btn-accent</code> 为 <code>--gt-accent-btn: #AD582E</code>（悬停 <code>#934520</code>），实测白字对比度达 <strong>4.99:1</strong>，满足 WCAG 2.2 AA 正文按钮标准。</li>
+  <li><strong>辅助文本加深</strong>：将 <code>--gt-text-muted</code> 由 <code>#6B7C73</code>（浅底 4.14:1）调整为 <code>#56665E</code>（白底 <strong>6.07:1</strong> / 浅底 <strong>5.70:1</strong>）；<code>--gt-text-subtle</code> 调整为 <code>#5C6D64</code>。</li>
+  <li><strong>折叠面板与减弱动画支持</strong>：为 <code>details.gt-details &gt; summary</code> 设定 <code>min-height: 44px</code> 与可见 <code>:focus-visible</code> 焦点外框，并增加 <code>@media (prefers-reduced-motion: reduce)</code> 适配。</li>
+</ul></div>
+<div class="card"><h2>二、核心配色对比度实测矩阵</h2>
+<table><thead><tr><th>前景色 / 背景色配对</th><th>实测对比度</th><th>WCAG 2.2 AA 状态</th></tr></thead>
+<tbody><tr><td>主按钮白字 (#FFFFFF / #183B35)</td><td class="ok">12.24:1</td><td class="ok">PASS (AA 4.5:1)</td></tr><tr><td>强调按钮白字优化 (#FFFFFF / #AD582E)</td><td class="ok">4.99:1</td><td class="ok">PASS (AA 4.5:1)</td></tr><tr><td>正文颜色 (#25312C / #F7F8F5)</td><td class="ok">12.67:1</td><td class="ok">PASS (AA 4.5:1)</td></tr><tr><td>标题颜色 (#16231E / #FFFFFF)</td><td class="ok">16.24:1</td><td class="ok">PASS (AA 4.5:1)</td></tr><tr><td>辅助文本优化 (#56665E / #FFFFFF)</td><td class="ok">6.07:1</td><td class="ok">PASS (AA 4.5:1)</td></tr><tr><td>辅助文本浅底优化 (#56665E / #F7F8F5)</td><td class="ok">5.7:1</td><td class="ok">PASS (AA 4.5:1)</td></tr><tr><td>极淡说明文本优化 (#5C6D64 / #FFFFFF)</td><td class="ok">5.49:1</td><td class="ok">PASS (AA 4.5:1)</td></tr><tr><td>提示徽章 (#9E4E27 / #FDF8F5)</td><td class="ok">5.58:1</td><td class="ok">PASS (AA 4.5:1)</td></tr></tbody></table></div>
+<div class="card"><h2>三、典型页面 DOM 无障碍逐页扫描结果</h2>
+<table><thead><tr><th>页面</th><th>跳至正文</th><th>Main 地标</th><th>缺 Alt 图</th><th>缺标签表单</th><th>无名按钮</th><th>过小按钮</th></tr></thead>
+<tbody><tr><td><code>/</code></td><td class="ok">true</td><td class="ok">true</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td></tr><tr><td><code>/ranking/</code></td><td class="ok">true</td><td class="ok">true</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td></tr><tr><td><code>/compare/</code></td><td class="ok">true</td><td class="ok">true</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td></tr><tr><td><code>/reviews/</code></td><td class="ok">true</td><td class="ok">true</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td></tr><tr><td><code>/knowledge/</code></td><td class="ok">true</td><td class="ok">true</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td></tr><tr><td><code>/knowledge/vless-reality-protocol-guide/</code></td><td class="ok">true</td><td class="ok">true</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td></tr><tr><td><code>/topics/annual-and-monthly-tiers/</code></td><td class="ok">true</td><td class="ok">true</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td><td class="ok">0</td></tr></tbody></table></div>
+</div></body></html>

@@ -1,0 +1,2453 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-09",
+  "siteDomain": "https://2027tizishangwang.blog",
+  "siteName": "2027梯子上网",
+  "dataIntegrityPolicy": "未接入真实 Search Console 或第三方关键词工具数据时，searchVolume、keywordDifficulty、currentRank 统一标注为“待验证”；品牌与套餐关联严格读取站点真实数据库，不编造任何评分、价格或测速数据。",
+  "summary": {
+    "totalKeywords": 77,
+    "byCategory": {
+      "brand": 41,
+      "commercial": 12,
+      "informational": 12,
+      "long_tail": 12
+    },
+    "totalAllocatedUrls": 56,
+    "totalContentGaps": 10,
+    "totalCalendarItems": 13
+  },
+  "keywords": [
+    {
+      "id": "kw-001",
+      "keyword": "2027梯子上网",
+      "category": "brand",
+      "intent": "navigational",
+      "targetUrl": "/",
+      "primaryTopic": "站点品牌官网入口与全站枢纽",
+      "contentType": "首页门户",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "巩固首页品牌词与 Organization/WebSite Schema 关联，保持首屏四维数据入口清晰。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-002",
+      "keyword": "环球梯机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/huanqiuti/",
+      "primaryTopic": "环球梯 套餐明细、优惠码 HQ66 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 环球梯 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-003",
+      "keyword": "环球梯怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/huanqiuti/",
+      "primaryTopic": "环球梯 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/huanqiuti/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-004",
+      "keyword": "大佬云机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/dalaoyun/",
+      "primaryTopic": "大佬云 套餐明细、优惠码 dly88 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 大佬云 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-005",
+      "keyword": "大佬云怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/dalaoyun/",
+      "primaryTopic": "大佬云 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/dalaoyun/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-006",
+      "keyword": "云界线机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/yunjixiexian/",
+      "primaryTopic": "云界线 套餐明细、优惠码 yjx888 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 云界线 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-007",
+      "keyword": "云界线怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/yunjixiexian/",
+      "primaryTopic": "云界线 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/yunjixiexian/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-008",
+      "keyword": "神行加速机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/shenxingjiasu/",
+      "primaryTopic": "神行加速 套餐明细、优惠码 sx0077 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 神行加速 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-009",
+      "keyword": "神行加速怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/shenxingjiasu/",
+      "primaryTopic": "神行加速 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/shenxingjiasu/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-010",
+      "keyword": "榴莲云机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/liulianyuan/",
+      "primaryTopic": "榴莲云 套餐明细、优惠码 ll88 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 榴莲云 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-011",
+      "keyword": "榴莲云怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/liulianyuan/",
+      "primaryTopic": "榴莲云 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/liulianyuan/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-012",
+      "keyword": "闪电鼠机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/shandianshu/",
+      "primaryTopic": "闪电鼠 套餐明细、优惠码 sds88 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 闪电鼠 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-013",
+      "keyword": "闪电鼠怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/shandianshu/",
+      "primaryTopic": "闪电鼠 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/shandianshu/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-014",
+      "keyword": "极连云机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/jilian/",
+      "primaryTopic": "极连云 套餐明细、优惠码 JLY888 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 极连云 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-015",
+      "keyword": "极连云怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/jilian/",
+      "primaryTopic": "极连云 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/jilian/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-016",
+      "keyword": "光速云机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/guangsuyun/",
+      "primaryTopic": "光速云 套餐明细、官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 光速云 真实套餐与计费周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-017",
+      "keyword": "光速云怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/guangsuyun/",
+      "primaryTopic": "光速云 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/guangsuyun/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-018",
+      "keyword": "隐形人机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/yinxingren/",
+      "primaryTopic": "隐形人 套餐明细、官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 隐形人 真实套餐与计费周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-019",
+      "keyword": "隐形人怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/yinxingren/",
+      "primaryTopic": "隐形人 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/yinxingren/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-020",
+      "keyword": "飞V机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/feiv/",
+      "primaryTopic": "飞V 套餐明细、官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 飞V 真实套餐与计费周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-021",
+      "keyword": "飞V怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/feiv/",
+      "primaryTopic": "飞V 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/feiv/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-022",
+      "keyword": "闪跃机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/shanyue/",
+      "primaryTopic": "闪跃 套餐明细、官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 闪跃 真实套餐与计费周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-023",
+      "keyword": "闪跃怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/shanyue/",
+      "primaryTopic": "闪跃 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/shanyue/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-024",
+      "keyword": "灵动云机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/lingdongyun/",
+      "primaryTopic": "灵动云 套餐明细、官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 灵动云 真实套餐与计费周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-025",
+      "keyword": "灵动云怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/lingdongyun/",
+      "primaryTopic": "灵动云 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/lingdongyun/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-026",
+      "keyword": "梯子云机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/tiziyun/",
+      "primaryTopic": "梯子云 套餐明细、官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 梯子云 真实套餐与计费周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-027",
+      "keyword": "梯子云怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/tiziyun/",
+      "primaryTopic": "梯子云 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/tiziyun/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-028",
+      "keyword": "暮光加速机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/muguangjiasu/",
+      "primaryTopic": "暮光加速 套餐明细、官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 暮光加速 真实套餐与计费周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-029",
+      "keyword": "暮光加速怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/muguangjiasu/",
+      "primaryTopic": "暮光加速 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/muguangjiasu/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-030",
+      "keyword": "浪网机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/langwang/",
+      "primaryTopic": "浪网 套餐明细、官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 浪网 真实套餐与计费周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-031",
+      "keyword": "浪网怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/langwang/",
+      "primaryTopic": "浪网 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/langwang/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-032",
+      "keyword": "光年梯机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/guangnianti/",
+      "primaryTopic": "光年梯 套餐明细、优惠码 GNT80 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 光年梯 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-033",
+      "keyword": "光年梯怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/guangnianti/",
+      "primaryTopic": "光年梯 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/guangnianti/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-034",
+      "keyword": "可信云机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/kexin/",
+      "primaryTopic": "可信云 套餐明细、优惠码 kxy80 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 可信云 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-035",
+      "keyword": "可信云怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/kexin/",
+      "primaryTopic": "可信云 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/kexin/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-036",
+      "keyword": "速界机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/sujie/",
+      "primaryTopic": "速界 套餐明细、优惠码 sujie888 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 速界 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-037",
+      "keyword": "速界怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/sujie/",
+      "primaryTopic": "速界 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/sujie/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-038",
+      "keyword": "边缘节点机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/bianyuan/",
+      "primaryTopic": "边缘节点 套餐明细、优惠码 xk808 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 边缘节点 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-039",
+      "keyword": "边缘节点怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/bianyuan/",
+      "primaryTopic": "边缘节点 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/bianyuan/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-040",
+      "keyword": "快狸机场套餐价格与官方入口",
+      "category": "brand",
+      "intent": "transactional",
+      "targetUrl": "/brands/kuaili/",
+      "primaryTopic": "快狸 套餐明细、优惠码 kl888 与官方直达档案",
+      "contentType": "品牌档案页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "围绕 快狸 真实套餐与优惠码周期强化结构化表格，明确链向深度评测。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-041",
+      "keyword": "快狸怎么样 评测",
+      "category": "brand",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/kuaili/",
+      "primaryTopic": "快狸 线路架构分析、优缺点评估与 FAQ",
+      "contentType": "深度评测文章",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留待验证客观边界，聚焦适用场景与协议对比，避免与 /brands/kuaili/ 抢占“价格/官网直达”交易词。",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-042",
+      "keyword": "2027机场推荐与排行榜",
+      "intent": "commercial_investigation",
+      "targetUrl": "/ranking/",
+      "primaryTopic": "20家收录品牌榜单排序与参数概览",
+      "contentType": "排行榜列表页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "强化顶部快速定位条、每家直达评测全文与固定/随机排序规则透明披露。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-043",
+      "keyword": "机场套餐横向对比",
+      "intent": "commercial_investigation",
+      "targetUrl": "/compare/",
+      "primaryTopic": "57款真实套餐并排比价与周期筛选",
+      "contentType": "交互对比工具页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "确保按月付/年付/一次性筛选时的表格清晰度与移动端单卡阅读体验。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-044",
+      "keyword": "机场深度评测专栏",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/",
+      "primaryTopic": "20篇品牌深度评测筛选与检索中心",
+      "contentType": "评测目录页",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "借助品牌分类与套餐周期联动过滤，承接多维度选型检索需求。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-045",
+      "keyword": "月付机场套餐对比",
+      "intent": "commercial_investigation",
+      "targetUrl": "/compare/",
+      "primaryTopic": "站内34款真实月付套餐横向价格带比较",
+      "contentType": "对比筛选视图",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "可补充月付门槛专题或精选对照导读，向对比页周期筛选器导流。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-046",
+      "keyword": "年付机场推荐 96元年付方案对比",
+      "intent": "commercial_investigation",
+      "targetUrl": "/topics/annual-and-monthly-tiers/",
+      "primaryTopic": "96-109元年付轻享档与主力月付成本分析",
+      "contentType": "对比专题",
+      "priority": "P0",
+      "covered": false,
+      "optimizationDirection": "基于 plans.json 17条真实年付方案撰写深度性价比边界指南，导流至 /compare/。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-047",
+      "keyword": "一次性不限时机场套餐有哪些",
+      "intent": "commercial_investigation",
+      "targetUrl": "/topics/one-time-quota-plans/",
+      "primaryTopic": "站内6款一次性不限时流量包汇总对比",
+      "contentType": "对比专题",
+      "priority": "P0",
+      "covered": false,
+      "optimizationDirection": "对比隐形人、飞V、灵动云、梯子云、暮光加速、浪网真实不限时方案（含闪跃待验证说明）。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-048",
+      "keyword": "IEPL专线机场推荐对比",
+      "intent": "commercial_investigation",
+      "targetUrl": "/topics/iepl-iplc-bgp-comparison/",
+      "primaryTopic": "站内IEPL/IPLC与BGP多线机场定位区分",
+      "contentType": "对比专题",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "梳理20家品牌线路字段，区分纯专线、双专网与BGP多线入口适用成本。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-049",
+      "keyword": "支持Trojan协议的机场有哪些",
+      "intent": "commercial_investigation",
+      "targetUrl": "/reviews/",
+      "primaryTopic": "支持Trojan协议的3家正式收录品牌筛选",
+      "contentType": "筛选落地视图",
+      "priority": "P1",
+      "covered": true,
+      "optimizationDirection": "已在评测中心提供 Trojan 分类筛选，后续可通过专题文强化外链锚文本导流。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-050",
+      "keyword": "低门槛入门机场15元左右套餐",
+      "intent": "commercial_investigation",
+      "targetUrl": "/topics/annual-and-monthly-tiers/",
+      "primaryTopic": "9.9元至25元月付入门梯度梳理",
+      "contentType": "对比专题",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "依据真实报价汇总入门月付档，引导新手遵循“首月低门槛试用再续费”原则。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-051",
+      "keyword": "2027跨境办公稳定机场怎么选",
+      "intent": "commercial_investigation",
+      "targetUrl": "/scenarios/remote-work-proxy/",
+      "primaryTopic": "SSH/Git/团队协作场景机场选型清单",
+      "contentType": "场景专题",
+      "priority": "P0",
+      "covered": false,
+      "optimizationDirection": "落地首页场景01专题页，串联多设备限制与规则分流实战。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-052",
+      "keyword": "ChatGPT与海外AI用什么机场稳定",
+      "intent": "commercial_investigation",
+      "targetUrl": "/scenarios/ai-access-and-ip-isolation/",
+      "primaryTopic": "生成式AI访问的出口IP隔离与风控规避",
+      "contentType": "场景专题",
+      "priority": "P0",
+      "covered": false,
+      "optimizationDirection": "落地首页场景02专题页，客观说明会话保活与分流配置（不编造解锁榜单）。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-053",
+      "keyword": "机场优惠码汇总 2027最新",
+      "intent": "transactional",
+      "targetUrl": "/ranking/",
+      "primaryTopic": "20家收录品牌真实官方优惠码列表",
+      "contentType": "排行榜页面",
+      "priority": "P1",
+      "covered": true,
+      "optimizationDirection": "已在排行榜与首页卡片显著标注最新核对优惠码，后续维持实效校验。",
+      "category": "commercial",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-054",
+      "keyword": "机场订阅链接是什么 怎么安全试用",
+      "intent": "informational",
+      "targetUrl": "/knowledge/airport-basics-guide/",
+      "primaryTopic": "机场托管原理、订阅机制与四步稳妥试线",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "作为新手首篇入口，与品牌档案页和分流指南保持互链。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-055",
+      "keyword": "VLESS与Trojan协议区别与原理",
+      "intent": "informational",
+      "targetUrl": "/knowledge/proxy-protocols-vless-trojan/",
+      "primaryTopic": "VLESS与Trojan认证机制及客户端内核要求",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "补充内链直达支持对应协议的评测文章（极连云、灵动云、浪网、环球梯等）。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-056",
+      "keyword": "Clash规则分流和DNS防泄漏设置教程",
+      "intent": "informational",
+      "targetUrl": "/knowledge/client-routing-dns-setup/",
+      "primaryTopic": "GeoSite/GeoIP分流设计及Fake-IP/DNS解析逻辑",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "进一步搭配具体客户端截图边界说明或进阶代码模板专题。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-057",
+      "keyword": "机场每月重置和年度总量套餐区别",
+      "intent": "informational",
+      "targetUrl": "/knowledge/how-to-choose-plans/",
+      "primaryTopic": "monthly_reset、annual_total与不限时流量计费逻辑",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "直接与 /compare/ 周期筛选形成知识→对比转化闭环。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-058",
+      "keyword": "使用代理节点如何保护隐私与本地安全",
+      "intent": "informational",
+      "targetUrl": "/knowledge/network-privacy-security/",
+      "primaryTopic": "TLS加密边界、账号隔离与本地订阅权限安全",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "强化免责声明与真实安全性客观界定，不夸大匿名性。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-059",
+      "keyword": "机场节点超时 连不上怎么排查",
+      "intent": "informational",
+      "targetUrl": "/knowledge/connection-troubleshooting/",
+      "primaryTopic": "系统时间偏差、订阅报错与端口冲突排查清单",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "持续收集常见客户端报错代码补充排查章节。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-060",
+      "keyword": "IEPL专线和IPLC有什么区别",
+      "intent": "informational",
+      "targetUrl": "/topics/iepl-iplc-bgp-comparison/",
+      "primaryTopic": "二层专线拓扑、国际以太网与IPLC物理隔离区别",
+      "contentType": "深度科普专题",
+      "priority": "P0",
+      "covered": false,
+      "optimizationDirection": "从网络工程视角拆解中转、BGP多线与专网架构差异。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-061",
+      "keyword": "VLESS Reality 和 Hysteria2 协议解析",
+      "intent": "informational",
+      "targetUrl": "/knowledge/vless-reality-and-hysteria2/",
+      "primaryTopic": "无自有域名伪装TLS与QUIC拥塞控制传输机制",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": false,
+      "optimizationDirection": "填补当前知识库仅覆盖基础 VLESS/Trojan 的进阶协议空白。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-062",
+      "keyword": "机场节点倍率是什么 怎么计算实际流量",
+      "intent": "informational",
+      "targetUrl": "/knowledge/traffic-multiplier-and-billing/",
+      "primaryTopic": "多倍节点流量消耗公式与套餐选型计算",
+      "contentType": "知识指南",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "结合月度/年度流量包讲解真实可用额度核算。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-063",
+      "keyword": "OpenWrt软路由透明代理分流架构",
+      "intent": "informational",
+      "targetUrl": "/scenarios/multi-device-router-sync/",
+      "primaryTopic": "桌面/手机与网关分流规则协同思路",
+      "contentType": "场景专题",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "填补首页场景03专题空白，聚焦局域网设备免配置与规则集中管理。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-064",
+      "keyword": "Mihomo内核与原版Clash有什么区别",
+      "intent": "informational",
+      "targetUrl": "/knowledge/client-cores-and-subscription-safety/",
+      "primaryTopic": "主流代理客户端内核演进及开源客户端选用安全",
+      "contentType": "知识指南",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "客观梳理桌面与移动端主流合规开源内核现状。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-065",
+      "keyword": "代理环境如何检测与防范DNS泄漏",
+      "intent": "informational",
+      "targetUrl": "/knowledge/dns-leak-and-terminal-proxy/",
+      "primaryTopic": "DNS泄漏原理、浏览器DoH冲突与命令行终端代理设定",
+      "contentType": "知识指南",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "延伸排障指南中的高频终端和解析疑难。",
+      "category": "informational",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-066",
+      "keyword": "第一次买机场怎么试线最稳妥不亏钱",
+      "intent": "informational",
+      "targetUrl": "/knowledge/airport-basics-guide/",
+      "primaryTopic": "月付低档先试再续费流程",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "保留首月规则模式实测7天建议，加强与月付套餐列表联动。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-067",
+      "keyword": "96元年付每月60GB保活套餐够干什么用",
+      "intent": "commercial_investigation",
+      "targetUrl": "/knowledge/how-to-choose-plans/",
+      "primaryTopic": "60GB轻量月重置与96元年付适用场景分析",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": true,
+      "optimizationDirection": "关联站内大佬云、云界线、神行加速、闪电鼠、榴莲云等96元年付档评测。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-068",
+      "keyword": "为什么导入机场订阅一直报错或更新失败",
+      "intent": "informational",
+      "targetUrl": "/knowledge/connection-troubleshooting/",
+      "primaryTopic": "订阅接口被墙、系统代理循环与链接格式排查",
+      "contentType": "知识指南",
+      "priority": "P1",
+      "covered": true,
+      "optimizationDirection": "补充订阅域名缓存刷新与本地时间校准实操提示。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-069",
+      "keyword": "电脑时间不同步为什么所有节点都显示timeout",
+      "intent": "informational",
+      "targetUrl": "/knowledge/connection-troubleshooting/",
+      "primaryTopic": "TLS证书与时间窗口校验失败原因解析",
+      "contentType": "知识指南",
+      "priority": "P1",
+      "covered": true,
+      "optimizationDirection": "维持在排查清单第2步作为高频秒定位条目。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-070",
+      "keyword": "浏览器能上外网但终端Git和npm连不上代理怎么办",
+      "intent": "informational",
+      "targetUrl": "/knowledge/dns-leak-and-terminal-proxy/",
+      "primaryTopic": "HTTP_PROXY/ALL_PROXY环境变量与TUN模式差异",
+      "contentType": "知识指南",
+      "priority": "P0",
+      "covered": false,
+      "optimizationDirection": "提供可直接复制的安全PowerShell/Bash终端代理变量说明。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-071",
+      "keyword": "Windows关闭代理软件后无法正常打开国内网页怎么恢复",
+      "intent": "informational",
+      "targetUrl": "/knowledge/dns-leak-and-terminal-proxy/",
+      "primaryTopic": "系统残留127.0.0.1代理设置清理办法",
+      "contentType": "知识指南",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "解决非正常退出客户端后遗留代理端口导致的断网问题。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-072",
+      "keyword": "ChatGPT或Claude经常被退出或风控与机场节点有什么关系",
+      "intent": "informational",
+      "targetUrl": "/scenarios/ai-access-and-ip-isolation/",
+      "primaryTopic": "共享出口IP信誉与频繁切换节点触发的会话校验",
+      "contentType": "场景专题",
+      "priority": "P0",
+      "covered": false,
+      "optimizationDirection": "指导固定单区落地规则并保持规则分流不混跳地区。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-073",
+      "keyword": "多台设备同时用同一个机场账号怎么算并发限制",
+      "intent": "informational",
+      "targetUrl": "/knowledge/traffic-multiplier-and-billing/",
+      "primaryTopic": "并发IP数、设备客户端数与路由器共享计算口径",
+      "contentType": "知识指南",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "结合站内20家品牌 device_limit_type（标为待验证实测）说明行业常见计费边界。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-074",
+      "keyword": "一次性不限时流量包和96元年付哪个更适合备用",
+      "intent": "commercial_investigation",
+      "targetUrl": "/topics/one-time-quota-plans/",
+      "primaryTopic": "长期低频备用 vs 规律轻量使用的TCO对比",
+      "contentType": "对比专题",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "引导用户从真实消耗速率判断买断制是否优于小包年付。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-075",
+      "keyword": "机场订阅链接泄露会有什么风险 怎么止损重置",
+      "intent": "informational",
+      "targetUrl": "/knowledge/client-cores-and-subscription-safety/",
+      "primaryTopic": "订阅Token失效机制与官网重置订阅地址操作",
+      "contentType": "知识指南",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "补充公开规则转换网站泄露风险警示。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-076",
+      "keyword": "为什么同一家机场在不同城市电信联通体验差异很大",
+      "intent": "informational",
+      "targetUrl": "/topics/iepl-iplc-bgp-comparison/",
+      "primaryTopic": "国内入口运营商BGP质量与跨境专线瓶颈差异",
+      "contentType": "深度科普专题",
+      "priority": "P1",
+      "covered": false,
+      "optimizationDirection": "重申独立探针结果标注待验证及个人实测优先准则。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    },
+    {
+      "id": "kw-077",
+      "keyword": "怎么判断一个机场是否长期稳定运营 避坑清单",
+      "intent": "informational",
+      "targetUrl": "/knowledge/airport-risk-and-sustainability-checklist/",
+      "primaryTopic": "官网域名历史、价格合理性与低价年付风险信号",
+      "contentType": "知识指南",
+      "priority": "P2",
+      "covered": false,
+      "optimizationDirection": "不点名抹黑，纯粹输出客观风险评估核对维表。",
+      "category": "long_tail",
+      "searchVolume": "待验证",
+      "keywordDifficulty": "待验证",
+      "currentRank": "待验证"
+    }
+  ],
+  "urlAllocations": [
+    {
+      "url": "/",
+      "pageGroup": "homepage",
+      "currentTitle": "2027梯子上网 - 机场品牌评测、套餐参数对比与网络技术博客",
+      "primaryKeyword": "2027梯子上网",
+      "secondaryKeywords": [
+        "网络技术与机场评测",
+        "代理协议知识",
+        "20家机场档案入口"
+      ],
+      "intent": "navigational",
+      "antiCannibalizationNote": "全站最高权威导航门户，向 /ranking/、/compare/、/reviews/、/knowledge/ 分流，不直接与排行榜抢“机场推荐”主词。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/ranking/",
+      "pageGroup": "ranking",
+      "currentTitle": "机场品牌排行榜与评测参数汇总 - 20家机场横向对比 - 2027梯子上网",
+      "primaryKeyword": "2027机场排行榜",
+      "secondaryKeywords": [
+        "20家机场推荐",
+        "机场优惠码汇总",
+        "固定席位与种子排序榜单"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "主攻榜单/排行意图；仅展示概览与参数抽屉，不抢夺 /compare/ 的多维选表长尾与单品牌评测长尾。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/compare/",
+      "pageGroup": "compare",
+      "currentTitle": "机场套餐横向对比与价格比较 - 月付年付不限时方案核验 - 2027梯子上网",
+      "primaryKeyword": "机场套餐横向对比",
+      "secondaryKeywords": [
+        "57款机场套餐比价",
+        "月付年付不限时套餐筛选",
+        "多品牌并排对比"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "专攻价格、周期、配额交互式并排比价意图，不输出主榜单排名逻辑。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/",
+      "pageGroup": "reviews_hub",
+      "currentTitle": "机场品牌评测文章专栏 - 原创实测框架与档案目录 - 2027梯子上网",
+      "primaryKeyword": "机场品牌深度评测专栏",
+      "secondaryKeywords": [
+        "IEPL机场测评目录",
+        "Trojan协议机场评测",
+        "20家机场评测报告"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "评测栏目聚合枢纽页，承接按协议/周期过滤的目录查询，向下分发 20 篇品牌详情评测权重。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/knowledge/",
+      "pageGroup": "knowledge_hub",
+      "currentTitle": "知识中心 - 机场入门、代理协议、套餐选择与排障原创指南 - 2027梯子上网",
+      "primaryKeyword": "网络技术与机场知识中心",
+      "secondaryKeywords": [
+        "机场入门教程汇总",
+        "代理协议科普",
+        "规则分流与排障指南"
+      ],
+      "intent": "informational",
+      "antiCannibalizationNote": "纯信息型知识枢纽，系统组织 6 大分类入门、协议、选型、配置、隐私、排障教程。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/about/",
+      "pageGroup": "trust_page",
+      "currentTitle": "关于本站 - 网络技术与机场品牌评测媒体定位 - 2027梯子上网",
+      "primaryKeyword": "关于2027梯子上网",
+      "secondaryKeywords": [
+        "独立网络技术评测原则",
+        "透明测评说明"
+      ],
+      "intent": "navigational",
+      "antiCannibalizationNote": "E-E-A-T 品牌信任页面，不参与商业词竞争。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/contact/",
+      "pageGroup": "trust_page",
+      "currentTitle": "联系本站 - 商务合作、内容纠错与资料更新 - 2027梯子上网",
+      "primaryKeyword": "联系2027梯子上网",
+      "secondaryKeywords": [
+        "内容纠错反馈",
+        "品牌参数更新提交"
+      ],
+      "intent": "navigational",
+      "antiCannibalizationNote": "品牌联系与资料纠错入口页，强化站内可信度。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/disclaimer/",
+      "pageGroup": "trust_page",
+      "currentTitle": "免责声明 - 信息参考与合规使用说明 - 2027梯子上网",
+      "primaryKeyword": "2027梯子上网免责声明",
+      "secondaryKeywords": [
+        "第三方服务合规边界",
+        "信息参考声明"
+      ],
+      "intent": "navigational",
+      "antiCannibalizationNote": "合规基础页，不设搜索流量目标。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/privacy/",
+      "pageGroup": "trust_page",
+      "currentTitle": "隐私政策 - 访问日志、Cookie 与数据保护说明 - 2027梯子上网",
+      "primaryKeyword": "2027梯子上网隐私政策",
+      "secondaryKeywords": [
+        "访问日志与Cookie说明",
+        "站内隐私边界"
+      ],
+      "intent": "navigational",
+      "antiCannibalizationNote": "合规基础页，不设搜索流量目标。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/disclosure/",
+      "pageGroup": "trust_page",
+      "currentTitle": "商业推广披露 - 客观参数与推广佣金分离原则 - 2027梯子上网",
+      "primaryKeyword": "商业推广披露与评测独立性声明",
+      "secondaryKeywords": [
+        "AFF推广佣金披露",
+        "客观参数分离准则"
+      ],
+      "intent": "navigational",
+      "antiCannibalizationNote": "核心透明披露页面，支撑全站 /go/ 外链商业合规。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/huanqiuti/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "环球梯评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "环球梯套餐价格与官网入口",
+      "secondaryKeywords": [
+        "环球梯优惠码 HQ66",
+        "环球梯协议与线路参数",
+        "环球梯官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/huanqiuti/ 直达），避免去抢“环球梯怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/dalaoyun/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "大佬云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "大佬云套餐价格与官网入口",
+      "secondaryKeywords": [
+        "大佬云优惠码 dly88",
+        "大佬云协议与线路参数",
+        "大佬云官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/dalaoyun/ 直达），避免去抢“大佬云怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/yunjixiexian/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "云界线评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "云界线套餐价格与官网入口",
+      "secondaryKeywords": [
+        "云界线优惠码 yjx888",
+        "云界线协议与线路参数",
+        "云界线官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/yunjixiexian/ 直达），避免去抢“云界线怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/shenxingjiasu/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "神行加速评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "神行加速套餐价格与官网入口",
+      "secondaryKeywords": [
+        "神行加速优惠码 sx0077",
+        "神行加速协议与线路参数",
+        "神行加速官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/shenxingjiasu/ 直达），避免去抢“神行加速怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/liulianyuan/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "榴莲云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "榴莲云套餐价格与官网入口",
+      "secondaryKeywords": [
+        "榴莲云优惠码 ll88",
+        "榴莲云协议与线路参数",
+        "榴莲云官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/liulianyuan/ 直达），避免去抢“榴莲云怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/shandianshu/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "闪电鼠评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "闪电鼠套餐价格与官网入口",
+      "secondaryKeywords": [
+        "闪电鼠优惠码 sds88",
+        "闪电鼠协议与线路参数",
+        "闪电鼠官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/shandianshu/ 直达），避免去抢“闪电鼠怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/jilian/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "极连云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "极连云套餐价格与官网入口",
+      "secondaryKeywords": [
+        "极连云优惠码 JLY888",
+        "极连云协议与线路参数",
+        "极连云官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/jilian/ 直达），避免去抢“极连云怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/guangsuyun/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "光速云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "光速云套餐价格与官网入口",
+      "secondaryKeywords": [
+        "光速云优惠码",
+        "光速云协议与线路参数",
+        "光速云官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/guangsuyun/ 直达），避免去抢“光速云怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/yinxingren/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "隐形人评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "隐形人套餐价格与官网入口",
+      "secondaryKeywords": [
+        "隐形人优惠码",
+        "隐形人协议与线路参数",
+        "隐形人官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/yinxingren/ 直达），避免去抢“隐形人怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/feiv/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "飞V评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "飞V套餐价格与官网入口",
+      "secondaryKeywords": [
+        "飞V优惠码",
+        "飞V协议与线路参数",
+        "飞V官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/feiv/ 直达），避免去抢“飞V怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/shanyue/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "闪跃评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "闪跃套餐价格与官网入口",
+      "secondaryKeywords": [
+        "闪跃优惠码",
+        "闪跃协议与线路参数",
+        "闪跃官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/shanyue/ 直达），避免去抢“闪跃怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/lingdongyun/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "灵动云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "灵动云套餐价格与官网入口",
+      "secondaryKeywords": [
+        "灵动云优惠码",
+        "灵动云协议与线路参数",
+        "灵动云官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/lingdongyun/ 直达），避免去抢“灵动云怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/tiziyun/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "梯子云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "梯子云套餐价格与官网入口",
+      "secondaryKeywords": [
+        "梯子云优惠码",
+        "梯子云协议与线路参数",
+        "梯子云官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/tiziyun/ 直达），避免去抢“梯子云怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/muguangjiasu/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "暮光加速评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "暮光加速套餐价格与官网入口",
+      "secondaryKeywords": [
+        "暮光加速优惠码",
+        "暮光加速协议与线路参数",
+        "暮光加速官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/muguangjiasu/ 直达），避免去抢“暮光加速怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/langwang/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "浪网评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "浪网套餐价格与官网入口",
+      "secondaryKeywords": [
+        "浪网优惠码",
+        "浪网协议与线路参数",
+        "浪网官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/langwang/ 直达），避免去抢“浪网怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/guangnianti/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "光年梯评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "光年梯套餐价格与官网入口",
+      "secondaryKeywords": [
+        "光年梯优惠码 GNT80",
+        "光年梯协议与线路参数",
+        "光年梯官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/guangnianti/ 直达），避免去抢“光年梯怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/kexin/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "可信云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "可信云套餐价格与官网入口",
+      "secondaryKeywords": [
+        "可信云优惠码 kxy80",
+        "可信云协议与线路参数",
+        "可信云官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/kexin/ 直达），避免去抢“可信云怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/sujie/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "速界评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "速界套餐价格与官网入口",
+      "secondaryKeywords": [
+        "速界优惠码 sujie888",
+        "速界协议与线路参数",
+        "速界官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/sujie/ 直达），避免去抢“速界怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/bianyuan/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "边缘节点评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "边缘节点套餐价格与官网入口",
+      "secondaryKeywords": [
+        "边缘节点优惠码 xk808",
+        "边缘节点协议与线路参数",
+        "边缘节点官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/bianyuan/ 直达），避免去抢“边缘节点怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/brands/kuaili/",
+      "pageGroup": "brand_archive",
+      "currentTitle": "快狸评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网",
+      "primaryKeyword": "快狸套餐价格与官网入口",
+      "secondaryKeywords": [
+        "快狸优惠码 kl888",
+        "快狸协议与线路参数",
+        "快狸官网直达"
+      ],
+      "intent": "transactional",
+      "antiCannibalizationNote": "聚焦交易与档案查询（真实套餐表、优惠码、/go/kuaili/ 直达），避免去抢“快狸怎么样”深度分析意图。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/huanqiuti/",
+      "pageGroup": "review_article",
+      "currentTitle": "环球梯深度档案与套餐解析 - IEPL与VLESS配置、优惠码HQ66及待验证说明 - 2027梯子上网",
+      "primaryKeyword": "环球梯怎么样 深度评测",
+      "secondaryKeywords": [
+        "环球梯优缺点与适用人群",
+        "环球梯月付年付对比分析",
+        "环球梯常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/huanqiuti/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/dalaoyun/",
+      "pageGroup": "review_article",
+      "currentTitle": "大佬云深度评测与套餐价格解析 - 3档方案对比、IEPL/VLESS架构及优惠码dly88核验 - 2027梯子上网",
+      "primaryKeyword": "大佬云怎么样 深度评测",
+      "secondaryKeywords": [
+        "大佬云优缺点与适用人群",
+        "大佬云月付年付对比分析",
+        "大佬云常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/dalaoyun/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/yunjixiexian/",
+      "pageGroup": "review_article",
+      "currentTitle": "云界线深度评测与套餐解析 - 22元150GB月付、96元年付及yjx888优惠码核验 - 2027梯子上网",
+      "primaryKeyword": "云界线怎么样 深度评测",
+      "secondaryKeywords": [
+        "云界线优缺点与适用人群",
+        "云界线月付年付对比分析",
+        "云界线常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/yunjixiexian/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/shenxingjiasu/",
+      "pageGroup": "review_article",
+      "currentTitle": "神行加速深度评测与套餐解析 - 23元120GB月付、96元年付及sx0077优惠码校对 - 2027梯子上网",
+      "primaryKeyword": "神行加速怎么样 深度评测",
+      "secondaryKeywords": [
+        "神行加速优缺点与适用人群",
+        "神行加速月付年付对比分析",
+        "神行加速常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/shenxingjiasu/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/liulianyuan/",
+      "pageGroup": "review_article",
+      "currentTitle": "榴莲云深度评测与套餐解析 - 24元140GB月付、96元年付及ll88优惠码核验 - 2027梯子上网",
+      "primaryKeyword": "榴莲云怎么样 深度评测",
+      "secondaryKeywords": [
+        "榴莲云优缺点与适用人群",
+        "榴莲云月付年付对比分析",
+        "榴莲云常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/liulianyuan/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/shandianshu/",
+      "pageGroup": "review_article",
+      "currentTitle": "闪电鼠深度评测与套餐解析 - 22元120GB月付、96元年付及sds88优惠码校对 - 2027梯子上网",
+      "primaryKeyword": "闪电鼠怎么样 深度评测",
+      "secondaryKeywords": [
+        "闪电鼠优缺点与适用人群",
+        "闪电鼠月付年付对比分析",
+        "闪电鼠常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/shandianshu/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/jilian/",
+      "pageGroup": "review_article",
+      "currentTitle": "极连云评测与套餐解析 - 9.9元60GB月付、Trojan协议与JLY888优惠码核验 - 2027梯子上网",
+      "primaryKeyword": "极连云怎么样 深度评测",
+      "secondaryKeywords": [
+        "极连云优缺点与适用人群",
+        "极连云月付年付对比分析",
+        "极连云常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/jilian/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/guangsuyun/",
+      "pageGroup": "review_article",
+      "currentTitle": "光速云评测与套餐解析 - 18元100GB月付、28元200GB与96元年付解析 - 2027梯子上网",
+      "primaryKeyword": "光速云怎么样 深度评测",
+      "secondaryKeywords": [
+        "光速云优缺点与适用人群",
+        "光速云月付年付对比分析",
+        "光速云常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/guangsuyun/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/yinxingren/",
+      "pageGroup": "review_article",
+      "currentTitle": "隐形人评测与套餐解析 - 360GB月付、109元年付及229元不限时流量包解析 - 2027梯子上网",
+      "primaryKeyword": "隐形人怎么样 深度评测",
+      "secondaryKeywords": [
+        "隐形人优缺点与适用人群",
+        "隐形人月付年付对比分析",
+        "隐形人常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/yinxingren/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/feiv/",
+      "pageGroup": "review_article",
+      "currentTitle": "飞V评测与套餐解析 - 800GB大流量月付、IEPL/BGP架构与189元不限时包核验 - 2027梯子上网",
+      "primaryKeyword": "飞V怎么样 深度评测",
+      "secondaryKeywords": [
+        "飞V优缺点与适用人群",
+        "飞V月付年付对比分析",
+        "飞V常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/feiv/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/shanyue/",
+      "pageGroup": "review_article",
+      "currentTitle": "闪跃评测与档案解析 - 2027官网实时弹性专线、VLESS协议与无预设报价说明 - 2027梯子上网",
+      "primaryKeyword": "闪跃怎么样 深度评测",
+      "secondaryKeywords": [
+        "闪跃优缺点与适用人群",
+        "闪跃月付年付对比分析",
+        "闪跃常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/shanyue/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/lingdongyun/",
+      "pageGroup": "review_article",
+      "currentTitle": "灵动云评测与套餐解析 - 双协议IEPL、20元100GB月付及70GB整年包解读 - 2027梯子上网",
+      "primaryKeyword": "灵动云怎么样 深度评测",
+      "secondaryKeywords": [
+        "灵动云优缺点与适用人群",
+        "灵动云月付年付对比分析",
+        "灵动云常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/lingdongyun/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/tiziyun/",
+      "pageGroup": "review_article",
+      "currentTitle": "梯子云评测与套餐解析 - 89元年付保活、169元不限时包与四档IEPL对比 - 2027梯子上网",
+      "primaryKeyword": "梯子云怎么样 深度评测",
+      "secondaryKeywords": [
+        "梯子云优缺点与适用人群",
+        "梯子云月付年付对比分析",
+        "梯子云常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/tiziyun/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/muguangjiasu/",
+      "pageGroup": "review_article",
+      "currentTitle": "暮光加速评测与套餐解析 - IPLC/BGP双线、40元300GB月付及109元年付解读 - 2027梯子上网",
+      "primaryKeyword": "暮光加速怎么样 深度评测",
+      "secondaryKeywords": [
+        "暮光加速优缺点与适用人群",
+        "暮光加速月付年付对比分析",
+        "暮光加速常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/muguangjiasu/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/langwang/",
+      "pageGroup": "review_article",
+      "currentTitle": "浪网评测与套餐解析 - 30元至70元大流量月付、双协议及119元年付核验 - 2027梯子上网",
+      "primaryKeyword": "浪网怎么样 深度评测",
+      "secondaryKeywords": [
+        "浪网优缺点与适用人群",
+        "浪网月付年付对比分析",
+        "浪网常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/langwang/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/kexin/",
+      "pageGroup": "review_article",
+      "currentTitle": "可信云评测与套餐解析 - 15元60GB月付、25元150GB与kxy80优惠码核验 - 2027梯子上网",
+      "primaryKeyword": "可信云怎么样 深度评测",
+      "secondaryKeywords": [
+        "可信云优缺点与适用人群",
+        "可信云月付年付对比分析",
+        "可信云常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/kexin/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/sujie/",
+      "pageGroup": "review_article",
+      "currentTitle": "速界评测与套餐解析 - 15元体验月付、90元年付每月70GB及sujie888核验 - 2027梯子上网",
+      "primaryKeyword": "速界怎么样 深度评测",
+      "secondaryKeywords": [
+        "速界优缺点与适用人群",
+        "速界月付年付对比分析",
+        "速界常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/sujie/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/bianyuan/",
+      "pageGroup": "review_article",
+      "currentTitle": "边缘节点评测与套餐解析 - IPLC专线、15元50GB月付及xk808优惠码核验 - 2027梯子上网",
+      "primaryKeyword": "边缘节点怎么样 深度评测",
+      "secondaryKeywords": [
+        "边缘节点优缺点与适用人群",
+        "边缘节点月付年付对比分析",
+        "边缘节点常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/bianyuan/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/kuaili/",
+      "pageGroup": "review_article",
+      "currentTitle": "快狸评测与套餐解析 - 15元30至50GB月付、120元年付及kl888优惠码核验 - 2027梯子上网",
+      "primaryKeyword": "快狸怎么样 深度评测",
+      "secondaryKeywords": [
+        "快狸优缺点与适用人群",
+        "快狸月付年付对比分析",
+        "快狸常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/kuaili/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/reviews/guangnianti/",
+      "pageGroup": "review_article",
+      "currentTitle": "光年梯评测与套餐解析 - 18元110GB月付、89元年付及GNT80优惠码核验 - 2027梯子上网",
+      "primaryKeyword": "光年梯怎么样 深度评测",
+      "secondaryKeywords": [
+        "光年梯优缺点与适用人群",
+        "光年梯月付年付对比分析",
+        "光年梯常见问题FAQ"
+      ],
+      "intent": "commercial_investigation",
+      "antiCannibalizationNote": "聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/guangnianti/，形成“评估→查价/购买”闭环，零自相蚕食。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/knowledge/airport-basics-guide/",
+      "pageGroup": "knowledge_guide",
+      "currentTitle": "机场入门指南 - 订阅链接原理、IEPL专线概念与首月试线规范 - 2027梯子上网",
+      "primaryKeyword": "机场订阅链接是什么 新手怎么安全试线",
+      "secondaryKeywords": [
+        "机场入门指南",
+        "IEPL/IPLC基础概念",
+        "首月试线四步法"
+      ],
+      "intent": "informational",
+      "antiCannibalizationNote": "对应单一明确的信息型技术子主题（分类：机场入门指南），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/knowledge/proxy-protocols-vless-trojan/",
+      "pageGroup": "knowledge_guide",
+      "currentTitle": "代理协议知识 - VLESS 与 Trojan 技术特性、客户端内核及版本选型 - 2027梯子上网",
+      "primaryKeyword": "VLESS与Trojan协议原理及内核差异",
+      "secondaryKeywords": [
+        "代理协议知识",
+        "VLESS TLS握手机制",
+        "Mihomo内核兼容性"
+      ],
+      "intent": "informational",
+      "antiCannibalizationNote": "对应单一明确的信息型技术子主题（分类：代理协议知识），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/knowledge/how-to-choose-plans/",
+      "pageGroup": "knowledge_guide",
+      "currentTitle": "机场套餐选择指南 - 月重置、年度总量与一次性不限时流量包区别 - 2027梯子上网",
+      "primaryKeyword": "机场每月重置和年度总量怎么选",
+      "secondaryKeywords": [
+        "机场套餐计费周期",
+        "96元年付60GB适用性",
+        "一次性不限时对比逻辑"
+      ],
+      "intent": "informational",
+      "antiCannibalizationNote": "对应单一明确的信息型技术子主题（分类：机场套餐选择），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/knowledge/client-routing-dns-setup/",
+      "pageGroup": "knowledge_guide",
+      "currentTitle": "网络连接与客户端配置 - 规则分流设置、DNS 策略与防偷流指南 - 2027梯子上网",
+      "primaryKeyword": "Clash规则分流与DNS防泄漏配置教程",
+      "secondaryKeywords": [
+        "GeoSite规则设计",
+        "Fake-IP与DNS配置",
+        "规则模式与全局模式区别"
+      ],
+      "intent": "informational",
+      "antiCannibalizationNote": "对应单一明确的信息型技术子主题（分类：网络连接与客户端配置），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/knowledge/network-privacy-security/",
+      "pageGroup": "knowledge_guide",
+      "currentTitle": "网络安全与隐私基础 - TLS 传输边界、订阅保护与终端权限隔离 - 2027梯子上网",
+      "primaryKeyword": "代理机场隐私安全边界与日常防护要点",
+      "secondaryKeywords": [
+        "传输加密边界",
+        "HTTPS端到端核验",
+        "订阅链接账号隔离"
+      ],
+      "intent": "informational",
+      "antiCannibalizationNote": "对应单一明确的信息型技术子主题（分类：网络安全与隐私基础），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。",
+      "indexStatus": "index, follow"
+    },
+    {
+      "url": "/knowledge/connection-troubleshooting/",
+      "pageGroup": "knowledge_guide",
+      "currentTitle": "常见连接问题排查指南 - 订阅拉取超时、系统时间校验与端口冲突定位 - 2027梯子上网",
+      "primaryKeyword": "机场节点连不上与订阅报错排查清单",
+      "secondaryKeywords": [
+        "系统时间偏差timeout",
+        "本地端口冲突定位",
+        "客户端连不通排查"
+      ],
+      "intent": "informational",
+      "antiCannibalizationNote": "对应单一明确的信息型技术子主题（分类：常见连接问题排查），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。",
+      "indexStatus": "index, follow"
+    }
+  ],
+  "contentGaps": [
+    {
+      "id": "gap-01",
+      "topic": "VLESS Reality 与 Hysteria2 传输协议深度解析与弱网对比",
+      "category": "informational",
+      "intent": "informational",
+      "contentValue": "high",
+      "priority": "P0",
+      "proposedUrl": "/knowledge/vless-reality-and-hysteria2/",
+      "targetKeywords": [
+        "VLESS Reality 协议原理",
+        "Hysteria2 和 VLESS 区别",
+        "QUIC 代理抗丢包特征"
+      ],
+      "relatedExistingUrls": [
+        "/knowledge/proxy-protocols-vless-trojan/",
+        "/reviews/huanqiuti/",
+        "/reviews/dalaoyun/"
+      ],
+      "rationale": "当前知识库仅覆盖基础 VLESS 与 Trojan，补充新一代无证书伪装（Reality）与基于 QUIC 的 Hysteria2，可直接覆盖大量中高频协议长尾词。"
+    },
+    {
+      "id": "gap-02",
+      "topic": "96–109 元年付轻量包 vs 10–25 元月付入门梯度横向选型指南",
+      "category": "commercial",
+      "intent": "commercial_investigation",
+      "contentValue": "high",
+      "priority": "P0",
+      "proposedUrl": "/topics/annual-and-monthly-tiers/",
+      "targetKeywords": [
+        "96元年付机场对比",
+        "15元月付入门机场推荐",
+        "轻度与主力月付成本对比"
+      ],
+      "relatedExistingUrls": [
+        "/compare/",
+        "/ranking/",
+        "/knowledge/how-to-choose-plans/",
+        "/reviews/dalaoyun/",
+        "/reviews/yunjixiexian/"
+      ],
+      "rationale": "站内 57 条真实套餐中有多款集中于 15–25 元月付和 89–109 元年付带（如大佬云、云界线、神行加速、闪电鼠、梯子云等），高商业转化潜力未设专题归总。"
+    },
+    {
+      "id": "gap-03",
+      "topic": "ChatGPT 与海外 AI 工具稳定访问：出口 IP 隔离与会话防风控实务",
+      "category": "commercial",
+      "intent": "commercial_investigation",
+      "contentValue": "high",
+      "priority": "P0",
+      "proposedUrl": "/scenarios/ai-access-and-ip-isolation/",
+      "targetKeywords": [
+        "ChatGPT用什么节点不易被封",
+        "海外AI分流规则怎么配",
+        "会话频繁掉线排查"
+      ],
+      "relatedExistingUrls": [
+        "/knowledge/network-privacy-security/",
+        "/knowledge/client-routing-dns-setup/",
+        "/ranking/"
+      ],
+      "rationale": "对应首页“场景专题 02（AI 工具与海外文献检索）”，目前仅为占位框，补充实操专题可承接极高活跃度的 AI 访问长尾需求。"
+    },
+    {
+      "id": "gap-04",
+      "topic": "跨境研发与远程办公分流实战：Git、SSH 与命令行终端代理配置",
+      "category": "long_tail",
+      "intent": "informational",
+      "contentValue": "high",
+      "priority": "P0",
+      "proposedUrl": "/scenarios/remote-work-proxy/",
+      "targetKeywords": [
+        "终端Git和npm走代理怎么配",
+        "跨境SSH长连接防断开配置",
+        "开发者分流规则"
+      ],
+      "relatedExistingUrls": [
+        "/knowledge/client-routing-dns-setup/",
+        "/knowledge/dns-leak-and-terminal-proxy/",
+        "/compare/"
+      ],
+      "rationale": "对应首页“场景专题 01”，开发者与跨境团队为高留存专业受众，能够建立强技术权威度。"
+    },
+    {
+      "id": "gap-05",
+      "topic": "一次性不限时流量包选购专题：全站 6 款真实买断方案横向剖析",
+      "category": "commercial",
+      "intent": "commercial_investigation",
+      "contentValue": "high",
+      "priority": "P0",
+      "proposedUrl": "/topics/one-time-quota-plans/",
+      "targetKeywords": [
+        "一次性不限时机场对比",
+        "备用不限时流量包划算吗",
+        "不限时机场有哪些"
+      ],
+      "relatedExistingUrls": [
+        "/compare/",
+        "/reviews/yinxingren/",
+        "/reviews/feiv/",
+        "/reviews/lingdongyun/",
+        "/reviews/tiziyun/"
+      ],
+      "rationale": "直接盘活站内隐形人、飞V、灵动云、梯子云、暮光加速、浪网共 6 条真实 one_time 数据及闪跃官网弹性对照。"
+    },
+    {
+      "id": "gap-06",
+      "topic": "IEPL、IPLC 与 BGP 多线中转架构差异：工程原理与成本边界",
+      "category": "informational",
+      "intent": "commercial_investigation",
+      "contentValue": "high",
+      "priority": "P1",
+      "proposedUrl": "/topics/iepl-iplc-bgp-comparison/",
+      "targetKeywords": [
+        "IEPL专线和IPLC区别",
+        "BGP多线入口是什么意思",
+        "专线机场为什么更贵"
+      ],
+      "relatedExistingUrls": [
+        "/ranking/",
+        "/reviews/kexin/",
+        "/reviews/sujie/",
+        "/reviews/kuaili/",
+        "/reviews/feiv/"
+      ],
+      "rationale": "20 家品牌档案广泛出现 IEPL、IPLC、BGP 等线路术语，目前散落在单篇评测中，需要一篇权威总纲完成内链汇流。"
+    },
+    {
+      "id": "gap-07",
+      "topic": "代理终端进阶排障：DNS 泄漏自测、Windows 残余代理断网修复与终端环境变量",
+      "category": "long_tail",
+      "intent": "informational",
+      "contentValue": "high",
+      "priority": "P1",
+      "proposedUrl": "/knowledge/dns-leak-and-terminal-proxy/",
+      "targetKeywords": [
+        "怎么检测DNS是否泄漏",
+        "Windows关掉代理后断网怎么修",
+        "PowerShell设置临时代理"
+      ],
+      "relatedExistingUrls": [
+        "/knowledge/connection-troubleshooting/",
+        "/knowledge/client-routing-dns-setup/"
+      ],
+      "rationale": "补充基础排查清单未涵盖的操作系统网络栈疑难，解决极高频搜长尾报错。"
+    },
+    {
+      "id": "gap-08",
+      "topic": "多端协同与软路由（OpenWrt）规则集中同步方案",
+      "category": "informational",
+      "intent": "informational",
+      "contentValue": "medium",
+      "priority": "P1",
+      "proposedUrl": "/scenarios/multi-device-router-sync/",
+      "targetKeywords": [
+        "软路由OpenWrt分流怎么设",
+        "手机电脑如何共用同一套规则",
+        "家庭网关透明代理"
+      ],
+      "relatedExistingUrls": [
+        "/knowledge/client-routing-dns-setup/",
+        "/knowledge/traffic-multiplier-and-billing/"
+      ],
+      "rationale": "落地首页“场景专题 03（多端协同与软路由分流）”，提升进阶技术内容完整度。"
+    },
+    {
+      "id": "gap-09",
+      "topic": "机场节点倍率、多设备并发口径与真实月耗流量估算公式",
+      "category": "long_tail",
+      "intent": "informational",
+      "contentValue": "medium",
+      "priority": "P1",
+      "proposedUrl": "/knowledge/traffic-multiplier-and-billing/",
+      "targetKeywords": [
+        "机场节点倍率是什么意思",
+        "多台设备同时用怎么算并发",
+        "60GB和150GB怎么估算够不够用"
+      ],
+      "relatedExistingUrls": [
+        "/knowledge/how-to-choose-plans/",
+        "/compare/"
+      ],
+      "rationale": "解决用户选购套餐前对倍率计费和设备上限的常见疑惑，直接导流至套餐筛选。"
+    },
+    {
+      "id": "gap-10",
+      "topic": "开源客户端内核演进（Mihomo 等）、订阅链接安全备份与停服避坑清单",
+      "category": "informational",
+      "intent": "informational",
+      "contentValue": "medium",
+      "priority": "P2",
+      "proposedUrl": "/knowledge/client-cores-and-subscription-safety/",
+      "targetKeywords": [
+        "Mihomo内核安全吗",
+        "公开在线订阅转换有风险吗",
+        "机场防跑路自检清单"
+      ],
+      "relatedExistingUrls": [
+        "/knowledge/network-privacy-security/",
+        "/knowledge/airport-basics-guide/",
+        "/disclosure/"
+      ],
+      "rationale": "强化全站独立技术中立立场与用户安全教育，增强长尾信任背书。"
+    }
+  ],
+  "contentCalendar": [
+    {
+      "day": 1,
+      "publishDate": "2026-12-10",
+      "phase": "第 1 周 · 基建巡检与高频核心词突围",
+      "title": "【存量优化】全站 56 页 SEO 基建核验、GSC 索引提交与品牌-评测内链巡检",
+      "primaryKeyword": "2027梯子上网全站索引基线",
+      "secondaryKeywords": [
+        "sitemap.xml提交",
+        "品牌与评测互链核对"
+      ],
+      "intent": "navigational",
+      "articleType": "存量优化",
+      "targetUrl": "/sitemap.xml",
+      "recommendedInternalLinks": [
+        "/",
+        "/ranking/",
+        "/compare/",
+        "/reviews/",
+        "/knowledge/"
+      ],
+      "priority": "P0",
+      "notes": "核对 56 条路由 Canonical/Schema 状态，完成搜索引擎站长平台提交与基准收录观测（后续数据填入待验证指标）。"
+    },
+    {
+      "day": 3,
+      "publishDate": "2026-12-12",
+      "phase": "第 1 周 · 基建巡检与高频核心词突围",
+      "title": "96–109 元年付轻量包 vs 10–25 元月付入门梯度：基于 57 款真实套餐的成本选型指南",
+      "primaryKeyword": "96元年付机场套餐对比",
+      "secondaryKeywords": [
+        "15元月付入门机场",
+        "轻度保活与主力月付对比"
+      ],
+      "intent": "commercial_investigation",
+      "articleType": "对比专题",
+      "targetUrl": "/topics/annual-and-monthly-tiers/",
+      "recommendedInternalLinks": [
+        "/compare/",
+        "/knowledge/how-to-choose-plans/",
+        "/reviews/dalaoyun/",
+        "/reviews/yunjixiexian/",
+        "/reviews/guangsuyun/",
+        "/reviews/tiziyun/"
+      ],
+      "priority": "P0",
+      "notes": "依托真实 plans.json 价格带，为高商业意向比价流量搭建首选专题落地点。"
+    },
+    {
+      "day": 5,
+      "publishDate": "2026-12-14",
+      "phase": "第 1 周 · 基建巡检与高频核心词突围",
+      "title": "VLESS Reality 与 Hysteria2 协议深度解析：传输原理、抗丢包特征与客户端内核要求",
+      "primaryKeyword": "VLESS Reality 与 Hysteria2 协议解析",
+      "secondaryKeywords": [
+        "QUIC代理传输特征",
+        "Reality无域名伪装TLS"
+      ],
+      "intent": "informational",
+      "articleType": "知识指南",
+      "targetUrl": "/knowledge/vless-reality-and-hysteria2/",
+      "recommendedInternalLinks": [
+        "/knowledge/proxy-protocols-vless-trojan/",
+        "/knowledge/client-routing-dns-setup/",
+        "/reviews/huanqiuti/",
+        "/reviews/jilian/"
+      ],
+      "priority": "P0",
+      "notes": "扩展知识库协议栈覆盖面，构建“基础协议→进阶协议→对应支持品牌”内链网。"
+    },
+    {
+      "day": 8,
+      "publishDate": "2026-12-17",
+      "phase": "第 2 周 · 场景专题落地与高转化长尾承接",
+      "title": "ChatGPT 与海外 AI 工具稳定访问实务：出口 IP 隔离、会话保活与独立规则分流设计",
+      "primaryKeyword": "ChatGPT与海外AI用什么分流规则稳",
+      "secondaryKeywords": [
+        "AI账号风控规避原理",
+        "出口IP地区固定"
+      ],
+      "intent": "commercial_investigation",
+      "articleType": "场景专题",
+      "targetUrl": "/scenarios/ai-access-and-ip-isolation/",
+      "recommendedInternalLinks": [
+        "/knowledge/network-privacy-security/",
+        "/knowledge/client-routing-dns-setup/",
+        "/ranking/",
+        "/compare/"
+      ],
+      "priority": "P0",
+      "notes": "正式填充首页“场景专题 02”，保持客观工程口径，不编造 AI 解锁实测榜单。"
+    },
+    {
+      "day": 10,
+      "publishDate": "2026-12-19",
+      "phase": "第 2 周 · 场景专题落地与高转化长尾承接",
+      "title": "一次性不限时机场套餐全对比：6 款真实买断方案与官方弹性方案边界解析",
+      "primaryKeyword": "一次性不限时机场套餐对比",
+      "secondaryKeywords": [
+        "不限时备用流量包对比",
+        "隐形人飞V灵动云梯子云方案"
+      ],
+      "intent": "commercial_investigation",
+      "articleType": "对比专题",
+      "targetUrl": "/topics/one-time-quota-plans/",
+      "recommendedInternalLinks": [
+        "/compare/",
+        "/reviews/yinxingren/",
+        "/reviews/feiv/",
+        "/reviews/lingdongyun/",
+        "/reviews/tiziyun/",
+        "/reviews/shanyue/"
+      ],
+      "priority": "P0",
+      "notes": "覆盖全站全部 6 条 one_time 套餐与闪跃官网实时说明，精准导流长尾商业词。"
+    },
+    {
+      "day": 12,
+      "publishDate": "2026-12-21",
+      "phase": "第 2 周 · 场景专题落地与高转化长尾承接",
+      "title": "终端 Git / CLI 连不上代理怎么办？DNS 泄漏自测与 Windows 残余代理断网修复实操",
+      "primaryKeyword": "终端Git连不上代理与DNS泄漏自测",
+      "secondaryKeywords": [
+        "Windows关闭代理后断网恢复",
+        "HTTP_PROXY环境变量设置"
+      ],
+      "intent": "informational",
+      "articleType": "知识指南",
+      "targetUrl": "/knowledge/dns-leak-and-terminal-proxy/",
+      "recommendedInternalLinks": [
+        "/knowledge/connection-troubleshooting/",
+        "/knowledge/client-routing-dns-setup/",
+        "/knowledge/network-privacy-security/"
+      ],
+      "priority": "P0",
+      "notes": "强解决型开发者长尾文章，搭配合规终端命令代码示例。"
+    },
+    {
+      "day": 15,
+      "publishDate": "2026-12-24",
+      "phase": "第 3 周 · 专线科普、研发办公与多端协同",
+      "title": "IEPL、IPLC 与 BGP 多线中转架构全解：跨境传输路径差异与价格带对应逻辑",
+      "primaryKeyword": "IEPL专线和IPLC与BGP多线有什么区别",
+      "secondaryKeywords": [
+        "机场专线和普通中转区别",
+        "双专网专线特征"
+      ],
+      "intent": "commercial_investigation",
+      "articleType": "对比专题",
+      "targetUrl": "/topics/iepl-iplc-bgp-comparison/",
+      "recommendedInternalLinks": [
+        "/ranking/",
+        "/reviews/kexin/",
+        "/reviews/sujie/",
+        "/reviews/kuaili/",
+        "/reviews/muguangjiasu/",
+        "/knowledge/airport-basics-guide/"
+      ],
+      "priority": "P1",
+      "notes": "将站内 20 家品牌的 line_category / line_type_raw 参数转化为可读工程科普与选型桥梁。"
+    },
+    {
+      "day": 17,
+      "publishDate": "2026-12-26",
+      "phase": "第 3 周 · 专线科普、研发办公与多端协同",
+      "title": "跨境研发与远程办公网络分流实战：Git、SSH 长连接与多地区协同策略",
+      "primaryKeyword": "跨境远程办公与SSH开发分流配置",
+      "secondaryKeywords": [
+        "开发者代理规则清单",
+        "长连接低抖动需求框架"
+      ],
+      "intent": "commercial_investigation",
+      "articleType": "场景专题",
+      "targetUrl": "/scenarios/remote-work-proxy/",
+      "recommendedInternalLinks": [
+        "/knowledge/dns-leak-and-terminal-proxy/",
+        "/knowledge/client-routing-dns-setup/",
+        "/ranking/"
+      ],
+      "priority": "P0",
+      "notes": "正式填充首页“场景专题 01”，打通研发办公场景关键词。"
+    },
+    {
+      "day": 19,
+      "publishDate": "2026-12-28",
+      "phase": "第 3 周 · 专线科普、研发办公与多端协同",
+      "title": "机场节点倍率与多设备并发计费口径：60GB / 150GB 月度配额真实消耗估算",
+      "primaryKeyword": "机场节点倍率与流量消耗怎么算",
+      "secondaryKeywords": [
+        "多设备同时在线并发限制",
+        "60GB每月够用吗"
+      ],
+      "intent": "informational",
+      "articleType": "知识指南",
+      "targetUrl": "/knowledge/traffic-multiplier-and-billing/",
+      "recommendedInternalLinks": [
+        "/knowledge/how-to-choose-plans/",
+        "/compare/",
+        "/brands/huanqiuti/",
+        "/brands/feiv/"
+      ],
+      "priority": "P1",
+      "notes": "回答选购高频微问题，降低新手误买低流量档或超额并发的踩坑概率。"
+    },
+    {
+      "day": 22,
+      "publishDate": "2026-12-31",
+      "phase": "第 4 周 · 软路由协同、安全防坑与月度复盘",
+      "title": "多端协同与 OpenWrt 软路由规则同步：电脑、手机与家庭网关共用配置思路",
+      "primaryKeyword": "OpenWrt软路由透明代理与多端同步",
+      "secondaryKeywords": [
+        "家庭网关分流规则管理",
+        "多端Rule策略统一"
+      ],
+      "intent": "informational",
+      "articleType": "场景专题",
+      "targetUrl": "/scenarios/multi-device-router-sync/",
+      "recommendedInternalLinks": [
+        "/knowledge/client-routing-dns-setup/",
+        "/knowledge/traffic-multiplier-and-billing/"
+      ],
+      "priority": "P1",
+      "notes": "正式填充首页“场景专题 03”，完成首页四大场景从占位到真实指南的升级。"
+    },
+    {
+      "day": 25,
+      "publishDate": "2027-01-03",
+      "phase": "第 4 周 · 软路由协同、安全防坑与月度复盘",
+      "title": "客户端开源内核选用、在线订阅转换安全风险与机场可持续运营核验清单",
+      "primaryKeyword": "订阅链接转换风险与开源内核安全指南",
+      "secondaryKeywords": [
+        "Mihomo内核与订阅泄露防范",
+        "低价跑路风险自检清单"
+      ],
+      "intent": "informational",
+      "articleType": "知识指南",
+      "targetUrl": "/knowledge/client-cores-and-subscription-safety/",
+      "recommendedInternalLinks": [
+        "/knowledge/network-privacy-security/",
+        "/knowledge/airport-basics-guide/",
+        "/disclosure/"
+      ],
+      "priority": "P1",
+      "notes": "对应首页“场景专题 04”与安全基线延伸，强化全站信任体系。"
+    },
+    {
+      "day": 28,
+      "publishDate": "2027-01-06",
+      "phase": "第 4 周 · 软路由协同、安全防坑与月度复盘",
+      "title": "【存量增强】补充第 7–20 名品牌评测长文扩充评估与专题内链回链校验",
+      "primaryKeyword": "第7至20名精简型评测内链扩展",
+      "secondaryKeywords": [
+        "精简评测扩充优先顺序",
+        "专题向评测回链建设"
+      ],
+      "intent": "commercial_investigation",
+      "articleType": "存量优化",
+      "targetUrl": "/reviews/",
+      "recommendedInternalLinks": [
+        "/reviews/jilian/",
+        "/reviews/guangsuyun/",
+        "/reviews/kexin/",
+        "/reviews/sujie/",
+        "/reviews/bianyuan/"
+      ],
+      "priority": "P1",
+      "notes": "依据第1–3周搜索引擎实际曝光/点击数据（待验证后），筛选高潜力品牌把精简评测进一步深挖至 3000+ 字旗舰规模。"
+    },
+    {
+      "day": 30,
+      "publishDate": "2027-01-08",
+      "phase": "第 4 周 · 软路由协同、安全防坑与月度复盘",
+      "title": "【月度复盘】30 天收录数、查询词与页面点击分布回顾（待接入 GSC 真实数据核对）",
+      "primaryKeyword": "月度SEO收录与查询表现复盘",
+      "secondaryKeywords": [
+        "内容缺口二轮筛选",
+        "待验证关键词数据校准"
+      ],
+      "intent": "navigational",
+      "articleType": "存量优化",
+      "targetUrl": "/",
+      "recommendedInternalLinks": [
+        "/ranking/",
+        "/compare/",
+        "/knowledge/",
+        "/reviews/"
+      ],
+      "priority": "P0",
+      "notes": "严禁编造数据，以站点部署上线后 Search Console 真实曝光和点击记录作为下月迭代唯一依据。"
+    }
+  ]
+}

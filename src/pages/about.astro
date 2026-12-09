@@ -4,12 +4,17 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const pageTitle = '关于本站 - 网络技术与机场品牌评测媒体定位 | 2027梯子上网';
+const pageTitle = '关于本站 - 网络技术与机场品牌评测媒体定位 - 2027梯子上网';
 const pageDescription =
   '了解 2027梯子上网 的站点定位与内容方向：专注网络技术干货、机场品牌测评、品牌横向对比、网络配置指南，以及公开透明的内容更新与评测原则。';
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/about/">
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/about/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '关于 2027梯子上网' }]}
+>
   <SiteHeader />
   <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '关于 2027梯子上网' }]} />
 
@@ -50,9 +55,9 @@ const pageDescription =
         </ul>
 
         <div class="gt-callout mt-8">
-          <div class="gt-callout-title">当前建设进度说明</div>
+          <div class="gt-callout-title">当前内容与功能状态说明</div>
           <p class="text-sm text-[var(--gt-text-muted)]">
-            2027梯子上网目前处于基础架构与站点页面建设阶段，尚未上线专栏文章与全站搜索功能，不会虚构团队规模、资质或过往历史数据。
+            2027梯子上网目前已上线 20 家机场档案、57 款结构化套餐横向对比、20 篇原创品牌评测以及 16 篇知识指南与专题文章；全站全文搜索功能尚处于接口预留阶段。本站严格标注尚未实测的性能指标为“待验证”，绝不虚构团队规模、资质或过往运营历史数据。
           </p>
         </div>
 

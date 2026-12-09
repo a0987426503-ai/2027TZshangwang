@@ -45,11 +45,11 @@ const reviewChecklist = [
             </div>
             <div>
               <div class="text-xs text-[var(--gt-text-muted)]">排序方式</div>
-              <div class="mt-1 font-mono text-base font-bold text-[var(--gt-heading)]">多维参数对比</div>
+              <div class="mt-1 font-mono text-base font-bold text-[var(--gt-heading)]">固定位 + 种子 202797</div>
             </div>
             <div>
               <div class="text-xs text-[var(--gt-text-muted)]">当前数据状态</div>
-              <div class="mt-1 text-xs font-semibold text-[var(--gt-accent)]">接口已预留 · 待接入</div>
+              <div class="mt-1 text-xs font-semibold text-[var(--gt-primary)]">20 家品牌 · 57 款套餐已就绪</div>
             </div>
             <div>
               <div class="text-xs text-[var(--gt-text-muted)]">披露原则</div>
@@ -85,7 +85,7 @@ const reviewChecklist = [
 
         <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--gt-border)] pt-4">
           <a href="#methodology" class="gt-link text-sm">阅读评测标尺与口径</a>
-          <a href="#brands" class="gt-btn gt-btn-secondary">前往品牌档案区</a>
+          <a href="/reviews/" class="gt-btn gt-btn-secondary">浏览 20 篇品牌测评</a>
         </div>
       </article>
 
@@ -96,8 +96,8 @@ const reviewChecklist = [
             <span class="text-xs font-semibold tracking-wider text-[#F2B799] uppercase">
               03 · 工程知识库
             </span>
-            <span class="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-xs font-medium text-white">
-              5 大技术专栏
+              <span class="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-xs font-medium text-white">
+              6 篇原创指南已上线
             </span>
           </div>
           <h3 class="mt-3 text-white">网络技术干货</h3>
@@ -106,24 +106,24 @@ const reviewChecklist = [
           </p>
 
           <div class="mt-5 grid grid-cols-2 gap-2.5 text-xs">
-            <div class="rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-white/90">
-              代理协议机制
-            </div>
-            <div class="rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-white/90">
-              客户端配置指南
-            </div>
-            <div class="rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-white/90">
-              规则与分流设计
-            </div>
-            <div class="rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-white/90">
-              排障与流媒体/AI
-            </div>
+            <a href="/knowledge/proxy-protocols-vless-trojan/" class="rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-white/90 no-underline transition-colors hover:bg-white/10 hover:text-white">
+              代理协议机制 →
+            </a>
+            <a href="/knowledge/airport-basics-guide/" class="rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-white/90 no-underline transition-colors hover:bg-white/10 hover:text-white">
+              机场入门与试用 →
+            </a>
+            <a href="/knowledge/client-routing-dns-setup/" class="rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-white/90 no-underline transition-colors hover:bg-white/10 hover:text-white">
+              规则与分流设计 →
+            </a>
+            <a href="/knowledge/connection-troubleshooting/" class="rounded-md border border-white/15 bg-white/5 px-3 py-2.5 text-white/90 no-underline transition-colors hover:bg-white/10 hover:text-white">
+              连接排障清单 →
+            </a>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4">
-          <span class="text-xs text-white/70">面向新手与进阶用户分层索引</span>
-          <a href="#tech-topics" class="gt-btn gt-btn-accent">进入技术分类</a>
+          <a href="#tech-topics" class="text-xs font-medium text-white/85 underline underline-offset-4 hover:text-white">查看 5 大技术专栏</a>
+          <a href="/knowledge/" class="gt-btn gt-btn-accent">进入知识中心</a>
         </div>
       </article>
     </div>

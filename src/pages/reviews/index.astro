@@ -1,0 +1,391 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import {
+  ARTICLE_CONTENT_STANDARDS,
+  enrichedReviewArticles,
+} from '../../lib/articles';
+import { resolveRankedBrands } from '../../lib/ranking';
+
+const pageTitle = '机场品牌评测文章专栏 - 原创实测框架与档案目录 - 2027梯子上网';
+const pageDescription =
+  '2027梯子上网原创机场评测文章专栏：支持按品牌名称、专线分类、协议类型与套餐周期搜索筛选全部 20 篇评测报告，坚持真实套餐核对与未实测标为待验证准则。';
+
+const rankedBrands = resolveRankedBrands();
+const rankOrderById = new Map(rankedBrands.map((b, idx) => [b.id, idx + 1]));
+
+function getBrandFilterCategory(brand: (typeof rankedBrands)[number]): string {
+  if (brand.line_category === 'live_dedicated') return 'live_dedicated';
+  if (brand.line_category === 'dedicated_bgp') return 'dedicated_bgp';
+  if (brand.protocols.includes('Trojan')) return 'trojan';
+  if (brand.line_type_raw.includes('IPLC')) return 'iplc';
+  return 'iepl';
+}
+
+const categoryLabels: Record<string, string> = {
+  iepl: 'IEPL 专线',
+  iplc: 'IPLC / 双专网专线',
+  dedicated_bgp: '专线 + BGP 多线',
+  trojan: 'Trojan 协议支持',
+  live_dedicated: '官网实时弹性方案',
+};
+
+const periodLabelsMap: Record<string, string> = {
+  month: '月付',
+  year: '年付',
+  one_time: '一次性不限时',
+  realtime: '官网实时方案',
+};
+
+const orderedArticles = [...enrichedReviewArticles].sort(
+  (a, b) => (rankOrderById.get(a.brand.id) ?? 99) - (rankOrderById.get(b.brand.id) ?? 99)
+);
+
+const preparedArticles = orderedArticles.map((entry, idx) => {
+  const periods = Array.from(new Set(entry.plans.map((p) => p.period)));
+  const periodTokens = periods.length > 0 ? periods : ['realtime'];
+  const catKey = getBrandFilterCategory(entry.brand);
+  const periodTags = periodTokens.map((p) => periodLabelsMap[p] ?? p);
+  return {
+    entry,
+    defaultOrder: idx + 1,
+    catKey,
+    catLabel: categoryLabels[catKey] ?? entry.brand.line_type_raw,
+    periodTokens,
+    periodTags,
+    searchHaystack: [
+      entry.brand.name,
+      entry.brand.id,
+      entry.article.title,
+      entry.article.summary,
+      entry.brand.line_type_raw,
+      ...entry.brand.protocols,
+      ...entry.article.tags,
+    ]
+      .join(' ')
+      .toLowerCase(),
+  };
+});
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/reviews/"
+  pageSchemaType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '品牌测评' }]}
+>
+  <SiteHeader />
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '品牌测评' }]} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <header class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="gt-eyebrow">Original Reviews · Editorial System</span>
+          <h1 class="mt-2">机场品牌深度评测专栏</h1>
+          <p class="gt-lead">
+            每篇独立评测文章均基于真实套餐数据库与最新官方推广档案撰写，严格区分客观参数与尚未完成实测的指标，绝不编造测速或流媒体解锁截图。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-surface)] px-3.5 py-2 text-xs">
+          <span class="text-[var(--gt-text-muted)]">全部评测 / 当前显示：</span>
+          <span id="reviews-result-count" class="font-mono font-bold text-[var(--gt-heading)]">
+            {preparedArticles.length} / {preparedArticles.length} 篇
+          </span>
+        </div>
+      </header>
+
+      <!-- 原创评测准入规范 + 知识中心导航 -->
+      <section class="gt-callout gt-callout-accent mt-6 flex flex-wrap items-center justify-between gap-4" aria-label="原创评测内容准则与知识联动">
+        <div class="space-y-1">
+          <div class="gt-callout-title">评测标准与知识配套说明</div>
+          <p class="mb-0 text-xs text-[var(--gt-text-muted)]">
+            旗舰精编长文不少于 {ARTICLE_CONTENT_STANDARDS.minChineseChars} 中文字符，精简型档案严格校对 {ARTICLE_CONTENT_STANDARDS.requireRealPlans ? '57 条真实套餐库' : ''}、最新 AFF `/go/` 302 跳转并统一标记未实测项为待验证。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="/topics/" class="gt-btn gt-btn-primary min-h-[44px] text-xs">
+            对比与场景专题（4 篇）
+          </a>
+          <a href="/knowledge/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+            阅读技术知识中心
+          </a>
+          <a href="/compare/" class="gt-btn gt-btn-ghost min-h-[44px] text-xs">
+            进入套餐横向对比
+          </a>
+        </div>
+      </section>
+
+      <!-- 搜索、分类、周期与排序交互工具栏 -->
+      <section class="gt-card mt-6 space-y-4" aria-label="评测文章搜索与筛选栏">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <label for="reviews-search-input" class="mb-1.5 block text-xs font-semibold text-[var(--gt-heading)]">
+              品牌名称或关键词搜索
+            </label>
+            <input
+              id="reviews-search-input"
+              type="search"
+              placeholder="输入品牌名或协议，如：环球梯、Trojan、不限时"
+              class="gt-input"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="reviews-category-select" class="mb-1.5 block text-xs font-semibold text-[var(--gt-heading)]">
+              按品牌专线/协议分类
+            </label>
+            <select id="reviews-category-select" class="gt-input">
+              <option value="all">全部品牌类型（20 家）</option>
+              <option value="iepl">IEPL 专线</option>
+              <option value="iplc">IPLC / 双专网专线</option>
+              <option value="dedicated_bgp">专线 + BGP 多线</option>
+              <option value="trojan">Trojan 协议支持</option>
+              <option value="live_dedicated">官网实时弹性方案</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="reviews-period-select" class="mb-1.5 block text-xs font-semibold text-[var(--gt-heading)]">
+              按套餐周期筛选
+            </label>
+            <select id="reviews-period-select" class="gt-input">
+              <option value="all">全部套餐周期</option>
+              <option value="month">含月付方案</option>
+              <option value="year">含年付方案</option>
+              <option value="one_time">含一次性不限时</option>
+              <option value="realtime">官网实时报价</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="reviews-sort-select" class="mb-1.5 block text-xs font-semibold text-[var(--gt-heading)]">
+              列表排序方式
+            </label>
+            <select id="reviews-sort-select" class="gt-input">
+              <option value="default">按站点既定顺序</option>
+              <option value="updated_desc">按更新时间（新→旧）</option>
+              <option value="name_asc">按品牌名称（中文序）</option>
+            </select>
+          </div>
+
+          <div class="flex items-end lg:col-span-1">
+            <button
+              type="button"
+              id="reviews-reset-btn"
+              class="gt-btn gt-btn-secondary min-h-[44px] w-full px-2 text-xs"
+            >
+              清空
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 border-t border-[var(--gt-border)] pt-3" role="group" aria-label="快捷品牌类别筛选">
+          <span class="text-xs font-medium text-[var(--gt-text-muted)]">快捷分类：</span>
+          <button type="button" data-review-cat-pill="all" aria-pressed="true" class="gt-tag min-h-[44px] cursor-pointer">
+            全部 (20)
+          </button>
+          {Object.entries(categoryLabels).map(([key, label]) => (
+            <button type="button" data-review-cat-pill={key} aria-pressed="false" class="gt-tag min-h-[44px] cursor-pointer">
+              {label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <!-- 文章列表网格 -->
+      <section
+        id="reviews-article-grid"
+        class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2"
+        aria-label="已发布机场评测文章列表"
+      >
+        {preparedArticles.map((item) => {
+          const { entry, defaultOrder, catKey, catLabel, periodTokens, periodTags, searchHaystack } = item;
+          return (
+            <article
+              class="gt-card gt-card-interactive flex flex-col justify-between gap-4"
+              data-order={defaultOrder}
+              data-name={entry.brand.name}
+              data-updated={entry.article.updatedAt}
+              data-category={catKey}
+              data-periods={periodTokens.join(',')}
+              data-protocols={entry.brand.protocols.join(',')}
+              data-search={searchHaystack}
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="gt-badge gt-badge-primary">{entry.brand.name}</span>
+                    <span class="gt-badge gt-badge-neutral">{catLabel}</span>
+                  </div>
+                  <span class="font-mono text-[var(--gt-text-muted)]">
+                    更新：{entry.article.updatedAt}
+                  </span>
+                </div>
+
+                <h2 class="mt-3 text-xl">
+                  <a
+                    href={`/reviews/${entry.article.slug}/`}
+                    class="text-[var(--gt-heading)] no-underline hover:text-[var(--gt-primary)]"
+                  >
+                    {entry.article.title}
+                  </a>
+                </h2>
+
+                <p class="mt-2 text-sm leading-relaxed text-[var(--gt-text-muted)]">
+                  {entry.article.summary}
+                </p>
+
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="gt-tag">正文 {entry.chineseCharCount} 字 · 约 {Math.max(2, Math.ceil(entry.chineseCharCount / 400))} 分钟</span>
+                  {periodTags.map((pt) => (
+                    <span class="gt-tag">{pt}</span>
+                  ))}
+                  {entry.article.tags.slice(0, 3).map((tag) => (
+                    <span class="gt-tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 border-t border-[var(--gt-border)] pt-4">
+                <a
+                  href={`/reviews/${entry.article.slug}/`}
+                  class="gt-btn gt-btn-primary min-h-[44px] text-xs"
+                >
+                  阅读全文
+                </a>
+                <a
+                  href={`/brands/${entry.brand.id}/`}
+                  class="gt-btn gt-btn-secondary min-h-[44px] text-xs"
+                >
+                  品牌档案
+                </a>
+                <a
+                  href={entry.affiliateRedirectPath}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  class="gt-btn gt-btn-accent min-h-[44px] text-xs"
+                >
+                  官方入口
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <!-- 空状态 -->
+      <div id="reviews-empty-state" class="gt-card mt-8 hidden text-center">
+        <div class="text-base font-bold text-[var(--gt-heading)]">未找到符合当前筛选条件的评测文章</div>
+        <p class="mt-1.5 text-sm text-[var(--gt-text-muted)]">
+          当前已收录 20 家机场品牌深度评测。您可以尝试更换搜索词或重置分类、周期筛选条件。
+        </p>
+        <button
+          type="button"
+          id="reviews-empty-reset-btn"
+          class="gt-btn gt-btn-primary mt-4 min-h-[44px] text-xs"
+        >
+          清空筛选条件并查看全部 20 篇
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('reviews-search-input') as HTMLInputElement | null;
+  const catSelect = document.getElementById('reviews-category-select') as HTMLSelectElement | null;
+  const periodSelect = document.getElementById('reviews-period-select') as HTMLSelectElement | null;
+  const sortSelect = document.getElementById('reviews-sort-select') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('reviews-reset-btn');
+  const emptyResetBtn = document.getElementById('reviews-empty-reset-btn');
+  const catPills = Array.from(document.querySelectorAll('[data-review-cat-pill]')) as HTMLButtonElement[];
+  const grid = document.getElementById('reviews-article-grid');
+  const emptyState = document.getElementById('reviews-empty-state');
+  const countEl = document.getElementById('reviews-result-count');
+
+  const cards = grid ? (Array.from(grid.querySelectorAll('article')) as HTMLElement[]) : [];
+
+  const syncCatPills = (cat: string) => {
+    for (const pill of catPills) {
+      const isSelected = pill.dataset.reviewCatPill === cat;
+      pill.setAttribute('aria-pressed', String(isSelected));
+    }
+  };
+
+  const updateReviewsView = () => {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const cat = catSelect?.value || 'all';
+    const period = periodSelect?.value || 'all';
+    const sortBy = sortSelect?.value || 'default';
+    syncCatPills(cat);
+
+    const sorted = [...cards].sort((a, b) => {
+      if (sortBy === 'updated_desc') {
+        const cmp = (b.dataset.updated || '').localeCompare(a.dataset.updated || '');
+        if (cmp !== 0) return cmp;
+      } else if (sortBy === 'name_asc') {
+        return (a.dataset.name || '').localeCompare(b.dataset.name || '', 'zh-Hans-CN');
+      }
+      return Number(a.dataset.order || 0) - Number(b.dataset.order || 0);
+    });
+
+    let visibleCount = 0;
+    for (const card of sorted) {
+      grid?.appendChild(card);
+
+      const haystack = card.dataset.search || '';
+      const cardCat = card.dataset.category || '';
+      const cardPeriods = (card.dataset.periods || '').split(',');
+      const cardProtos = (card.dataset.protocols || '').split(',');
+
+      const matchQuery = !query || haystack.includes(query);
+      const matchCat =
+        cat === 'all' ||
+        cardCat === cat ||
+        (cat === 'trojan' && cardProtos.includes('Trojan'));
+      const matchPeriod = period === 'all' || cardPeriods.includes(period);
+
+      const show = matchQuery && matchCat && matchPeriod;
+      card.classList.toggle('hidden', !show);
+      if (show) visibleCount += 1;
+    }
+
+    if (countEl) {
+      countEl.textContent = `${visibleCount} / ${cards.length} 篇`;
+    }
+    grid?.classList.toggle('hidden', visibleCount === 0);
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+  };
+
+  searchInput?.addEventListener('input', updateReviewsView);
+  catSelect?.addEventListener('change', updateReviewsView);
+  periodSelect?.addEventListener('change', updateReviewsView);
+  sortSelect?.addEventListener('change', updateReviewsView);
+  catPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      if (catSelect && pill.dataset.reviewCatPill) {
+        catSelect.value = pill.dataset.reviewCatPill;
+        updateReviewsView();
+      }
+    });
+  });
+
+  const resetFilters = () => {
+    if (searchInput) searchInput.value = '';
+    if (catSelect) catSelect.value = 'all';
+    if (periodSelect) periodSelect.value = 'all';
+    if (sortSelect) sortSelect.value = 'default';
+    updateReviewsView();
+  };
+
+  resetBtn?.addEventListener('click', resetFilters);
+  emptyResetBtn?.addEventListener('click', resetFilters);
+</script>

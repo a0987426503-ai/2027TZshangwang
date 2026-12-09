@@ -10,35 +10,35 @@ const defaultCategories: TechCategory[] = [
     id: 'protocols',
     title: '代理协议',
     subtitle: '理解主流传输协议、加密握手特征与抗干扰机制',
-    href: '#tech-topics',
+    href: '/knowledge/proxy-protocols-vless-trojan/',
     focusAreas: ['传输层机制', 'TLS / QUIC 特性', '延迟与吞吐权衡'],
   },
   {
     id: 'clients',
     title: '客户端教程',
     subtitle: '覆盖桌面与移动终端的基础导入、内核切换与安全设定',
-    href: '#tech-topics',
+    href: '/knowledge/airport-basics-guide/',
     focusAreas: ['桌面端配置', '移动端客户端', '订阅管理规范'],
   },
   {
     id: 'routing',
     title: '网络分流',
     subtitle: '面向内外网协同场景的规则集编写、DNS 策略与路由设计',
-    href: '#tech-topics',
+    href: '/knowledge/client-routing-dns-setup/',
     focusAreas: ['GeoIP / GeoSite 规则', 'DNS 防泄漏与解析', '直连与代理分界'],
   },
   {
     id: 'troubleshooting',
     title: '网络排障',
     subtitle: '针对丢包、DNS 污染、本地端口冲突与路由回环的排查思路',
-    href: '#tech-topics',
+    href: '/knowledge/connection-troubleshooting/',
     focusAreas: ['链路延迟诊断', '系统代理冲突', '常见错误码定位'],
   },
   {
     id: 'streaming-ai',
     title: '流媒体与 AI 使用',
     subtitle: '面向跨区媒体播放与生成式 AI 服务的网络合规与连通要点',
-    href: '#tech-topics',
+    href: '/knowledge/network-privacy-security/',
     focusAreas: ['出口 IP 归属识别', '会话稳定性要求', '风控触发规避原则'],
   },
 ];
@@ -53,10 +53,12 @@ const { categories = defaultCategories } = Astro.props;
         <span class="gt-eyebrow">Engineering Guides · 5 Pillars</span>
         <h2 class="mt-2">网络技术干货分类</h2>
         <p class="gt-muted">
-          按照从协议底层到应用排障的知识结构划分五大技术专栏。专栏文章将在后续内容阶段逐步发布，当前开放分类导航框架。
+          按照从协议底层到应用排障的知识结构划分技术专栏，当前首批原创指南已在知识中心上线，点击卡片可直接阅读。
         </p>
       </div>
-      <span class="gt-badge gt-badge-neutral">文章库待上线</span>
+      <a href="/knowledge/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+        进入知识中心（12 篇指南） →
+      </a>
     </div>
 
     <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -70,11 +72,13 @@ const { categories = defaultCategories } = Astro.props;
               <span class="font-mono text-xs font-semibold text-[var(--gt-secondary)]">
                 0{idx + 1}
               </span>
-              <span class="gt-badge gt-badge-neutral">
-                {typeof cat.articleCount === 'number' ? `${cat.articleCount} 篇指南` : '分类入口已就绪'}
-              </span>
+              <span class="gt-badge gt-badge-primary">原创指南已上线</span>
             </div>
-            <h3 class="mt-3 text-lg font-bold text-[var(--gt-heading)]">{cat.title}</h3>
+            <h3 class="mt-3 text-lg font-bold text-[var(--gt-heading)]">
+              <a href={cat.href} class="text-[var(--gt-heading)] no-underline hover:text-[var(--gt-primary)]">
+                {cat.title}
+              </a>
+            </h3>
             <p class="mt-1.5 text-sm leading-relaxed text-[var(--gt-text-muted)]">
               {cat.subtitle}
             </p>

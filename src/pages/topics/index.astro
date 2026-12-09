@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import {
+  SPECIAL_TOPIC_CATEGORIES,
+  enrichedTopicArticles,
+} from '../../lib/knowledge';
+
+const pageTitle = '对比与场景专题 - 专线架构、套餐成本与AI分流实务 - 2027梯子上网';
+const pageDescription =
+  '2027梯子上网深度专题栏目：涵盖 IEPL/IPLC/BGP 架构区分、57 款真实月付与年付成本对比、6 款一次性不限时方案剖析及海外 AI 工具出口 IP 隔离分流指南。';
+
+const breadcrumbItems = [
+  { label: '首页', href: '/' },
+  { label: '对比与场景专题' },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/topics/"
+  pageSchemaType="CollectionPage"
+  breadcrumbs={breadcrumbItems}
+>
+  <SiteHeader />
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <header class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="gt-eyebrow">Special Comparison & Scenario Hubs</span>
+          <h1 class="mt-2">机场选型对比与应用场景专题</h1>
+          <p class="gt-lead">
+            在单品牌深度评测与底层协议指南之间搭建决策桥梁：严选真实套餐数据库中的月付、年付、一次性买断梯度及具体办公与 AI 使用场景，提供可核验的横向对比分析。
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-surface)] px-3.5 py-2 text-xs">
+          <span class="text-[var(--gt-text-muted)]">已上线专题：</span>
+          <span id="topics-result-count" class="font-mono font-bold text-[var(--gt-heading)]">
+            {enrichedTopicArticles.length} / {enrichedTopicArticles.length} 篇
+          </span>
+        </div>
+      </header>
+
+      <section class="gt-card mt-6 space-y-4" aria-label="专题分类筛选">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="按专题类型筛选">
+          <span class="text-xs font-semibold text-[var(--gt-heading)]">筛选类别：</span>
+          <button type="button" data-topic-pill="all" aria-pressed="true" class="gt-tag min-h-[44px] cursor-pointer">
+            全部专题 ({enrichedTopicArticles.length})
+          </button>
+          {SPECIAL_TOPIC_CATEGORIES.map((cat) => {
+            const count = enrichedTopicArticles.filter((t) => t.article.category === cat).length;
+            return (
+              <button type="button" data-topic-pill={cat} aria-pressed="false" class="gt-tag min-h-[44px] cursor-pointer">
+                {cat} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="topics-grid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2" aria-label="已发布深度专题列表">
+        {enrichedTopicArticles.map((entry) => (
+          <article
+            class="gt-card gt-card-interactive flex flex-col justify-between gap-4 border-t-2 border-t-[var(--gt-primary)]"
+            data-topic-cat={entry.article.category}
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="gt-badge gt-badge-primary">{entry.article.category}</span>
+                <span class="font-mono text-[var(--gt-text-muted)]">更新：{entry.article.updatedAt}</span>
+              </div>
+
+              <h2 class="mt-3 text-xl leading-snug">
+                <a
+                  href={entry.urlPath}
+                  class="text-[var(--gt-heading)] no-underline hover:text-[var(--gt-primary)]"
+                >
+                  {entry.article.title}
+                </a>
+              </h2>
+
+              <p class="mt-2 text-sm leading-relaxed text-[var(--gt-text-muted)]">
+                {entry.article.summary}
+              </p>
+
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span class="gt-tag">
+                  正文 {entry.chineseCharCount} 字 · 约 {Math.max(2, Math.ceil(entry.chineseCharCount / 400))} 分钟
+                </span>
+                {entry.article.tags.slice(0, 3).map((tag) => (
+                  <span class="gt-tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 border-t border-[var(--gt-border)] pt-4">
+              <a href={entry.urlPath} class="gt-btn gt-btn-primary min-h-[44px] flex-1 text-xs">
+                阅读专题全文
+              </a>
+              <a href="/compare/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+                套餐对比工具
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section class="gt-card mt-10 flex flex-wrap items-center justify-between gap-4 bg-[var(--gt-surface-subtle)]" aria-label="相关内容板块入口">
+        <div>
+          <h2 class="m-0 text-lg">配合使用知识中心与 20 家品牌档案库</h2>
+          <p class="mt-1 text-sm text-[var(--gt-text-muted)]">
+            查看底层协议（VLESS Reality / Hysteria2 / Trojan）与终端配置，可前往知识中心；查阅单品牌真实参数请进入排行榜或评测专栏。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="/knowledge/" class="gt-btn gt-btn-primary min-h-[44px] text-xs">
+            进入知识中心（12 篇）
+          </a>
+          <a href="/reviews/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+            20 家品牌评测
+          </a>
+          <a href="/ranking/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+            20 家机场排行榜
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const pills = Array.from(document.querySelectorAll('[data-topic-pill]')) as HTMLButtonElement[];
+  const cards = Array.from(document.querySelectorAll('#topics-grid article')) as HTMLElement[];
+  const countEl = document.getElementById('topics-result-count');
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const cat = pill.dataset.topicPill || 'all';
+      let visible = 0;
+      for (const card of cards) {
+        const show = cat === 'all' || card.dataset.topicCat === cat;
+        card.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      }
+      if (countEl) countEl.textContent = `${visible} / ${cards.length} 篇`;
+      for (const p of pills) {
+        p.setAttribute('aria-pressed', String(p === pill));
+      }
+    });
+  });
+</script>

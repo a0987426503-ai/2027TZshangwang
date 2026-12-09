@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>TASK 19 内容与核心数据完整性报告</title><style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f8f5; color: #25312c; max-width: 1140px; margin: 28px auto; padding: 0 20px; line-height: 1.6; }
+    h1, h2, h3 { color: #183b35; }
+    .card { background: #fff; border: 1px solid #e4e9e3; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid #e4e9e3; padding: 8px 10px; text-align: left; }
+    th { background: #f0f4ef; color: #183b35; }
+    .ok { color: #166534; font-weight: 700; }
+    .warn { color: #9a3412; font-weight: 700; }
+    .bad { color: #991b1b; font-weight: 700; }
+    code { background: #eef2ed; padding: 1px 5px; border-radius: 4px; font-size: 12px; word-break: break-all; }
+  </style></head><body>
+    <h1>TASK 19：内容与核心数据完整性核验报告</h1>
+    <div class="card">
+      <ul>
+        <li>正式机场品牌总数：<strong>20 家</strong>（首页与排行榜均显示 20 家，排名种子 <code>202797</code>）</li>
+        <li>结构化套餐总数：<strong>57 条</strong>（月付 34 / 年付 17 / 一次性 6；孤儿套餐 0 条；无固定套餐品牌：闪跃）</li>
+        <li>AFF 原始记录：<strong>24 条</strong>（极连云重复记录已保留），正式映射 <strong>20 家</strong></li>
+        <li>文章数量汇总：原创机场评测 <strong>20 篇</strong>、知识指南 <strong>12 篇</strong>、专题分析 <strong>4 篇</strong>（总计 <strong>36 篇</strong>原创内容）</li>
+        <li>客观数据边界：20 家品牌测速/延迟/流媒体/AI 兼容性仍真实标记为“待核验”，未编造未测结果；<code>shanyue</code>（闪跃）保持官方实时方案标注</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>受保护核心数据 SHA-256 基线核验（8/8 全部一致）</h2>
+      <table><thead><tr><th>文件路径</th><th>当前 SHA-256</th><th>比对结果</th></tr></thead><tbody>
+        <tr><td><code>src/data/brands/brands.json</code></td><td><code>c08499aebac954a7ccd0737ffc501abe59d74e4be3e5bdf70eca1afc4a4ecce4</code></td><td class="ok">一致</td></tr><tr><td><code>src/data/plans/plans.json</code></td><td><code>dfb6bc30f9bdeba5652319cee75f83f11a1a17287180ab89f4a44c2def113b80</code></td><td class="ok">一致</td></tr><tr><td><code>src/data/raw-aff-links.json</code></td><td><code>ec889b8f51d95075d44b7a612da729d10909292bdf76cd8897856ecb8f745f8e</code></td><td class="ok">一致</td></tr><tr><td><code>src/data/aff-links.json</code></td><td><code>e8874ed7b520bcb6f99d225478d72b0f0550d11d7f9b16e260fb602a132e107b</code></td><td class="ok">一致</td></tr><tr><td><code>src/data/ranking/ranking-config.json</code></td><td><code>e487fd9ea1969058d139d9a7b48d3f2061148597a451b1b0b2bc7cacda8e7fc9</code></td><td class="ok">一致</td></tr><tr><td><code>src/data/articles/reviews.json</code></td><td><code>3ff5528624c138118c4c42e8dc4c4c822e4e87fcf3871d9c4128aa850cd4fd12</code></td><td class="ok">一致</td></tr><tr><td><code>src/data/articles/knowledge.json</code></td><td><code>6242a5440f9941b557e4aaddf0c8cfba5274c38d471d9a58381ceb09b884e355</code></td><td class="ok">一致</td></tr><tr><td><code>src/data/articles/task14-articles.json</code></td><td><code>140b64d50f7f7468c11838b90ea2c4e6cd1a4ab3618ef1a2788587ca150b3b78</code></td><td class="ok">一致</td></tr>
+      </tbody></table>
+    </div>
+    </body></html>

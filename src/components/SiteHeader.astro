@@ -8,9 +8,9 @@ const navItems: NavItem[] = [
   { label: '首页', href: '/', isCurrentRoute: currentPath === '/', status: 'active' },
   { label: '排行榜', href: '/ranking/', isCurrentRoute: currentPath === '/ranking', status: 'active' },
   { label: '套餐对比', href: '/compare/', isCurrentRoute: currentPath === '/compare', status: 'active' },
-  { label: '品牌测评', href: '/#core-entries', status: 'active' },
-  { label: '技术干货', href: '/#tech-topics', status: 'active' },
-  { label: '场景专题', href: '/#scenarios', status: 'active' },
+  { label: '品牌测评', href: '/reviews/', isCurrentRoute: currentPath.startsWith('/reviews'), status: 'active' },
+  { label: '知识中心', href: '/knowledge/', isCurrentRoute: currentPath.startsWith('/knowledge'), status: 'active' },
+  { label: '场景专题', href: '/topics/', isCurrentRoute: currentPath.startsWith('/topics'), status: 'active' },
   { label: '测评方法', href: '/#methodology', status: 'active' },
 ];
 ---
@@ -24,6 +24,7 @@ const navItems: NavItem[] = [
           alt="2027梯子上网 品牌标识"
           width="32"
           height="32"
+          decoding="async"
           class="h-8 w-8 rounded-md"
         />
         <span class="flex flex-col leading-tight">
@@ -50,12 +51,14 @@ const navItems: NavItem[] = [
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
-        <a
-          href="/#hero-search"
+        <button
+          type="button"
           id="header-search-trigger"
           class="gt-btn gt-btn-secondary min-h-[44px] min-w-[44px] px-2.5 text-xs lg:px-3 lg:text-sm"
-          aria-label="跳转至首页栏目定位与预留搜索入口"
-          title="首页栏目定位（全站搜索已预留）"
+          aria-expanded="false"
+          aria-controls="global-search-modal"
+          aria-label="打开全站智能搜索框"
+          title="全站搜索（快捷键 Ctrl+K）"
         >
           <svg
             width="16"
@@ -71,8 +74,8 @@ const navItems: NavItem[] = [
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
-          <span class="hidden lg:inline">栏目定位</span>
-        </a>
+          <span class="hidden lg:inline">全站搜索</span>
+        </button>
 
         <button
           type="button"
@@ -123,6 +126,18 @@ const navItems: NavItem[] = [
       class="hidden max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-[var(--gt-border)] py-3 md:hidden"
       aria-label="移动端导航"
     >
+      <div class="mb-2.5">
+        <a
+          href="/search/"
+          class:list={[
+            'gt-btn gt-btn-secondary min-h-[44px] w-full justify-between text-xs',
+            currentPath === '/search' && 'border-[var(--gt-primary)] bg-[var(--gt-primary-soft)]',
+          ]}
+        >
+          <span>全站智能搜索（品牌 / 套餐 / 协议 / 排障）</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
       <div class="flex flex-col gap-1">
         {navItems.map((item) => (
           <a
@@ -137,17 +152,83 @@ const navItems: NavItem[] = [
           </a>
         ))}
       </div>
+      <div class="mt-3 grid grid-cols-2 gap-2 border-t border-[var(--gt-border)] pt-3">
+        <a href="/ranking/" class="gt-btn gt-btn-primary min-h-[44px] text-xs">
+          20 家排行榜
+        </a>
+        <a href="/compare/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+          套餐横向对比
+        </a>
+      </div>
     </nav>
   </div>
 </header>
 
+<!-- 全局快捷搜索弹层（按需延迟加载轻量 /search-index.json，Esc 关闭） -->
+<div
+  id="global-search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="global-search-modal-title"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/40 px-4 pt-16 backdrop-blur-[2px] sm:pt-24"
+>
+  <div class="w-full max-w-2xl rounded-[var(--gt-radius-md)] border border-[var(--gt-border-strong)] bg-[var(--gt-surface)] p-4 shadow-lg sm:p-5">
+    <div class="flex items-center justify-between gap-2 border-b border-[var(--gt-border)] pb-3">
+      <h2 id="global-search-modal-title" class="m-0 text-sm font-bold text-[var(--gt-heading)]">
+        全站智能搜索
+      </h2>
+      <button
+        type="button"
+        id="global-search-close"
+        class="gt-btn gt-btn-ghost min-h-[44px] min-w-[44px] px-2.5 text-xs"
+        aria-label="关闭搜索弹层"
+      >
+        Esc 关闭
+      </button>
+    </div>
+
+    <form id="global-search-form" role="search" action="/search/" method="get" class="mt-3 flex flex-col gap-2.5 sm:flex-row">
+      <label for="global-search-input" class="sr-only">输入关键词或拼音全站搜索</label>
+      <input
+        id="global-search-input"
+        type="search"
+        name="q"
+        class="gt-input sm:flex-1"
+        placeholder="搜机场名、拼音（hqt / dly）、套餐金额（96元）、协议或故障..."
+        autocomplete="off"
+      />
+      <button type="submit" class="gt-btn gt-btn-primary min-h-[44px] shrink-0">
+        前往结果页
+      </button>
+    </form>
+
+    <div id="global-search-results" class="mt-3 max-h-[55vh] space-y-1.5 overflow-y-auto"></div>
+
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--gt-border)] pt-3 text-xs text-[var(--gt-text-muted)]">
+      <span>支持键盘 ↑↓ 选择建议、Enter 确认、Esc 关闭</span>
+      <a href="/search/" class="gt-link font-semibold">打开完整搜索页 →</a>
+    </div>
+  </div>
+</div>
+
 <script>
+  import { escHtml, fetchSiteSearchIndex, highlightQueryTerms, runLocalSearch, tokenizeQuery } from '../lib/search-client';
+  import type { SiteSearchItem } from '../lib/search-client';
+
   const siteHeader = document.getElementById('site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   const openIcon = document.getElementById('mobile-menu-icon-open');
   const closeIcon = document.getElementById('mobile-menu-icon-close');
+
   const searchTrigger = document.getElementById('header-search-trigger');
+  const modal = document.getElementById('global-search-modal');
+  const modalClose = document.getElementById('global-search-close');
+  const modalInput = document.getElementById('global-search-input') as HTMLInputElement | null;
+  const modalResults = document.getElementById('global-search-results');
+
+  let cachedItems: SiteSearchItem[] | null = null;
+  let selectedIdx = -1;
 
   const setMenuState = (open: boolean) => {
     if (!toggleBtn || !mobileNav) return;
@@ -157,6 +238,60 @@ const navItems: NavItem[] = [
     openIcon?.classList.toggle('hidden', open);
     closeIcon?.classList.toggle('hidden', !open);
   };
+
+  async function renderModalMatches() {
+    if (!modalResults || !modalInput) return;
+    const q = modalInput.value.trim();
+    if (!q) {
+      modalResults.innerHTML = `<div class="rounded bg-[var(--gt-bg)] p-3 text-xs text-[var(--gt-text-muted)]">快捷尝试：<a href="/search/?q=环球梯" class="gt-link">环球梯</a> · <a href="/search/?q=96元" class="gt-link">96元年付</a> · <a href="/search/?q=VLESS+Reality" class="gt-link">VLESS Reality</a> · <a href="/search/?q=一次性" class="gt-link">一次性不限时</a></div>`;
+      selectedIdx = -1;
+      return;
+    }
+    if (!cachedItems) {
+      cachedItems = await fetchSiteSearchIndex();
+    }
+    const matches = runLocalSearch(cachedItems, q, 'all').slice(0, 6);
+    if (matches.length === 0) {
+      modalResults.innerHTML = `<div class="rounded bg-[var(--gt-bg)] p-3 text-xs text-[var(--gt-text-muted)]">无即时建议。按 Enter 前往 <a href="/search/?q=${encodeURIComponent(q)}" class="gt-link">全站搜索页</a> 查看推荐内容。</div>`;
+      selectedIdx = -1;
+      return;
+    }
+    const tokens = tokenizeQuery(q);
+    modalResults.innerHTML = matches
+      .map(
+        ({ item }, idx) => `
+        <a
+          href="${escHtml(item.url)}"
+          data-modal-opt="${idx}"
+          class="flex min-h-[44px] items-center justify-between gap-3 rounded-[var(--gt-radius-sm)] border px-3 py-2 text-xs no-underline transition-colors ${idx === selectedIdx ? 'border-[var(--gt-primary)] bg-[var(--gt-primary-soft)] font-semibold text-[var(--gt-primary)]' : 'border-transparent bg-[var(--gt-bg)] text-[var(--gt-heading)] hover:border-[var(--gt-border)]'}"
+        >
+          <span class="truncate">${highlightQueryTerms(item.title, tokens)}</span>
+          <span class="gt-badge gt-badge-neutral shrink-0">${escHtml(item.categoryLabel)}</span>
+        </a>`
+      )
+      .join('');
+  }
+
+  async function setModalOpen(open: boolean) {
+    if (!modal || !searchTrigger) return;
+    searchTrigger.setAttribute('aria-expanded', String(open));
+    modal.classList.toggle('hidden', !open);
+    modal.classList.toggle('flex', open);
+    if (open) {
+      setMenuState(false);
+      if (!cachedItems) {
+        fetchSiteSearchIndex().then((items) => {
+          cachedItems = items;
+          renderModalMatches();
+        });
+      }
+      await renderModalMatches();
+      setTimeout(() => modalInput?.focus(), 30);
+    } else {
+      selectedIdx = -1;
+      (searchTrigger as HTMLElement).focus();
+    }
+  }
 
   if (toggleBtn && mobileNav) {
     toggleBtn.addEventListener('click', (event) => {
@@ -179,24 +314,54 @@ const navItems: NavItem[] = [
         setMenuState(false);
       }
     });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
-      if (isOpen) {
-        setMenuState(false);
-        toggleBtn.focus();
-      }
-    });
   }
 
-  if (searchTrigger) {
-    searchTrigger.addEventListener('click', () => {
+  searchTrigger?.addEventListener('click', () => setModalOpen(true));
+  modalClose?.addEventListener('click', () => setModalOpen(false));
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) setModalOpen(false);
+  });
+
+  modalInput?.addEventListener('input', () => {
+    selectedIdx = -1;
+    renderModalMatches();
+  });
+
+  modalInput?.addEventListener('keydown', (e) => {
+    if (!modalResults) return;
+    const opts = Array.from(modalResults.querySelectorAll('a[data-modal-opt]')) as HTMLAnchorElement[];
+    if (opts.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIdx = (selectedIdx + 1) % opts.length;
+      renderModalMatches();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIdx = (selectedIdx - 1 + opts.length) % opts.length;
+      renderModalMatches();
+    } else if (e.key === 'Enter' && selectedIdx >= 0 && opts[selectedIdx]) {
+      e.preventDefault();
+      window.location.href = opts[selectedIdx].href;
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      const isModalOpen = modal && !modal.classList.contains('hidden');
+      setModalOpen(!isModalOpen);
+      return;
+    }
+    if (event.key !== 'Escape') return;
+    if (modal && !modal.classList.contains('hidden')) {
+      event.preventDefault();
+      setModalOpen(false);
+      return;
+    }
+    const isMenuOpen = toggleBtn?.getAttribute('aria-expanded') === 'true';
+    if (isMenuOpen) {
       setMenuState(false);
-      const input = document.getElementById('hero-search-input');
-      if (input instanceof HTMLInputElement) {
-        setTimeout(() => input.focus(), 140);
-      }
-    });
-  }
+      toggleBtn?.focus();
+    }
+  });
 </script>

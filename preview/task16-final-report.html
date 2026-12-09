@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TASK 16 综合验收总报告（性能 / 无障碍 / 安全） - 2027梯子上网</title>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;background:#F7F8F5;color:#25312C;margin:0;padding:32px 20px;line-height:1.65}.wrap{max-width:1180px;margin:0 auto}.card{background:#FFF;border:1px solid #E4E9E3;border-radius:10px;padding:22px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}.stat{background:#F0F3EE;padding:12px 14px;border-radius:8px}.stat b{display:block;font-size:20px;color:#183B35}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #E4E9E3;padding:8px 10px;text-align:left}th{background:#F0F3EE}.ok{color:#183B35;font-weight:700}code{font-size:12px;background:#F0F3EE;padding:2px 5px;border-radius:4px}.nav-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.nav-links a{font-size:12px;font-weight:600;padding:6px 12px;border-radius:6px;background:#FFF;border:1px solid #E4E9E3;color:#183B35;text-decoration:none}</style></head><body><div class="wrap">
+<nav class="nav-links">
+  <a href="./task16-final-report.html">TASK 16 综合总报告</a>
+  <a href="./task16-performance-report.html">性能与本地 CWV</a>
+  <a href="./task16-accessibility-report.html">无障碍 WCAG 2.2 AA</a>
+  <a href="./task16-security-report.html">安全响应头与白名单</a>
+</nav>
+<div class="card"><h1>TASK 16 全站性能、无障碍与技术安全综合验收总报告</h1>
+<p>验证时间：2026-12-09T15:15:35.655Z ｜ 本地服务：<code>wrangler pages dev ./dist</code> ｜ 说明：本地性能数据为实验室模拟测试，不代表真实公网 CrUX 数据。</p>
+<div class="grid">
+  <div class="stat"><span>全站静态页面 HTTP 200</span><b>67 / 67 PASS</b></div>
+  <div class="stat"><span>断链 / 异常 / 网络失败</span><b>0 / 0 / 0</b></div>
+  <div class="stat"><span>20 个 /go/ 防劫持 302</span><b>20/20 PASS · 未知404</b></div>
+  <div class="stat"><span>WCAG 2.2 AA 关键项</span><b>全部 PASS</b></div>
+  <div class="stat"><span>4 视口 40 项布局检查</span><b>0 横向溢出</b></div>
+  <div class="stat"><span>核心数据 SHA-256 核验</span><b>8 / 8 零修改 PASS</b></div>
+</div></div>
+<div class="card"><h2>一、核心安全与缓存响应头实时验证（<code>public/_headers</code>）</h2>
+<ul>
+  <li><code>X-Content-Type-Options</code>：<strong>nosniff</strong></li>
+  <li><code>X-Frame-Options</code>：<strong>DENY</strong></li>
+  <li><code>Referrer-Policy</code>：<strong>strict-origin-when-cross-origin</strong></li>
+  <li><code>Permissions-Policy</code>：<strong>camera=(), microphone=(), geolocation=(), payment=()</strong></li>
+  <li><code>Content-Security-Policy</code>：<strong>已启用且零控制台报错</strong></li>
+  <li><code>/_astro/*.css</code> Cache-Control：<code>public, max-age=31536000, immutable</code> ｜ SVG 图表：<code>public, max-age=604800, stale-while-revalidate=86400</code></li>
+</ul></div>
+<div class="card"><h2>二、受保护核心数据基线比对（共 8 份文件零修改）</h2>
+<table><thead><tr><th>文件路径</th><th>基线状态</th><th>SHA-256</th></tr></thead>
+<tbody><tr><td><code>src/data/brands/brands.json</code></td><td class="ok">PASS</td><td><code>c08499aebac954a7ccd0737ffc501abe59d74e4be3e5bdf70eca1afc4a4ecce4</code></td></tr><tr><td><code>src/data/plans/plans.json</code></td><td class="ok">PASS</td><td><code>dfb6bc30f9bdeba5652319cee75f83f11a1a17287180ab89f4a44c2def113b80</code></td></tr><tr><td><code>src/data/raw-aff-links.json</code></td><td class="ok">PASS</td><td><code>ec889b8f51d95075d44b7a612da729d10909292bdf76cd8897856ecb8f745f8e</code></td></tr><tr><td><code>src/data/aff-links.json</code></td><td class="ok">PASS</td><td><code>e8874ed7b520bcb6f99d225478d72b0f0550d11d7f9b16e260fb602a132e107b</code></td></tr><tr><td><code>src/data/ranking/ranking-config.json</code></td><td class="ok">PASS</td><td><code>e487fd9ea1969058d139d9a7b48d3f2061148597a451b1b0b2bc7cacda8e7fc9</code></td></tr><tr><td><code>src/data/articles/reviews.json</code></td><td class="ok">PASS</td><td><code>3ff5528624c138118c4c42e8dc4c4c822e4e87fcf3871d9c4128aa850cd4fd12</code></td></tr><tr><td><code>src/data/articles/knowledge.json</code></td><td class="ok">PASS</td><td><code>6242a5440f9941b557e4aaddf0c8cfba5274c38d471d9a58381ceb09b884e355</code></td></tr><tr><td><code>src/data/articles/task14-articles.json</code></td><td class="ok">PASS</td><td><code>140b64d50f7f7468c11838b90ea2c4e6cd1a4ab3618ef1a2788587ca150b3b78</code></td></tr></tbody></table></div>
+</div></body></html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-labelledby="mult-title">
+  <title id="mult-title">机场节点倍率计算公式与面板实际流量消耗对比图</title>
+  <rect width="760" height="360" rx="12" fill="#F7F8F5" stroke="#E4E9E3"/>
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">节点倍率核算与流量消耗模型：避免 60GB / 150GB 套餐提前触顶</text>
+  <text x="28" y="55" font-size="12" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">计算公式：面板总扣减流量 = (本地上行字节 + 本地下行字节) × 所选节点倍率</text>
+
+  <!-- 核心公式条 -->
+  <rect x="28" y="74" width="704" height="50" rx="8" fill="#183B35"/>
+  <text x="380" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">场景示例：本地传输总计 10 GB 文件（含上行与下行双向流量）在不同倍率下的扣减结果</text>
+
+  <!-- 三列对比柱卡 -->
+  <rect x="28" y="142" width="218" height="170" rx="10" fill="#FFFFFF" stroke="#CFD7CE"/>
+  <text x="137" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">0.5x 低倍率节点</text>
+  <rect x="52" y="188" width="170" height="22" rx="4" fill="#EEF2EC"/>
+  <rect x="52" y="188" width="42" height="22" rx="4" fill="#183B35"/>
+  <text x="137" y="234" text-anchor="middle" font-size="22" font-weight="700" fill="#183B35" font-family="'JetBrains Mono',Consolas,monospace">扣减 5 GB</text>
+  <text x="137" y="260" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">10 GB × 0.5 = 5 GB</text>
+  <text x="137" y="282" text-anchor="middle" font-size="11" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">多见于低成本或特定冷门落地</text>
+
+  <rect x="271" y="142" width="218" height="170" rx="10" fill="#FFFFFF" stroke="#183B35" stroke-width="2"/>
+  <text x="380" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">1x 标准基准节点</text>
+  <rect x="295" y="188" width="170" height="22" rx="4" fill="#EEF2EC"/>
+  <rect x="295" y="188" width="85" height="22" rx="4" fill="#183B35"/>
+  <text x="380" y="234" text-anchor="middle" font-size="22" font-weight="700" fill="#183B35" font-family="'JetBrains Mono',Consolas,monospace">扣减 10 GB</text>
+  <text x="380" y="260" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">10 GB × 1.0 = 10 GB</text>
+  <text x="380" y="282" text-anchor="middle" font-size="11" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">日常估算 60GB/150GB 基础口径</text>
+
+  <rect x="514" y="142" width="218" height="170" rx="10" fill="#FDF8F5" stroke="#C56A3D" stroke-width="2"/>
+  <text x="623" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">2x 特殊倍率节点</text>
+  <rect x="538" y="188" width="170" height="22" rx="4" fill="#183B35"/>
+  <rect x="538" y="188" width="170" height="22" rx="4" fill="#C56A3D"/>
+  <text x="623" y="234" text-anchor="middle" font-size="22" font-weight="700" fill="#9E4E27" font-family="'JetBrains Mono',Consolas,monospace">扣减 20 GB</text>
+  <text x="623" y="260" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">10 GB × 2.0 = 20 GB</text>
+  <text x="623" y="282" text-anchor="middle" font-size="11" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">大包下载建议切回 1x 节点</text>
+
+  <text x="380" y="340" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">安全补充：如发现不明超额扣费，除检查是否误入高倍节点或全局模式外，务必登录官网重置订阅 Token</text>
+</svg>

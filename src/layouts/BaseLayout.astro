@@ -1,6 +1,18 @@
 ---
 import '../styles/global.css';
-import { SITE_NAME, resolveCanonicalUrl } from '../lib/seo';
+import {
+  DEFAULT_OG_IMAGE_ALT,
+  DEFAULT_OG_IMAGE_PATH,
+  SITE_NAME,
+  buildBreadcrumbListSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  formatSeoTitle,
+  resolveCanonicalUrl,
+  resolveSiteOrigin,
+} from '../lib/seo';
+import type { SchemaBreadcrumbInput } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -8,6 +20,12 @@ interface Props {
   canonicalPath?: string;
   robots?: string;
   ogType?: 'website' | 'article';
+  ogImagePath?: string;
+  ogImageAlt?: string;
+  pageSchemaType?: 'WebPage' | 'CollectionPage';
+  breadcrumbs?: SchemaBreadcrumbInput[];
+  pageAbout?: Record<string, unknown>;
+  extraSchemas?: Record<string, unknown>[];
 }
 
 const {
@@ -16,9 +34,52 @@ const {
   canonicalPath = '/',
   robots = 'index, follow',
   ogType = 'website',
+  ogImagePath = DEFAULT_OG_IMAGE_PATH,
+  ogImageAlt = DEFAULT_OG_IMAGE_ALT,
+  pageSchemaType = 'WebPage',
+  breadcrumbs,
+  pageAbout,
+  extraSchemas = [],
 } = Astro.props;
 
+const resolvedTitle = formatSeoTitle(title);
+const siteOrigin = resolveSiteOrigin(Astro.site);
 const canonicalUrl = resolveCanonicalUrl(canonicalPath, Astro.site);
+const ogImageUrl = resolveCanonicalUrl(ogImagePath, Astro.site);
+
+const schemaGraph: Record<string, unknown>[] = [];
+if (siteOrigin && canonicalUrl) {
+  schemaGraph.push(buildOrganizationSchema(siteOrigin));
+  if (canonicalPath === '/') {
+    schemaGraph.push(buildWebSiteSchema(siteOrigin));
+  }
+  const hasBreadcrumbs = Array.isArray(breadcrumbs) && breadcrumbs.length > 0;
+  schemaGraph.push(
+    buildWebPageSchema({
+      siteOrigin,
+      url: canonicalUrl,
+      name: resolvedTitle,
+      description,
+      type: pageSchemaType,
+      hasBreadcrumb: hasBreadcrumbs,
+      about: pageAbout,
+    })
+  );
+  if (hasBreadcrumbs && breadcrumbs) {
+    schemaGraph.push(buildBreadcrumbListSchema(breadcrumbs, canonicalUrl, siteOrigin));
+  }
+  for (const extra of extraSchemas) {
+    schemaGraph.push(extra);
+  }
+}
+
+const jsonLdPayload =
+  schemaGraph.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': schemaGraph,
+      }
+    : undefined;
 ---
 
 <!doctype html>
@@ -26,17 +87,31 @@ const canonicalUrl = resolveCanonicalUrl(canonicalPath, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
+    <title>{resolvedTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#183B35" />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={resolvedTitle} />
     <meta property="og:description" content={description} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta property="og:image:width" content="1200" />}
+    {ogImageUrl && <meta property="og:image:height" content="630" />}
+    {ogImageUrl && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={resolvedTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta name="twitter:image:alt" content={ogImageAlt} />}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    {canonicalPath === '/' && <link rel="preload" as="image" href="/hero-topology.svg" type="image/svg+xml" />}
+    {jsonLdPayload && <script type="application/ld+json" set:html={JSON.stringify(jsonLdPayload)} />}
   </head>
   <body>
     <a

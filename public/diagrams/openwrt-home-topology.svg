@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" width="760" height="365" role="img" aria-labelledby="openwrt-title">
+  <title id="openwrt-title">OpenWrt 家庭网络主路由与独立旁路由单臂拓扑图</title>
+  <defs>
+    <marker id="ow-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#183B35"/>
+    </marker>
+    <marker id="ow-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#C56A3D"/>
+    </marker>
+  </defs>
+  <rect width="760" height="365" rx="12" fill="#F7F8F5" stroke="#E4E9E3"/>
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">OpenWrt 家庭与多设备代理拓扑：推荐“主路由拨号 + 独立旁路由隔离”</text>
+  <text x="28" y="55" font-size="12" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">隔离智能家电与 P2P 下载机 · 防止旁路由重启拖垮全屋基础 Wi-Fi 与误耗套餐额度</text>
+
+  <!-- 左侧两组终端 -->
+  <rect x="26" y="84" width="190" height="106" rx="10" fill="#FFFFFF" stroke="#183B35" stroke-width="2"/>
+  <text x="121" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">办公电脑 / 开发终端</text>
+  <text x="121" y="132" text-anchor="middle" font-size="11" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">静态指定网关至旁路由</text>
+  <text x="121" y="152" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">例如 192.168.1.2</text>
+  <text x="121" y="174" text-anchor="middle" font-size="11" font-weight="600" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">仅这部分设备进分流网关</text>
+
+  <rect x="26" y="212" width="190" height="104" rx="10" fill="#FFFFFF" stroke="#CFD7CE"/>
+  <text x="121" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">智能家电 / 下载机 / 电视</text>
+  <text x="121" y="262" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">DHCP 默认保持指向主路由</text>
+  <text x="121" y="282" text-anchor="middle" font-size="11" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">隔离系统 OTA 与 BT/PT 流量</text>
+  <text x="121" y="301" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">杜绝夜间自动更新偷跑流量</text>
+
+  <!-- 中间：OpenWrt 旁路由 + 主路由 -->
+  <rect x="278" y="84" width="210" height="106" rx="10" fill="#183B35"/>
+  <text x="383" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">OpenWrt 旁路由网关</text>
+  <text x="383" y="138" text-anchor="middle" font-size="12" fill="#E4E9E3" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">运行 Mihomo / sing-box 内核</text>
+  <text x="383" y="158" text-anchor="middle" font-size="11" fill="#F2B799" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">仅对放行白名单执行 Rule 分流</text>
+  <text x="383" y="176" text-anchor="middle" font-size="11" fill="#E4E9E3" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">独立断电不影响全屋 Wi-Fi</text>
+
+  <rect x="278" y="212" width="210" height="104" rx="10" fill="#FFFFFF" stroke="#183B35" stroke-width="2"/>
+  <text x="383" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">主路由器 / 光猫 (192.168.1.1)</text>
+  <text x="383" y="264" text-anchor="middle" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">稳健承担 PPPoE 拨号与 Wi-Fi</text>
+  <text x="383" y="284" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">常规国内流量与旁路包汇总出网</text>
+
+  <!-- 右侧互联网出口 -->
+  <rect x="548" y="128" width="184" height="148" rx="10" fill="#FFFFFF" stroke="#CFD7CE"/>
+  <text x="640" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">宽带出口与上游节点</text>
+  <rect x="564" y="176" width="152" height="36" rx="6" fill="#F0F3EE"/>
+  <text x="640" y="199" text-anchor="middle" font-size="11" font-weight="600" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">加密代理流 → 机场节点</text>
+  <rect x="564" y="222" width="152" height="36" rx="6" fill="#FDF8F5"/>
+  <text x="640" y="245" text-anchor="middle" font-size="11" font-weight="600" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">普通直连流 → 境内宽带</text>
+
+  <!-- 连线 -->
+  <line x1="216" y1="137" x2="274" y2="137" stroke="#183B35" stroke-width="2" marker-end="url(#ow-p)"/>
+  <line x1="216" y1="264" x2="274" y2="264" stroke="#6B7C73" stroke-width="2" marker-end="url(#ow-p)"/>
+  <line x1="383" y1="190" x2="383" y2="208" stroke="#183B35" stroke-width="2" marker-end="url(#ow-p)"/>
+  <line x1="488" y1="252" x2="544" y2="208" stroke="#183B35" stroke-width="2" marker-end="url(#ow-p)"/>
+
+  <text x="380" y="345" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">提醒：注意核对服务商对多线程/网关共享并发限制；固件内核请仅从开源官方仓库校验获取</text>
+</svg>

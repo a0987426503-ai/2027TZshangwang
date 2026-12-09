@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-labelledby="ssh-git-title">
+  <title id="ssh-git-title">跨境办公桌面浏览器与终端 Git SSH 代理分流流程图</title>
+  <defs>
+    <marker id="sg-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#183B35"/>
+    </marker>
+    <marker id="sg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#C56A3D"/>
+    </marker>
+  </defs>
+  <rect width="760" height="360" rx="12" fill="#F7F8F5" stroke="#E4E9E3"/>
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">为什么浏览器通了但 Git / SSH 依然超时？命令行代理分流流向图</text>
+  <text x="28" y="55" font-size="12" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">区分系统代理 (Chrome)、CLI 显式参数 (ProxyCommand / http.proxy) 与 TUN 虚拟网卡模式</text>
+
+  <!-- 左：桌面应用 -->
+  <rect x="28" y="80" width="175" height="68" rx="8" fill="#FFFFFF" stroke="#CFD7CE"/>
+  <text x="115" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">Chrome / Edge 浏览器</text>
+  <text x="115" y="128" text-anchor="middle" font-size="11" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">默认读取系统代理 127.0.0.1:7890</text>
+
+  <!-- 左下：终端 Git/SSH -->
+  <rect x="28" y="168" width="175" height="146" rx="8" fill="#FFFFFF" stroke="#C56A3D" stroke-width="2"/>
+  <text x="115" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">Git / SSH / npm 终端</text>
+  <text x="115" y="216" text-anchor="middle" font-size="11" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">默认无视系统代理直出公网</text>
+  <rect x="40" y="232" width="151" height="32" rx="5" fill="#F0F3EE"/>
+  <text x="115" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">方案 A：配 ProxyCommand / ENV</text>
+  <rect x="40" y="270" width="151" height="32" rx="5" fill="#F0F3EE"/>
+  <text x="115" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">方案 B：开启 TUN 虚拟网卡</text>
+
+  <!-- 中：规则分流引擎 -->
+  <rect x="266" y="106" width="210" height="186" rx="10" fill="#FFFFFF" stroke="#183B35" stroke-width="2"/>
+  <rect x="266" y="106" width="210" height="30" rx="10" fill="#183B35"/>
+  <text x="371" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">本地规则分流内核 (Rule)</text>
+  <text x="371" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">匹配规则优先级（自上而下）</text>
+  <rect x="282" y="176" width="178" height="44" rx="6" fill="#F0F3EE"/>
+  <text x="371" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">1. 私网网段 10.x / 192.168.x</text>
+  <text x="371" y="212" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">或公司内部 GitLab → DIRECT</text>
+  <rect x="282" y="232" width="178" height="44" rx="6" fill="#FDF8F5" stroke="#C56A3D"/>
+  <text x="371" y="251" text-anchor="middle" font-size="11" font-weight="700" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">2. github.com / 海外开发库</text>
+  <text x="371" y="268" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">经 SOCKS5/HTTP/443 → 代理节点</text>
+
+  <!-- 右：分叉出口 -->
+  <rect x="542" y="106" width="190" height="80" rx="10" fill="#FFFFFF" stroke="#CFD7CE"/>
+  <text x="637" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">DIRECT 局域网/境内直连</text>
+  <text x="637" y="160" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">公司内网 CI、npm/pip 镜像直通</text>
+
+  <rect x="542" y="212" width="190" height="80" rx="10" fill="#183B35"/>
+  <text x="637" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">海外节点加密转发</text>
+  <text x="637" y="266" text-anchor="middle" font-size="11" fill="#F2B799" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">配合 ServerAliveInterval 30 保活</text>
+
+  <line x1="203" y1="114" x2="262" y2="152" stroke="#183B35" stroke-width="2" marker-end="url(#sg-p)"/>
+  <line x1="203" y1="248" x2="262" y2="232" stroke="#183B35" stroke-width="2" marker-end="url(#sg-p)"/>
+  <line x1="203" y1="286" x2="262" y2="256" stroke="#C56A3D" stroke-width="2" marker-end="url(#sg-a)"/>
+  <line x1="476" y1="196" x2="538" y2="146" stroke="#183B35" stroke-width="2" marker-end="url(#sg-p)"/>
+  <line x1="476" y1="254" x2="538" y2="254" stroke="#183B35" stroke-width="2" marker-end="url(#sg-p)"/>
+
+  <text x="380" y="342" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">工程提醒：开启 TUN 时请先移除 .gitconfig 内写死的旧端口配置，避免双层代理握手冲突</text>
+</svg>

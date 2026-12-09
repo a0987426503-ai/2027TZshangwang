@@ -4,6 +4,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { affMapping, getPlansForBrand } from '../../lib/data-store';
+import { getReviewByBrandId } from '../../lib/articles';
 import { resolveRankedBrands } from '../../lib/ranking';
 import type { MigratedBrand, MigratedPlan } from '../../lib/data-store';
 
@@ -14,6 +15,7 @@ export function getStaticPaths() {
   return rankedBrands.map((brand, index) => {
     const aff = affByBrandId.get(brand.id);
     const plans = getPlansForBrand(brand.id);
+    const review = getReviewByBrandId(brand.id);
     return {
       params: { brandId: brand.id },
       props: {
@@ -22,6 +24,7 @@ export function getStaticPaths() {
         plans,
         affiliateUrl: aff?.affiliateUrl ?? brand.affiliateUrl,
         discountCode: aff ? aff.discountCode : brand.discountCode,
+        reviewSlug: review?.article.slug ?? null,
       },
     };
   });
@@ -33,9 +36,10 @@ interface Props {
   plans: MigratedPlan[];
   affiliateUrl: string;
   discountCode: string | null;
+  reviewSlug: string | null;
 }
 
-const { brand, rankPosition, plans, affiliateUrl, discountCode } = Astro.props;
+const { brand, rankPosition, plans, affiliateUrl, discountCode, reviewSlug } = Astro.props;
 
 const periodLabels: Record<string, string> = {
   month: '月付套餐',
@@ -61,8 +65,13 @@ const planGroups = [
   { key: 'one_time', title: '一次性不限时套餐', items: oneTimePlans },
 ].filter((g) => g.items.length > 0);
 
-const pageTitle = `${brand.name}档案与套餐详情 - 协议、价格与最新优惠码 | 2027梯子上网`;
-const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料、${plans.length > 0 ? `${plans.length} 个` : ''}真实套餐价格与周期、最新优惠码与官方推广入口，以及待验证测评状态说明。`;
+const pageTitle = `${brand.name}评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网`;
+const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料、${plans.length > 0 ? `${plans.length} 款真实套餐价格与计费周期` : '官方实时方案状态（暂无固定套餐报价）'}、最新优惠码与推广入口，以及待验证测评状态说明。`;
+const breadcrumbItems = [
+  { label: '首页', href: '/' },
+  { label: '机场排行榜', href: '/ranking/' },
+  { label: brand.name },
+];
 ---
 
 <BaseLayout
@@ -70,24 +79,33 @@ const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料�
   description={pageDescription}
   canonicalPath={`/brands/${brand.id}/`}
   ogType="article"
+  ogImageAlt={`${brand.name}评测档案与套餐详情 - 2027梯子上网`}
+  breadcrumbs={breadcrumbItems}
+  pageAbout={{ '@type': 'Brand', name: brand.name, description: brand.highlight_summary }}
 >
   <SiteHeader />
-  <Breadcrumbs
-    items={[
-      { label: '首页', href: '/' },
-      { label: '机场排行榜', href: '/ranking/' },
-      { label: brand.name },
-    ]}
-  />
+  <Breadcrumbs items={breadcrumbItems} />
 
   <main id="main-content" class="gt-section">
     <div class="gt-container">
       <!-- 顶部品牌档案头 -->
-      <section class="gt-card">
+      <section
+        class:list={[
+          'gt-card',
+          rankPosition <= 3 && 'border-l-4 border-l-[var(--gt-primary)]',
+          (rankPosition === 7 || rankPosition === 8) && 'border-l-4 border-l-[var(--gt-accent)]',
+        ]}
+      >
         <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class:list={['gt-rank', rankPosition <= 3 && 'gt-rank-top']}>
+              <span
+                class:list={[
+                  'gt-rank',
+                  rankPosition <= 3 && 'gt-rank-top',
+                  (rankPosition === 7 || rankPosition === 8) && 'gt-rank-featured',
+                ]}
+              >
                 #{rankPosition}
               </span>
               <span class="gt-badge gt-badge-neutral">档案 ID：{brand.id}</span>
@@ -98,6 +116,27 @@ const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料�
             <p class="mt-3 text-base leading-relaxed text-[var(--gt-text)]">
               {brand.highlight_summary}
             </p>
+
+            <div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div class="gt-stat-box">
+                <div class="text-[11px] text-[var(--gt-text-muted)]">站点榜位</div>
+                <div class="mt-0.5 font-mono text-sm font-bold text-[var(--gt-heading)]">第 {rankPosition} 名</div>
+              </div>
+              <div class="gt-stat-box">
+                <div class="text-[11px] text-[var(--gt-text-muted)]">关联套餐</div>
+                <div class="mt-0.5 font-mono text-sm font-bold text-[var(--gt-heading)]">
+                  {plans.length > 0 ? `${plans.length} 款` : '待验证'}
+                </div>
+              </div>
+              <div class="gt-stat-box">
+                <div class="text-[11px] text-[var(--gt-text-muted)]">线路类别</div>
+                <div class="mt-0.5 truncate text-xs font-semibold text-[var(--gt-heading)]">{brand.line_type_raw}</div>
+              </div>
+              <div class="gt-stat-box">
+                <div class="text-[11px] text-[var(--gt-text-muted)]">核验状态</div>
+                <div class="mt-0.5 text-xs font-semibold text-[var(--gt-accent)]">客观字段已录 · 跑分待验证</div>
+              </div>
+            </div>
           </div>
 
           <aside class="w-full shrink-0 rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)] p-4 lg:w-[340px]">
@@ -109,7 +148,7 @@ const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料�
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[var(--gt-text-muted)]">最新优惠码</span>
                 {discountCode ? (
-                  <code class="rounded border border-[var(--gt-border)] bg-white px-2.5 py-0.5 font-mono text-sm font-bold text-[var(--gt-accent)]">
+                  <code class="gt-promo-code">
                     {discountCode}
                   </code>
                 ) : (
@@ -128,13 +167,21 @@ const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料�
               <a
                 href={`/go/${brand.id}/`}
                 target="_blank"
-                rel="nofollow sponsored noopener"
+                rel="nofollow sponsored noopener noreferrer"
                 class="gt-btn gt-btn-accent min-h-[44px] w-full"
               >
                 前往 {brand.name} 官方推广入口
               </a>
+              {reviewSlug && (
+                <a href={`/reviews/${reviewSlug}/`} class="gt-btn gt-btn-primary min-h-[44px] w-full">
+                  阅读 {brand.name} 深度评测文章
+                </a>
+              )}
               <a href="/ranking/" class="gt-btn gt-btn-secondary min-h-[44px] w-full">
                 返回机场排行榜
+              </a>
+              <a href={`/search/?q=${encodeURIComponent(brand.name)}`} class="gt-btn gt-btn-ghost min-h-[44px] w-full border border-[var(--gt-border)] text-xs">
+                搜索「{brand.name}」全部相关内容
               </a>
             </div>
           </aside>
@@ -143,7 +190,7 @@ const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料�
         <div class="gt-callout gt-callout-accent mt-6">
           <div class="gt-callout-title">推广关系披露</div>
           <p class="text-xs leading-relaxed text-[var(--gt-text-muted)] sm:text-sm">
-            本页面包含 {brand.name} 的官方合作推广链接（已标注 <code>rel="nofollow sponsored noopener"</code>）。访客通过推广链接进入服务商官网并完成符合推广规则的有效购买且经确认后，本站方可能获得推广佣金；单纯点击链接不会产生任何佣金或订单。详阅<a href="/disclosure/" class="gt-link">商业推广披露</a>。
+            本页面包含 {brand.name} 的官方合作推广链接（已标注 <code>rel="nofollow sponsored noopener noreferrer"</code>）。访客通过推广链接进入服务商官网并完成符合推广规则的有效购买且经确认后，本站方可能获得推广佣金；单纯点击链接不会产生任何佣金或订单。详阅<a href="/disclosure/" class="gt-link">商业推广披露</a>。
           </p>
         </div>
       </section>
@@ -213,6 +260,18 @@ const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料�
               <dt class="text-[var(--gt-text-muted)]">AI 服务兼容（aiCompatibility）</dt>
               <dd><span class="gt-badge gt-badge-neutral">{brand.aiCompatibility}</span></dd>
             </div>
+            <div class="flex items-center justify-between gap-2 py-2.5">
+              <dt class="text-[var(--gt-text-muted)]">深度评测文章</dt>
+              <dd>
+                {reviewSlug ? (
+                  <a href={`/reviews/${reviewSlug}/`} class="gt-link font-medium">
+                    阅读 {brand.name} 评测指南
+                  </a>
+                ) : (
+                  <span class="gt-badge gt-badge-neutral">待后续阶段撰写</span>
+                )}
+              </dd>
+            </div>
           </dl>
         </div>
       </section>
@@ -277,13 +336,21 @@ const pageDescription = `${brand.name}（档案 ID：${brand.id}）基本资料�
         )}
 
         <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--gt-border)] pt-5">
-          <a href="/ranking/" class="gt-btn gt-btn-secondary min-h-[44px]">
-            返回 20 家机场排行榜
-          </a>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="/ranking/" class="gt-btn gt-btn-secondary min-h-[44px]">
+              返回 20 家机场排行榜
+            </a>
+            <a href="/compare/" class="gt-btn gt-btn-ghost min-h-[44px]">
+              前往套餐横向对比
+            </a>
+            <a href="/knowledge/how-to-choose-plans/" class="gt-btn gt-btn-ghost min-h-[44px]">
+              套餐选型与分流知识
+            </a>
+          </div>
           <a
             href={`/go/${brand.id}/`}
             target="_blank"
-            rel="nofollow sponsored noopener"
+            rel="nofollow sponsored noopener noreferrer"
             class="gt-btn gt-btn-accent min-h-[44px]"
           >
             前往 {brand.name} 官网

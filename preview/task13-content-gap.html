@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TASK 13-3：全站内容缺口分析与优先级矩阵 - 2027梯子上网</title>
+<style>
+  :root { --bg:#F7F8F5; --surface:#FFFFFF; --subtle:#F0F3EE; --primary:#183B35; --accent:#C56A3D; --text:#25312C; --heading:#16231E; --muted:#6B7C73; --border:#E4E9E3; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 20px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1,h2,h3 { color:var(--heading); margin-top:0; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:14px; }
+  .stat { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+  .stat span { font-size:12px; color:var(--muted); display:block; }
+  .stat b { font-size:20px; color:var(--primary); }
+  .nav-pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .nav-pills a { text-decoration:none; font-size:12px; font-weight:600; padding:6px 12px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--primary); }
+  .nav-pills a:hover { background:var(--subtle); }
+  .tbl-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; background:var(--surface); }
+  th, td { border-bottom:1px solid var(--border); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--subtle); color:var(--heading); font-weight:700; white-space:nowrap; }
+  tr:nth-child(even) td { background:rgba(240,243,238,0.35); }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:12px; background:var(--subtle); padding:2px 5px; border-radius:4px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
+  .b-ok { background:rgba(24,59,53,0.1); color:var(--primary); }
+  .b-warn { background:rgba(197,106,61,0.13); color:#9E4E27; }
+  .b-muted { background:#EEF2EC; color:#4F5E56; }
+  .notice { border-left:4px solid var(--accent); background:#FDF8F5; padding:12px 16px; border-radius:6px; font-size:13px; margin:14px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav-pills">
+    <a href="./task13-final-report.html">综合总报告</a>
+    <a href="./task13-keyword-map.html">四大关键词总库</a>
+    <a href="./task13-keyword-mapping.html">56页URL映射与防蚕食</a>
+    <a href="./task13-content-gap.html">内容缺口分析</a>
+    <a href="./task13-content-calendar.html">30天运营日历</a>
+    <a href="./task13-seo-audit.html">全站SEO真实审计</a>
+  </nav>
+  <div class="card">
+    <h1>TASK 13-3：全站内容缺口分析与优先级矩阵</h1>
+    <p style="color:var(--muted);margin:6px 0 0;">对照现有 56 个静态页面与 6 篇知识指南，筛选真正有检索需求与业务关联的高价值缺口，拒绝低质量水文 ｜ 生成日期：2026-12-09 ｜ 站点：<code>https://2027tizishangwang.blog</code></p>
+  </div>
+  
+    <div class="card">
+      <h2>内容缺口优先级排序清单（共 10 项）</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>编号</th><th>优先级 / 价值</th><th>缺口主题与建议 URL</th><th>分类 / 意图</th><th>目标核心词</th><th>关联现有站内页面</th><th>立项依据与内容方向</th></tr></thead>
+          <tbody>
+            <tr>
+                  <td><code>gap-01</code></td>
+                  <td><span class="badge b-warn">P0 · 高价值</span></td>
+                  <td><strong>VLESS Reality 与 Hysteria2 传输协议深度解析与弱网对比</strong><div><code>/knowledge/vless-reality-and-hysteria2/</code></div></td>
+                  <td>信息型关键词 / 信息学习</td>
+                  <td style="font-size:12px;">VLESS Reality 协议原理<br/>Hysteria2 和 VLESS 区别<br/>QUIC 代理抗丢包特征</td>
+                  <td style="font-size:12px;"><code>/knowledge/proxy-protocols-vless-trojan/</code> <code>/reviews/huanqiuti/</code> <code>/reviews/dalaoyun/</code></td>
+                  <td style="font-size:12px;">当前知识库仅覆盖基础 VLESS 与 Trojan，补充新一代无证书伪装（Reality）与基于 QUIC 的 Hysteria2，可直接覆盖大量中高频协议长尾词。</td>
+                </tr><tr>
+                  <td><code>gap-02</code></td>
+                  <td><span class="badge b-warn">P0 · 高价值</span></td>
+                  <td><strong>96–109 元年付轻量包 vs 10–25 元月付入门梯度横向选型指南</strong><div><code>/topics/annual-and-monthly-tiers/</code></div></td>
+                  <td>商业调查关键词 / 商业调查</td>
+                  <td style="font-size:12px;">96元年付机场对比<br/>15元月付入门机场推荐<br/>轻度与主力月付成本对比</td>
+                  <td style="font-size:12px;"><code>/compare/</code> <code>/ranking/</code> <code>/knowledge/how-to-choose-plans/</code> <code>/reviews/dalaoyun/</code> <code>/reviews/yunjixiexian/</code></td>
+                  <td style="font-size:12px;">站内 57 条真实套餐中有多款集中于 15–25 元月付和 89–109 元年付带（如大佬云、云界线、神行加速、闪电鼠、梯子云等），高商业转化潜力未设专题归总。</td>
+                </tr><tr>
+                  <td><code>gap-03</code></td>
+                  <td><span class="badge b-warn">P0 · 高价值</span></td>
+                  <td><strong>ChatGPT 与海外 AI 工具稳定访问：出口 IP 隔离与会话防风控实务</strong><div><code>/scenarios/ai-access-and-ip-isolation/</code></div></td>
+                  <td>商业调查关键词 / 商业调查</td>
+                  <td style="font-size:12px;">ChatGPT用什么节点不易被封<br/>海外AI分流规则怎么配<br/>会话频繁掉线排查</td>
+                  <td style="font-size:12px;"><code>/knowledge/network-privacy-security/</code> <code>/knowledge/client-routing-dns-setup/</code> <code>/ranking/</code></td>
+                  <td style="font-size:12px;">对应首页“场景专题 02（AI 工具与海外文献检索）”，目前仅为占位框，补充实操专题可承接极高活跃度的 AI 访问长尾需求。</td>
+                </tr><tr>
+                  <td><code>gap-04</code></td>
+                  <td><span class="badge b-warn">P0 · 高价值</span></td>
+                  <td><strong>跨境研发与远程办公分流实战：Git、SSH 与命令行终端代理配置</strong><div><code>/scenarios/remote-work-proxy/</code></div></td>
+                  <td>长尾关键词 / 信息学习</td>
+                  <td style="font-size:12px;">终端Git和npm走代理怎么配<br/>跨境SSH长连接防断开配置<br/>开发者分流规则</td>
+                  <td style="font-size:12px;"><code>/knowledge/client-routing-dns-setup/</code> <code>/knowledge/dns-leak-and-terminal-proxy/</code> <code>/compare/</code></td>
+                  <td style="font-size:12px;">对应首页“场景专题 01”，开发者与跨境团队为高留存专业受众，能够建立强技术权威度。</td>
+                </tr><tr>
+                  <td><code>gap-05</code></td>
+                  <td><span class="badge b-warn">P0 · 高价值</span></td>
+                  <td><strong>一次性不限时流量包选购专题：全站 6 款真实买断方案横向剖析</strong><div><code>/topics/one-time-quota-plans/</code></div></td>
+                  <td>商业调查关键词 / 商业调查</td>
+                  <td style="font-size:12px;">一次性不限时机场对比<br/>备用不限时流量包划算吗<br/>不限时机场有哪些</td>
+                  <td style="font-size:12px;"><code>/compare/</code> <code>/reviews/yinxingren/</code> <code>/reviews/feiv/</code> <code>/reviews/lingdongyun/</code> <code>/reviews/tiziyun/</code></td>
+                  <td style="font-size:12px;">直接盘活站内隐形人、飞V、灵动云、梯子云、暮光加速、浪网共 6 条真实 one_time 数据及闪跃官网弹性对照。</td>
+                </tr><tr>
+                  <td><code>gap-06</code></td>
+                  <td><span class="badge b-muted">P1 · 高价值</span></td>
+                  <td><strong>IEPL、IPLC 与 BGP 多线中转架构差异：工程原理与成本边界</strong><div><code>/topics/iepl-iplc-bgp-comparison/</code></div></td>
+                  <td>信息型关键词 / 商业调查</td>
+                  <td style="font-size:12px;">IEPL专线和IPLC区别<br/>BGP多线入口是什么意思<br/>专线机场为什么更贵</td>
+                  <td style="font-size:12px;"><code>/ranking/</code> <code>/reviews/kexin/</code> <code>/reviews/sujie/</code> <code>/reviews/kuaili/</code> <code>/reviews/feiv/</code></td>
+                  <td style="font-size:12px;">20 家品牌档案广泛出现 IEPL、IPLC、BGP 等线路术语，目前散落在单篇评测中，需要一篇权威总纲完成内链汇流。</td>
+                </tr><tr>
+                  <td><code>gap-07</code></td>
+                  <td><span class="badge b-muted">P1 · 高价值</span></td>
+                  <td><strong>代理终端进阶排障：DNS 泄漏自测、Windows 残余代理断网修复与终端环境变量</strong><div><code>/knowledge/dns-leak-and-terminal-proxy/</code></div></td>
+                  <td>长尾关键词 / 信息学习</td>
+                  <td style="font-size:12px;">怎么检测DNS是否泄漏<br/>Windows关掉代理后断网怎么修<br/>PowerShell设置临时代理</td>
+                  <td style="font-size:12px;"><code>/knowledge/connection-troubleshooting/</code> <code>/knowledge/client-routing-dns-setup/</code></td>
+                  <td style="font-size:12px;">补充基础排查清单未涵盖的操作系统网络栈疑难，解决极高频搜长尾报错。</td>
+                </tr><tr>
+                  <td><code>gap-08</code></td>
+                  <td><span class="badge b-muted">P1 · 中价值</span></td>
+                  <td><strong>多端协同与软路由（OpenWrt）规则集中同步方案</strong><div><code>/scenarios/multi-device-router-sync/</code></div></td>
+                  <td>信息型关键词 / 信息学习</td>
+                  <td style="font-size:12px;">软路由OpenWrt分流怎么设<br/>手机电脑如何共用同一套规则<br/>家庭网关透明代理</td>
+                  <td style="font-size:12px;"><code>/knowledge/client-routing-dns-setup/</code> <code>/knowledge/traffic-multiplier-and-billing/</code></td>
+                  <td style="font-size:12px;">落地首页“场景专题 03（多端协同与软路由分流）”，提升进阶技术内容完整度。</td>
+                </tr><tr>
+                  <td><code>gap-09</code></td>
+                  <td><span class="badge b-muted">P1 · 中价值</span></td>
+                  <td><strong>机场节点倍率、多设备并发口径与真实月耗流量估算公式</strong><div><code>/knowledge/traffic-multiplier-and-billing/</code></div></td>
+                  <td>长尾关键词 / 信息学习</td>
+                  <td style="font-size:12px;">机场节点倍率是什么意思<br/>多台设备同时用怎么算并发<br/>60GB和150GB怎么估算够不够用</td>
+                  <td style="font-size:12px;"><code>/knowledge/how-to-choose-plans/</code> <code>/compare/</code></td>
+                  <td style="font-size:12px;">解决用户选购套餐前对倍率计费和设备上限的常见疑惑，直接导流至套餐筛选。</td>
+                </tr><tr>
+                  <td><code>gap-10</code></td>
+                  <td><span class="badge b-muted">P2 · 中价值</span></td>
+                  <td><strong>开源客户端内核演进（Mihomo 等）、订阅链接安全备份与停服避坑清单</strong><div><code>/knowledge/client-cores-and-subscription-safety/</code></div></td>
+                  <td>信息型关键词 / 信息学习</td>
+                  <td style="font-size:12px;">Mihomo内核安全吗<br/>公开在线订阅转换有风险吗<br/>机场防跑路自检清单</td>
+                  <td style="font-size:12px;"><code>/knowledge/network-privacy-security/</code> <code>/knowledge/airport-basics-guide/</code> <code>/disclosure/</code></td>
+                  <td style="font-size:12px;">强化全站独立技术中立立场与用户安全教育，增强长尾信任背书。</td>
+                </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+</div>
+</body>
+</html>

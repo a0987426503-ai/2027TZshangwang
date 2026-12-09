@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TASK 12 全站视觉品质与用户体验综合升级验收报告 - 2027梯子上网</title>
+<style>
+  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #F7F8F5; color: #25312C; margin: 0; padding: 32px 20px; line-height: 1.65; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1, h2 { color: #16231E; }
+  .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .stat { background: #F0F3EE; border-radius: 8px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 20px; color: #183B35; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid #E4E9E3; padding: 8px 10px; text-align: left; }
+  th { background: #F0F3EE; }
+  .ok { color: #183B35; font-weight: 700; }
+  img { max-width: 100%; border: 1px solid #E4E9E3; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>TASK 12 全站视觉品质与用户体验综合升级验收报告</h1>
+    <p>生成时间：2026-12-09T13:58:55.830Z · 环境：本地 <code>wrangler pages dev ./dist</code> + 无头 Chrome（390px / 430px / 768px / 1440px）</p>
+    <div class="grid">
+      <div class="stat">静态页面数<b>56 / 56</b></div>
+      <div class="stat">断链 / 运行异常<b>0 / 0</b></div>
+      <div class="stat">/go/ 302 跳转<b>20 / 20 OK</b></div>
+      <div class="stat">受保护数据校验<b>7 / 7 SHA-256 零变动</b></div>
+      <div class="stat">四端视口矩阵溢出<b>0 项溢出</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. 各栏目功能与视觉一致性核验</h2>
+    <ul>
+      <li>首页指标与卡片：无过时“待接入”文案 = <span class="ok">true</span>，展示品牌卡片数 = <span class="ok">20</span></li>
+      <li>排行榜升级：无过时“待后续阶段上线” = <span class="ok">true</span>，套餐抽屉展开 = <span class="ok">true</span>，含评测链接 = <span class="ok">true</span></li>
+      <li>套餐横向对比：默认条数 = 9，全量模式 = 58 条（20家+57套餐全覆盖），月付筛选 = 34 条</li>
+      <li>评测中心快捷分类联动：Trojan 筛选 = <code>3 / 20 篇</code>（pressed=true），重置 = <code>20 / 20 篇</code></li>
+      <li>文章阅读体验增强：目录激活高亮 = 1 项，进度条 = 17.8%，返回顶部显隐 = true</li>
+      <li>移动端汉堡菜单（390px）：点击展开 = true，Escape 收起 = true</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2. 受保护核心数据 SHA-256 零改动核验</h2>
+    <table>
+      <thead><tr><th>数据文件</th><th>基线一致</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        <tr><td><code>src/data/brands/brands.json</code></td><td class="ok">PASS</td><td><code>c08499aebac954a7ccd0737ffc501abe59d74e4be3e5bdf70eca1afc4a4ecce4</code></td></tr><tr><td><code>src/data/plans/plans.json</code></td><td class="ok">PASS</td><td><code>dfb6bc30f9bdeba5652319cee75f83f11a1a17287180ab89f4a44c2def113b80</code></td></tr><tr><td><code>src/data/raw-aff-links.json</code></td><td class="ok">PASS</td><td><code>ec889b8f51d95075d44b7a612da729d10909292bdf76cd8897856ecb8f745f8e</code></td></tr><tr><td><code>src/data/aff-links.json</code></td><td class="ok">PASS</td><td><code>e8874ed7b520bcb6f99d225478d72b0f0550d11d7f9b16e260fb602a132e107b</code></td></tr><tr><td><code>src/data/ranking/ranking-config.json</code></td><td class="ok">PASS</td><td><code>e487fd9ea1969058d139d9a7b48d3f2061148597a451b1b0b2bc7cacda8e7fc9</code></td></tr><tr><td><code>src/data/articles/reviews.json</code></td><td class="ok">PASS</td><td><code>3ff5528624c138118c4c42e8dc4c4c822e4e87fcf3871d9c4128aa850cd4fd12</code></td></tr><tr><td><code>src/data/articles/knowledge.json</code></td><td class="ok">PASS</td><td><code>6242a5440f9941b557e4aaddf0c8cfba5274c38d471d9a58381ceb09b884e355</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. 32 项多端视口横向溢出矩阵（1440px / 768px / 430px / 390px）</h2>
+    <table>
+      <thead><tr><th>视口</th><th>页面路由</th><th>横向溢出</th></tr></thead>
+      <tbody>
+        <tr><td>desktop_1440</td><td><code>/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>desktop_1440</td><td><code>/ranking/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>desktop_1440</td><td><code>/brands/huanqiuti/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>desktop_1440</td><td><code>/compare/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>desktop_1440</td><td><code>/reviews/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>desktop_1440</td><td><code>/reviews/huanqiuti/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>desktop_1440</td><td><code>/knowledge/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>desktop_1440</td><td><code>/knowledge/airport-basics-guide/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>tablet_768</td><td><code>/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>tablet_768</td><td><code>/ranking/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>tablet_768</td><td><code>/brands/huanqiuti/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>tablet_768</td><td><code>/compare/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>tablet_768</td><td><code>/reviews/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>tablet_768</td><td><code>/reviews/huanqiuti/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>tablet_768</td><td><code>/knowledge/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>tablet_768</td><td><code>/knowledge/airport-basics-guide/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_430</td><td><code>/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_430</td><td><code>/ranking/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_430</td><td><code>/brands/huanqiuti/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_430</td><td><code>/compare/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_430</td><td><code>/reviews/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_430</td><td><code>/reviews/huanqiuti/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_430</td><td><code>/knowledge/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_430</td><td><code>/knowledge/airport-basics-guide/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_390</td><td><code>/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_390</td><td><code>/ranking/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_390</td><td><code>/brands/huanqiuti/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_390</td><td><code>/compare/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_390</td><td><code>/reviews/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_390</td><td><code>/reviews/huanqiuti/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_390</td><td><code>/knowledge/</code></td><td class="ok">PASS (0 overflow)</td></tr><tr><td>mobile_390</td><td><code>/knowledge/airport-basics-guide/</code></td><td class="ok">PASS (0 overflow)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>4. 本地渲染截图</h2>
+    <p>桌面端首页（1440px）：</p>
+    <img src="./task12-desktop.png" alt="TASK 12 桌面端首页验收截图" />
+    <p style="margin-top:20px;">手机端首页（390px）：</p>
+    <img src="./task12-mobile.png" alt="TASK 12 手机端首页验收截图" style="max-width:420px;" />
+  </div>
+</div>
+</body>
+</html>

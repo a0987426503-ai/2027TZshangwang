@@ -1,0 +1,1304 @@
+[
+  {
+    "id": "knowledge-vless-reality-2027",
+    "slug": "vless-reality-protocol-guide",
+    "hub": "knowledge",
+    "title": "VLESS Reality 协议原理与完整知识指南：无域名 TLS 伪装与客户端核验",
+    "seoTitle": "VLESS Reality 协议原理与完整知识指南 - 无域名TLS握手与客户端兼容",
+    "seoDescription": "深入拆解 VLESS Reality 传输协议的核心原理：无需自购域名与证书如何实现真实 TLS 指纹伪装、与传统 WebSocket/gRPC 差异、客户端内核要求及客观边界说明。",
+    "summary": "梳理 VLESS 配合 Reality 传输层的工作原理：解释为何该机制能够省去服务端自有域名与 SSL 证书签发流程、借用真实目标站点的 TLS 握手响应规避主动探测特征，并给出客户端兼容边界与配置检查要点。",
+    "category": "代理协议知识",
+    "tags": [
+      "VLESS",
+      "Reality",
+      "TLS伪装",
+      "uTLS",
+      "传输协议"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "proxy-protocols-vless-trojan",
+      "hysteria2-protocol-guide",
+      "client-routing-dns-setup"
+    ],
+    "relatedBrandIds": [
+      "huanqiuti",
+      "dalaoyun",
+      "yunjixiexian"
+    ],
+    "riskNotice": "协议仅代表传输层握手与封包机制，实际连通稳定度取决于入境路由、落地机负载与本地运营商 QoS。在未开展独立长期采样前，不根据协议名称承诺具体带宽或延迟表现。",
+    "sections": [
+      {
+        "id": "why-reality-emerged",
+        "heading": "一、传统 TLS 代理的运维痛点与 Reality 设计初衷",
+        "paragraphs": [
+          "在传统 VLESS + TLS 或 Trojan 架构中，代理节点服务器必须绑定一个真实的域名，并通过 Let's Encrypt 等机构申请和维护 X.509 SSL 证书，同时配置 Nginx 或 Caddy 等前置 Web 服务来应对外部的主动访问探测。",
+          "这种方式在大型商业机场与独立部署中容易暴露两类特征：一是服务端长期使用的私有域名与证书链在公开证书透明度（CT）日志中可被追踪；二是自建回落站点在交互时序和 TLS 指纹细节上往往与主流大站存在细微差异。"
+        ],
+        "bullets": [
+          "免自有域名依赖：服务端无需购买或解析域名，也无需维护定时续期 SSL 证书。",
+          "借用真实外部站点的握手指纹：对未携带合法客户端身份凭证的探测请求，服务端直接将 TLS 握手流量透明转发给指定的真实高信誉目标网站。",
+          "消除 TLS-in-TLS 嵌套：配合 VLESS 的零加密载荷设计与 XTLS Vision 流控，减少外层与内层重复加解密带来的额外特征与算力开销。"
+        ]
+      },
+      {
+        "id": "handshake-mechanism",
+        "heading": "二、VLESS Reality 握手流程与身份校验原理",
+        "paragraphs": [
+          "Reality 本质上并非全新的应用层代理协议，而是对 VLESS 所依赖的 TLS 安全层进行的替换与增强。它借助公私钥非对称密码学机制，在不破坏标准 TLS 1.3 ClientHello/ServerHello 结构的前提下完成隐蔽鉴权。",
+          "客户端在发起握手时，会使用服务端预先分发的公钥（pbk）与短期标识（sid），借助 uTLS 模拟 Chrome、Firefox 或 Safari 等真实浏览器的加密套件与扩展字段分布，并将身份认证令牌嵌入 TLS ClientHello 的 SessionId 或特定扩展字段中。"
+        ],
+        "subsections": [
+          {
+            "heading": "2.1 合法客户端请求如何建立加密隧道",
+            "paragraphs": [
+              "服务端收到 ClientHello 后，用私钥尝试解密并校验其中包含的时间戳、ShortId 与协议版本。校验通过后，服务端利用真实目标站点的部分证书链构造合法响应框架，随后改用临时证书并与客户端切入加密通道传输 VLESS 业务载荷。"
+            ]
+          },
+          {
+            "heading": "2.2 第三方主动探测如何触发透明回落",
+            "paragraphs": [
+              "若发来连接请求的是普通浏览器、扫描爬虫或未携带有效 ShortId 的探测器，服务端不会断开连接或返回错误页面，而是直接充当 TCP 转发层，将该请求的 TLS 握手包原封不动中继给预设的目标站（dest），使外部观察者看到与目标官网完全一致的真实证书与响应延迟特征。"
+            ]
+          }
+        ],
+        "diagram": {
+          "src": "/diagrams/vless-reality-flow.svg",
+          "alt": "VLESS Reality 握手识别与双路径透明回落工作流程图",
+          "caption": "图 1：VLESS Reality 合法客户端校验建连与未授权探测回落真实目标站示意",
+          "width": 760,
+          "height": 370
+        }
+      },
+      {
+        "id": "client-and-config-check",
+        "heading": "三、客户端内核支持现状与参数字段核对",
+        "paragraphs": [
+          "由于 Reality 对 ClientHello 指纹模拟（uTLS）和 XTLS Vision 流控有强依赖，用户从支持 VLESS 的机场导入订阅后，若客户端内核版本过老往往会出现节点无法选中或握手直接失败的问题。"
+        ],
+        "table": {
+          "headers": [
+            "参数字段",
+            "工程含义",
+            "常见核对要点"
+          ],
+          "rows": [
+            [
+              "servername (SNI)",
+              "伪装指向的目标网站域名",
+              "通常选用支持 TLS 1.3 与 H2 的主流公开站点域名"
+            ],
+            [
+              "public-key (pbk)",
+              "服务端 Reality 公钥",
+              "由订阅自动下发，手动填写错误必定握手失败"
+            ],
+            [
+              "short-id (sid)",
+              "客户端十六进制短身份标识",
+              "长度通常 0–16 位十六进制字符，须与服务端匹配"
+            ],
+            [
+              "client-fingerprint",
+              "uTLS 模拟的浏览器指纹",
+              "主流选择 chrome / firefox / safari / randomized"
+            ],
+            [
+              "flow",
+              "流控机制标识",
+              "TCP 承载下常见 xtls-rprx-vision，不可随意删改"
+            ]
+          ]
+        },
+        "codeBlock": {
+          "label": "Mihomo (Clash Meta) 中 VLESS Reality 节点结构参考片段",
+          "code": "- name: example-vless-reality\n  type: vless\n  server: 198.51.100.10\n  port: 443\n  uuid: 00000000-0000-0000-0000-000000000000\n  network: tcp\n  tls: true\n  udp: true\n  flow: xtls-rprx-vision\n  servername: example.com\n  client-fingerprint: chrome\n  reality-opts:\n    public-key: REPLACE_WITH_SERVER_PUBLIC_KEY\n    short-id: 01234567"
+        }
+      },
+      {
+        "id": "reality-boundaries",
+        "heading": "四、与 WebSocket + TLS 方案的选型边界与注意事项",
+        "paragraphs": [
+          "站内 20 家正式机场中有 19 家支持 VLESS 协议栈（另一家极连云专注 Trojan）。对于商业机场而言，若入口采用境内 IEPL 或 IPLC 专线，跨境段位于加密隧道内，节点侧有时会混用常规 VLESS、VLESS+TLS 或 Reality，无需盲目迷信单一参数名称。"
+        ],
+        "callout": {
+          "title": "协议适用范围与时间同步提醒",
+          "text": "Reality 依赖客户端与服务端之间的时间戳校验防重放。请确保 Windows、macOS 或移动端设备系统时间误差控制在 30 秒以内，且不要通过无法识别 reality-opts 字段的陈旧 Clash 原版内核转换订阅。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": "机场节点使用 VLESS Reality 后一定比 Trojan 更快吗？",
+        "answer": "不一定。协议仅决定加密与握手机制；实际下载速度和延迟主要取决于入口服务器（如 IEPL/IPLC 专线或 BGP 中转）、同一时刻的负载拥挤度以及本地运营商网络质量。"
+      },
+      {
+        "question": "为什么导入 VLESS 订阅后在老版本 Clash 客户端中看不到节点？",
+        "answer": "老版停止维护的 Clash 内核并未完整实现 VLESS 与 Reality 字段。请更换为支持 Mihomo 内核或 sing-box 内核的合规客户端后重新更新订阅。"
+      },
+      {
+        "question": "Reality 的 public-key 和 uuid 可以手动修改吗？",
+        "answer": "不可以。这些字段由机场服务端生成并通过订阅接口下发，任意更改单个字符都会导致身份校验被服务端当作探测请求转发回落，表现为节点始终超时。"
+      }
+    ]
+  },
+  {
+    "id": "knowledge-hysteria2-2027",
+    "slug": "hysteria2-protocol-guide",
+    "hub": "knowledge",
+    "title": "Hysteria2 协议特点、工作原理与适用场景：基于 QUIC 的弱网传输机制解析",
+    "seoTitle": "Hysteria2 协议特点、工作原理与适用场景 - QUIC拥塞控制与UDP边界分析",
+    "seoDescription": "客观解读 Hysteria2 协议底层逻辑：基于 HTTP/3 与 QUIC 的 UDP 传输设计、Brutal 拥塞控制特点、与 TCP 类协议差异，以及在运营商品牌和本地 UDP 限速网络中的限制。",
+    "summary": "深入剖析 Hysteria2 如何依托改进后的 QUIC 协议栈处理高丢包与高延迟物理链路，解释伪装 HTTP/3 外观与发包速率控制的原理，同时如实说明本地运营商对 UDP 限速时可能遭遇的瓶颈。",
+    "category": "代理协议知识",
+    "tags": [
+      "Hysteria2",
+      "QUIC",
+      "UDP传输",
+      "拥塞控制",
+      "弱网环境"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "vless-reality-protocol-guide",
+      "proxy-protocols-vless-trojan",
+      "connection-troubleshooting"
+    ],
+    "relatedBrandIds": [
+      "huanqiuti",
+      "feiv",
+      "langwang"
+    ],
+    "riskNotice": "Hysteria2 基于 UDP 传输。若您所处的校园网、企业内网或特定地区宽带对持续高吞吐 UDP 流存在严厉 QoS 限速或断流策略，其实际可用性反而可能低于 VLESS 或 Trojan 等 TCP 类节点。",
+    "sections": [
+      {
+        "id": "quic-foundation",
+        "heading": "一、从 TCP 队头阻塞到基于 QUIC 的 UDP 传输",
+        "paragraphs": [
+          "以 VLESS TCP 和 Trojan 为代表的传统协议运行在 TCP 传输层之上。一旦物理链路出现轻微丢包（例如跨洋公网晚高峰拥塞），标准 TCP 拥塞控制会快速降低发送窗口，加之单条连接内的严格有序交付要求，往往产生明显的网页停顿与视频缓冲现象。",
+          "Hysteria2 彻底放弃了 TCP 承载，建立在 UDP 之上的 QUIC（RFC 9000）传输框架中，并伪装为标准 HTTP/3 服务。当单个数据包在某条独立流上丢失时，其他并发子流仍可继续交付数据，从而降低了队头阻塞的概率。"
+        ],
+        "bullets": [
+          "HTTP/3 语义外衣：对外呈现标准 QUIC 加密握手与 HTTP/3 认证交互。",
+          "极简头开销：Hysteria2 重新梳理了认证与多路复用帧格式，避免早期版本额外状态协商带来的延迟。",
+          "原生支持 UDP 转发：对语音通话、实时联机等 UDP 类业务无需再次做复杂的 TCP 封装。"
+        ],
+        "diagram": {
+          "src": "/diagrams/hysteria2-mechanism.svg",
+          "alt": "Hysteria2 基于 QUIC 的 UDP 独立子流传输与传统 TCP 队头阻塞对照示意图",
+          "caption": "图 2：Hysteria2 借助 QUIC 规避 TCP 队头阻塞机制与运营商 UDP 限速边界",
+          "width": 760,
+          "height": 360
+        }
+      },
+      {
+        "id": "brutal-congestion-control",
+        "heading": "二、Brutal 拥塞控制特征与速率设定边界",
+        "paragraphs": [
+          "除了借助 QUIC 的多路复用之外，Hysteria2 广泛搭配名为 Brutal 的非对称速率控制模式（客户端可选配合协议参数声明上行/下行带宽上限 up/down）。",
+          "与传统 CUBIC 或 BBR 在检测到丢包后大幅回退窗口不同，该机制依据预先设定的目标带宽持续维持发包节奏并快速重传丢失包，试图在存在随机丢包的劣质物理链路上榨取可用带宽。"
+        ],
+        "subsections": [
+          {
+            "heading": "2.1 为什么不建议把 up/down 填成远超真实宽带的数值",
+            "paragraphs": [
+              "部分用户误以为把配置文件中的下行带宽填得越大越快。实际上，超出物理链路极限的无节制发包只会导致路由队列剧烈排队和更严重丢包，进而触发运营商 QoS 惩罚，并快速浪费机场账号流量额度。"
+            ]
+          },
+          {
+            "heading": "2.2 端口跳跃（Port Hopping）的作用机制",
+            "paragraphs": [
+              "部分服务端会开启 UDP 多端口范围并允许客户端按固定时间间隔自动轮换目标端口，以此缓解单一长期五元组 UDP 流在中间网关上触发限速规则的问题。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "protocol-comparison-table",
+        "heading": "三、Hysteria2 与 VLESS / Trojan 的工程特性对照",
+        "paragraphs": [
+          "不同协议栈各有适应的网络土壤。选择机场或调整客户端策略时，建议依据本地宽带对 TCP 与 UDP 的承载差异进行切换测试，切忌盲信单一协议参数。"
+        ],
+        "table": {
+          "headers": [
+            "对比维度",
+            "Hysteria2",
+            "VLESS (Reality/TLS)",
+            "Trojan"
+          ],
+          "rows": [
+            [
+              "底层传输层",
+              "UDP (QUIC / HTTP/3)",
+              "TCP 或 gRPC / WS",
+              "TCP (标准 TLS 1.3)"
+            ],
+            [
+              "弱网随机丢包表现",
+              "架构设计侧重抗丢包与快重传",
+              "受 TCP 窗口回退影响较明显",
+              "受标准 TCP 机制约束"
+            ],
+            [
+              "UDP QoS 敏感度",
+              "极高，受企业/校园 UDP 阻断影响大",
+              "低，走标准 443 TCP 伪装",
+              "低，高度贴合常规 HTTPS 流量"
+            ],
+            [
+              "客户端内核支持",
+              "Mihomo / sing-box / Shadowrocket 新版",
+              "主流现代代理内核广泛支持",
+              "全平台历史与现代客户端通用"
+            ]
+          ]
+        },
+        "codeBlock": {
+          "label": "Mihomo 客户端 Hysteria2 节点标准字段参考",
+          "code": "- name: example-hysteria2\n  type: hysteria2\n  server: hy2.example.com\n  port: 443\n  password: REPLACE_WITH_AUTH_PASSWORD\n  up: \"30 Mbps\"\n  down: \"100 Mbps\"\n  sni: hy2.example.com\n  skip-cert-verify: false"
+        }
+      },
+      {
+        "id": "scenario-recommendation",
+        "heading": "四、Hysteria2 适用人群与机场选用提示",
+        "paragraphs": [
+          "对于国内家庭宽带、移动数据网环境下偶发丢包导致 TCP 大文件下载缓慢的场景，若节点采用直连或特定跨境中转链路，支持 Hysteria2 的方案往往值得实测对比；而若机场采用全天候高稳定专线（如站内多数 IEPL/IPLC 品牌），成熟精简的 VLESS 或 Trojan 节点通常已具备优良客户端兼容性，无需强行追求冷门协议。"
+        ],
+        "callout": {
+          "title": "安全与客观测试提醒",
+          "text": "切勿长期勾选 skip-cert-verify: true 关闭证书校验来连接未知第三方节点，否则可能面临中间人劫持风险。是否开启 Hysteria2 应以个人当前宽带高峰时段实际连通观测为准。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": "在公司或学校 Wi-Fi 下 Hysteria2 节点完全连不上是怎么回事？",
+        "answer": "绝大多数企业内网防火墙与校园网网关会直接阻断或严厉限速非常规大流量 UDP 端口（包括部分 HTTP/3 流量）。遇到此情况请切换回基于 TCP 443 端口的 VLESS 或 Trojan 节点。"
+      },
+      {
+        "question": "Hysteria2 的客户端是否必须升级？",
+        "answer": "是的。早期版本的客户端仅支持 Hysteria v1（使用 obfs 与旧认证逻辑），与 Hysteria2 不互通。务必确保 Mihomo 或 Shadowrocket 已更新至支持 type: hysteria2 的发行版。"
+      },
+      {
+        "question": "本站 20 家收录品牌主要采用什么协议？",
+        "answer": "依据站内真实档案库，20 家正式收录品牌主要使用 IEPL/IPLC 专线结合 VLESS 或 Trojan 协议栈（例如极连云主打 Trojan，灵动云与浪网提供 VLESS/Trojan 双协议支持），兼顾跨客户端兼容性。"
+      }
+    ]
+  },
+  {
+    "id": "topic-architecture-2027",
+    "slug": "iepl-iplc-bgp-comparison",
+    "hub": "topics",
+    "title": "IEPL、IPLC、BGP 网络架构区别与选择：结合 20 家机场参数拆解真实成本边界",
+    "seoTitle": "IEPL、IPLC 与 BGP 网络架构区别及机场选型指南",
+    "seoDescription": "全面解析 IEPL 国际以太网专线、IPLC 国际私网专线与 BGP 多线入口的技术差异、跨境链路特点，并对照 2027梯子上网收录 20 家品牌的真实架构字段提供客观选型参考。",
+    "summary": "从底层传输拓扑出发，厘清 IEPL、IPLC 与 BGP 多线接驳在物理路由与运营成本上的核心差异；同时整理本站 20 家正式品牌的真实架构分布，帮助读者在合理月度预算内识别宣传术语边界。",
+    "category": "网络架构对比",
+    "tags": [
+      "IEPL",
+      "IPLC",
+      "BGP多线",
+      "专线架构",
+      "选型分析"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "annual-and-monthly-tiers",
+      "one-time-quota-plans",
+      "airport-basics-guide"
+    ],
+    "relatedBrandIds": [
+      "huanqiuti",
+      "jilian",
+      "kexin",
+      "feiv",
+      "langwang"
+    ],
+    "riskNotice": "商业宣传中存在“名义专线、实际公网隧道混用”的现象。本站标注的线路类别均源于品牌当前基础档案整理；真实晚高峰丢包与延迟水平标注为“待验证”，请遵循“低月付门槛试用后再续长”的原则验证本地三网匹配度。",
+    "sections": [
+      {
+        "id": "core-definitions",
+        "heading": "一、从工程路径理解 IEPL、IPLC 与 BGP 的不同角色",
+        "paragraphs": [
+          "在查看机场详情时，常见“IEPL”、“IPLC”以及“BGP 多线”等标签，不少读者误以为三者是彼此互斥的技术方案。从网络工程分层来看，BGP 描述的是“境内入口服务器的多运营商接入方式”，而 IPLC 与 IEPL 描述的则是“境内入口与境外落地机房之间的跨境传输管道形式”。"
+        ],
+        "subsections": [
+          {
+            "heading": "1.1 IPLC（国际私网专线）",
+            "paragraphs": [
+              "IPLC 属于运营商提供的点对点国际私有专线电路，一般工作在底层的传输调度层面，国内节点至海外接入点不经由公共国际互联网出口拥堵网关，理论上抗公网路由抖动能力较强，但专线租赁成本高且带宽弹性相对固定。"
+            ]
+          },
+          {
+            "heading": "1.2 IEPL（国际以太网专线）",
+            "paragraphs": [
+              "IEPL 在城域以太网技术上提供了更灵活的二层端到端组网和带宽按需扩容特性。因为具备更高的接口调度灵活性与成本优势，当前主流专线机场广泛采用 IEPL 作为跨境核心传输方案。"
+            ]
+          },
+          {
+            "heading": "1.3 BGP 多线入口接驳",
+            "paragraphs": [
+              "国内用户分布于电信、联通、移动与教育网等不同接入商。如果专线国内端机房仅仅拉了单线电信入口，移动用户在跨网回源时同样可能出现高丢包。因此，将“BGP 多线接入（优化三网入口握手）”与“IEPL/IPLC 跨境”组合部署（如标注为 IEPL/BGP 专线），旨在先解决本地宽带到国内中转入口的最后一公里稳定性。"
+            ]
+          }
+        ],
+        "diagram": {
+          "src": "/diagrams/iepl-iplc-bgp-topology.svg",
+          "alt": "境内 BGP 多线入口、IEPL 与 IPLC 跨境专网段与普通公网直连架构对比图",
+          "caption": "图 3：境内 BGP 入口接入优化与跨境 IEPL/IPLC 私有专线分层架构对照",
+          "width": 760,
+          "height": 365
+        }
+      },
+      {
+        "id": "site-brand-distribution",
+        "heading": "二、本站 20 家收录品牌的线路架构真实分布",
+        "paragraphs": [
+          "根据当前数据库 20 家正式品牌档案字段整理，各类线路架构呈现如下结构分布，读者可在排行榜或对应品牌详情页逐一核对详情："
+        ],
+        "table": {
+          "headers": [
+            "档案标注架构类别",
+            "收录品牌数量",
+            "代表收录品牌（取自正式档案库）",
+            "核心特征摘要"
+          ],
+          "rows": [
+            [
+              "IEPL 专线（含标注纯 IEPL）",
+              "12 家",
+              "环球梯、大佬云、云界线、神行加速、榴莲云、闪电鼠、光速云、隐形人、灵动云、梯子云、速界、光年梯",
+              "主流配置 VLESS，普遍覆盖 15–25 元月付及部分 89–96 元年付档"
+            ],
+            [
+              "IPLC / 双专网专线",
+              "4 家",
+              "极连云（IPLC/IEPL）、可信云（IPLC/IEPL）、边缘节点（IPLC）、快狸（IPLC/专线）",
+              "覆盖 Trojan 及 VLESS 协议，包含 9.9 元月付到弹性轻小流量方案"
+            ],
+            [
+              "IEPL/IPLC + BGP 多线",
+              "3 家",
+              "飞V（IEPL/BGP专线）、暮光加速（IPLC/BGP专线）、浪网（BGP多线/专线出口）",
+              "兼顾大流量月付档（最高 380–800GB）及一次性不限时买断方案"
+            ],
+            [
+              "官网实时弹性专线",
+              "1 家",
+              "闪跃",
+              "VLESS 架构，无结构化固定报价，具体档位以官网实时显示为准"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "cost-and-selection-rules",
+        "heading": "三、预算有限下如何在专线与 BGP 方案间做决策",
+        "paragraphs": [
+          "不同地区的家用宽带在跨网回源时差异巨大。举例来说，南方电信用户或北方联通用户如果接入不支持本地对应运营商优化的单线入口，即便后端拉了高价跨境专线，使用体感依然可能被第一跳路由拖累。"
+        ],
+        "bullets": [
+          "若所在地区存在明显跨网丢包（如移动端/校园网/小运营商宽带）：建议优先关注包含 BGP 多线接入描述或提供多个省市入口切换节点的档案方案。",
+          "若仅用于轻量网页与文字资料检索：9.9 元至 25 元月付的 IEPL/IPLC 轻量挡位即可满足试线验证，无需一味追高超大流量高价档。",
+          "若存在持续高并发或跨区业务需求：利用月付试线至少 7 天，重点观测工作日 20:30–22:30 国内与境外协同连接连续性后再做长期预算安排。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "IEPL 一定比 IPLC 更差或更好吗？",
+        "answer": "不能脱离机房实际带宽配比单论优劣。二者同属端到端私有专线范畴，实际体验高度取决于服务商购买的专线冗余倍率以及同一时段上的用户并发密度，而非两个英文缩写本身。"
+      },
+      {
+        "question": "为什么部分标注纯公网直连的小平台价格极低却不适合主力工作？",
+        "answer": "公网直连缺少私有跨境保障通道，晚高峰极易在国际出口网关处出现 10% 以上随机丢包与端口阻断，往往难以满足需要稳定交互的工作场景。"
+      },
+      {
+        "question": "如何核验某一机场是否符合我所在城市的宽带表现？",
+        "answer": "本站尚未对 20 家品牌的单线落地开展统一探针测试（目前速度与延迟均标注待验证）。建议进入目标品牌详情页购买首月最小月付档，在您常驻网络环境下使用一周再判断是否续费年付。"
+      }
+    ]
+  },
+  {
+    "id": "topic-monthly-vs-annual-2027",
+    "slug": "annual-and-monthly-tiers",
+    "hub": "topics",
+    "title": "机场月付与年付套餐成本对比：基于 57 条真实套餐数据的选型边界与试错控制",
+    "seoTitle": "机场月付与年付套餐成本对比 - 真实价格带与每月重置vs年度总量剖析",
+    "seoDescription": "严格依据 2027梯子上网 57 款真实结构化套餐数据，全面拆解 9.9-25 元月付入门梯队与 89-120 元年付套餐（区分每月重置与年度总量）的成本逻辑、资金锁死风险及选型建议。",
+    "summary": "面对市场上 15 元左右月付与 96 元左右年付方案，不少读者仅凭年付折合月均单价就冲动买单，却忽略了流量重置规则差异与试线风险。本文以站内 57 款真实套餐数据库为基础，建立清晰的成本对比框架。",
+    "category": "套餐成本对比",
+    "tags": [
+      "月付套餐",
+      "年付套餐",
+      "96元年付",
+      "性价比边界",
+      "套餐对比"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "one-time-quota-plans",
+      "how-to-choose-plans",
+      "iepl-iplc-bgp-comparison"
+    ],
+    "relatedBrandIds": [
+      "huanqiuti",
+      "dalaoyun",
+      "yunjixiexian",
+      "jilian",
+      "tiziyun",
+      "lingdongyun"
+    ],
+    "riskNotice": "注意区分“月付/年付”中的流量重置口径：部分低价年付包属于“annual_total（整年总流量）”而非“monthly_reset（每月刷新）”。本站所有数据均引自真实套餐表，绝不跨周期虚构均价对比榜单，购买前请务必再三核对品牌官网实时规则。",
+    "sections": [
+      {
+        "id": "real-plan-distribution",
+        "heading": "一、站内 57 款真实套餐的周期与价格梯度分布",
+        "paragraphs": [
+          "根据当前数据库收录的 57 条结构化套餐（另有闪跃 1 家实行官网实时弹性计费，不列固定报价），全站套餐精确划分为 34 款月付方案、17 款年付方案以及 6 款一次性不限时方案。",
+          "如果按照价格定位和每月配额区分，月付与年付各自形成清晰的梯度矩阵："
+        ],
+        "table": {
+          "headers": [
+            "梯度类别",
+            "真实套餐价格范围",
+            "流量与重置特征",
+            "站内代表品牌与真实档位举例"
+          ],
+          "rows": [
+            [
+              "低门槛月付试线档",
+              "¥9.9 – ¥18 / 月",
+              "30GB – 110GB（每月重置）",
+              "极连云 60GB ¥9.9｜可信云 60GB ¥15｜速界 50GB ¥15｜边缘节点 50GB ¥15｜快狸 30~50GB ¥15｜光速云/光年梯 100–110GB ¥18"
+            ],
+            [
+              "主力均衡月付档",
+              "¥19 – ¥25 / 月",
+              "100GB – 150GB（每月重置）",
+              "环球梯 120GB ¥19｜大佬云 100GB ¥19.99｜灵动云/暮光加速 100–120GB ¥20｜云界线 150GB ¥22｜闪电鼠 120GB ¥22｜神行加速 120GB ¥23｜榴莲云 140GB ¥24｜飞V 150GB ¥25"
+            ],
+            [
+              "年付轻量（每月重置）",
+              "¥89 – ¥120 / 年",
+              "每月固定刷新 30GB–80GB",
+              "梯子云 60GB/月 ¥89｜光年梯 50GB/月 ¥89｜速界 70GB/月 ¥90｜环球梯/大佬云/云界线等8家 60GB/月 ¥96｜隐形人 80GB/月 ¥109｜浪网 80GB/月 ¥119"
+            ],
+            [
+              "年付总量（年度总额）",
+              "¥99 – ¥109 / 年",
+              "整年合计 70GB，用完不再每月刷新",
+              "灵动云 年付 70GB/年 ¥99｜暮光加速 年付轻量 70GB/年 ¥109"
+            ]
+          ]
+        },
+        "diagram": {
+          "src": "/diagrams/monthly-vs-annual-cost.svg",
+          "alt": "基于站内 57 条真实套餐数据的月付、年付及一次性买断成本梯度对照图",
+          "caption": "图 4：站内 57 款真实结构化套餐周期分布与主要价格梯队边界（不跨周期混算）",
+          "width": 760,
+          "height": 370
+        }
+      },
+      {
+        "id": "why-annual-total-trap",
+        "heading": "二、核心防踩坑对比：“每月重置 60GB”与“年度总量 70GB”的本质差异",
+        "paragraphs": [
+          "同样是 96 元到 109 元的年付预算，不同计费模型的实际可用额度相差超过十倍。读者如果在未看清重置机制前仅对比总价，极易产生严重错判。"
+        ],
+        "bullets": [
+          "月重置年付型（monthly_reset）：例如梯子云 ¥89/年（60GB/月）或环球梯/大佬云/云界线等 8 家的 ¥96/年（60GB/月），一年累计理论可用总上限达 60GB × 12 = 720GB，适合每日稳定阅读网页与 AI 提问但单月耗量不超 60GB 的常规轻量用户。",
+          "整年总量型（annual_total）：例如灵动云 ¥99/年（70GB/年）与暮光加速 ¥109/年（70GB/年），整个 365 天周期内的可用总额只有 70GB。一旦前期开启高码率视频很快用完，后续月份将面临无流量可用的窘境，因此该形态更贴近“极轻度应急或备用线路”。"
+        ]
+      },
+      {
+        "id": "tco-and-risk-balance",
+        "heading": "三、月付试错成本与年付资金锁定的科学衔接策略",
+        "paragraphs": [
+          "年付虽然在折合月均花费上远低于常规月付（¥96/年 折合仅约 ¥8/月，不到主流 ¥19–¥25 月付档的一半），但它天然伴随“服务中途变更路由”或“本地运营商匹配度不及预期”的锁定成本。"
+        ],
+        "callout": {
+          "title": "推荐的理性购入三阶段法",
+          "text": "第一月先选择目标品牌 9.9 元至 25 元的月付最小档体验；在个人本地宽带高并发时段测试 7–30 天并统计真实月消耗流量（若实际每月稳定在 45GB 以内且路由满意）；第二个月再按需切入 89–98 元每月重置年付活动档；若需要 150GB 以上大带宽，则继续选择主力月付档避免流量受限。"
+        }
+      },
+      {
+        "id": "budget-tier-guide",
+        "heading": "四、不同月度预算区间下的真实在库套餐选型矩阵",
+        "paragraphs": [
+          "除了主流的 19–25 元月付档与 89–96 元年付保活档外，站内 57 条真实数据库中还覆盖了每月 200GB 至 800GB 的高配额月付方案。用户应当依据自身月度流量上限而非宣传标签匹配对应档位："
+        ],
+        "table": {
+          "headers": [
+            "实际预算定位",
+            "适用用户画像",
+            "站内真实对应套餐参考（严格取自 plans.json）",
+            "试线提示"
+          ],
+          "rows": [
+            [
+              "15 元及以内月付试用",
+              "首次测试本地宽带匹配度或极轻度网页检索",
+              "极连云 60GB ¥9.9｜边缘节点/速界 50GB ¥15｜可信云 60GB ¥15｜快狸 30~50GB ¥15",
+              "先买单月观察 7 天晚高峰连通状态"
+            ],
+            [
+              "19 – 25 元主力月付",
+              "日常跨境办公、AI 对话与开发资料查阅（100–150GB/月）",
+              "环球梯 ¥19｜大佬云 ¥19.99｜灵动云/暮光加速 ¥20｜云界线/闪电鼠 ¥22｜神行 ¥23｜榴莲云 ¥24｜飞V ¥25",
+              "优先对照优惠码核减首购或续费成本"
+            ],
+            [
+              "28 – 110 元高配大流量档",
+              "高频下载镜像、多端协同或 200GB–800GB 较高配额需求",
+              "光速云 200GB ¥28｜晋级 220GB ¥34（光年梯）｜暮光加速 300GB ¥40｜隐形人 360GB ¥48｜飞V 380GB ¥50 / 800GB ¥110｜浪网 400GB ¥70",
+              "注意同时关注 1x 与高倍节点实际折算率"
+            ],
+            [
+              "89 – 120 元年付保活",
+              "经月付验证稳定后，需要低月均成本长留的轻量用户",
+              "梯子云 60GB/月 ¥89｜光年梯 50GB/月 ¥89｜速界 70GB/月 ¥90｜8 家标准 ¥96/年｜隐形人 80GB/月 ¥109（另区分 70GB/年整年总量型）",
+              "务必提前确认年度总量与每月重置差别"
+            ]
+          ]
+        },
+        "bullets": [
+          "未提供固定套餐的官网弹性选择：闪跃（shanyue）当前采用官网实时弹性方案策略，在数据库暂无结构化固定价，需跳转官网查看实时配置。",
+          "优惠码实效核查：结算前请核对环球梯（HQ66）、大佬云（dly88）、云界线（yjx888）、神行加速（sx0077）、榴莲云（ll88）、闪电鼠（sds88）、极连云（JLY888）、可信云（kxy80）、速界（sujie888）、快狸（kl888）、边缘节点（xk808）、光年梯（GNT80）等最新正式配置。"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "可以直接通过“年付总价÷12”与月付价格做性价比排名吗？",
+        "answer": "绝对不能直接混排对比。因为 ¥96 年付档往往只有每月 60GB 流量，而 ¥22–¥25 的月付档一般提供 120GB–150GB/月流量且无需承担整年提前预付风险，二者服务边界完全不同。"
+      },
+      {
+        "question": "为什么快狸的年付价格 ¥120 在同梯队里不算最低？",
+        "answer": "快狸主推 IPLC 专线极简小流量方案（月付 ¥15 享 30~50GB，年付 ¥120 同样为每月 30~50GB）。用户选择时应结合对 IPLC 线路的需求与最新优惠码 kl888 综合比对。"
+      },
+      {
+        "question": "站内哪些品牌目前在数据库中都有 ¥96 年付活动档？",
+        "answer": "依据当前 57 条真实套餐库，包含环球梯（优惠码 HQ66）、大佬云（dly88）、云界线（yjx888）、神行加速（sx0077）、榴莲云（ll88）、闪电鼠（sds88）、光速云以及可信云（kxy80）共 8 家均设有 ¥96 元（每月 60GB）年付套餐。具体实效以官网为准。"
+      }
+    ]
+  },
+  {
+    "id": "topic-onetime-plans-2027",
+    "slug": "one-time-quota-plans",
+    "hub": "topics",
+    "title": "六款一次性不限时机场套餐横向分析：买断制流量包适合谁？",
+    "seoTitle": "六款一次性不限时机场套餐横向分析 - 真实配额价格与备用场景边界",
+    "seoDescription": "整理本站 57 条数据库全部 6 款真实一次性不限时（lifetime_quota）机场套餐：梯子云、飞V、灵动云、暮光加速、隐形人、浪网逐项横评，并与闪跃弹性方案及年付轻量包对照选型。",
+    "summary": "在周期性月付与年付之外，“用完为止、不限有效期”的一次性流量包一直备受低频出行和备用需求关注。本文基于本站真实在库记录，逐项拆解 6 款结构化一次性方案的价格、配额与适用人群。",
+    "category": "套餐成本对比",
+    "tags": [
+      "一次性不限时",
+      "买断流量包",
+      "备用机场",
+      "真实套餐对比"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "annual-and-monthly-tiers",
+      "how-to-choose-plans",
+      "traffic-multiplier-and-subscription-safety"
+    ],
+    "relatedBrandIds": [
+      "tiziyun",
+      "feiv",
+      "lingdongyun",
+      "muguangjiasu",
+      "yinxingren",
+      "langwang"
+    ],
+    "riskNotice": "严格提示：“不限时”通常仅指所购套餐自身无固定到期倒计时（用完即止），不构成物理节点永久存续保障，服务商亦可能存在长期无登录回收等官方规则。请使用官网最新条款核对细节。",
+    "sections": [
+      {
+        "id": "six-onetime-plans-table",
+        "heading": "一、站内 6 款一次性不限时套餐真实数据库清单",
+        "paragraphs": [
+          "在全站 20 家收录品牌共 57 条结构化套餐中，目前共收录 6 家品牌提供的 6 条明确一次性买断不限时记录（period: one_time / lifetime_quota）。另有“闪跃（shanyue）”采用官网实时弹性计费未录固定报价，不列入固定对比数值。"
+        ],
+        "table": {
+          "headers": [
+            "机场品牌",
+            "档案榜位",
+            "套餐名称（真实原名）",
+            "一次性价格",
+            "流量配额",
+            "线路与协议栈",
+            "最新优惠码"
+          ],
+          "rows": [
+            [
+              "梯子云",
+              "#15",
+              "一次性不限时流量包 120GB 起",
+              "¥169 CNY",
+              "120 GB",
+              "IEPL · VLESS",
+              "未提供"
+            ],
+            [
+              "飞V",
+              "#9",
+              "一次性不限时流量包 130GB 起",
+              "¥189 CNY",
+              "130 GB",
+              "IEPL/BGP专线 · VLESS",
+              "未提供"
+            ],
+            [
+              "灵动云",
+              "#11",
+              "一次性不限时流量包 150GB 起",
+              "¥199 CNY",
+              "150 GB",
+              "IEPL · VLESS / Trojan",
+              "未提供"
+            ],
+            [
+              "暮光加速",
+              "#16",
+              "一次性不限时流量包 150GB 起",
+              "¥219 CNY",
+              "150 GB",
+              "IPLC/BGP专线 · VLESS",
+              "未提供"
+            ],
+            [
+              "隐形人",
+              "#14",
+              "一次性不限时流量包 160GB 起",
+              "¥229 CNY",
+              "160 GB",
+              "IEPL · VLESS",
+              "未提供"
+            ],
+            [
+              "浪网",
+              "#17",
+              "一次性不限时流量包 180GB 起",
+              "¥239 CNY",
+              "180 GB",
+              "BGP多线/专线出口 · VLESS / Trojan",
+              "未提供"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "feature-breakdown",
+        "heading": "二、各款一次性方案的架构与定位差异",
+        "paragraphs": [
+          "从上方真实数据表可以看出，这 6 款一次性流量包的起始门槛从 ¥169（120GB）跨越至 ¥239（180GB），并非简单的同质低价清仓产物，各自对应着清晰的线路和协议侧重："
+        ],
+        "bullets": [
+          "较低入手门槛组（梯子云 ¥169 / 飞V ¥189）：梯子云采用标准 IEPL + VLESS 组合降低一次性门槛；飞V 则在此价格段加入了 IEPL/BGP 专线入口描述。",
+          "双协议兼容备用组（灵动云 ¥199 / 浪网 ¥239）：如果希望主力线路异常时，能在极简环境或旧终端上无缝回退至 Trojan 协议，灵动云与浪网是该列表中唯二标明支持 VLESS 与 Trojan 双协议的选择。",
+          "IPLC/BGP 与大包组（暮光加速 ¥219 / 隐形人 ¥229 / 浪网 ¥239）：偏重跨运营商优化或需要 160GB–180GB 更大储备总量的长期备用用户可按架构逐个对照详情页。"
+        ]
+      },
+      {
+        "id": "onetime-vs-annual-decision",
+        "heading": "三、一次性不限时包与“¥89–¥96 年付轻量包”怎么选不花冤枉钱",
+        "paragraphs": [
+          "很多新手容易产生“不限时听起来永远不用再交钱”的错觉，但将成本摊开到实际消耗速度后，二者其实服务于完全不同的两类节奏："
+        ],
+        "subsections": [
+          {
+            "heading": "3.1 适合购买一次性不限时套餐的人群",
+            "paragraphs": [
+              "真正每月平均耗量只有 3GB–8GB 的用户（例如仅偶尔查一次海外邮件、临时同步开发仓库或主力机场偶发维护时切换应急）。按每月 5GB 估算，150GB 的一次性包在节点正常运作前提下可跨越两年半使用，无需面对年付到期续费压力。"
+            ]
+          },
+          {
+            "heading": "3.2 反而不建议买一次性流量包的人群",
+            "paragraphs": [
+              "如果您每天固定刷高清视频或高频传输代码镜像，单月消耗轻松在 40GB–80GB 以上，那么 ¥199 的 150GB 一次性包可能两三个月就会耗尽；此时，选择梯子云 ¥89/年（60GB/月）或环球梯/大佬云等 ¥96/年（60GB/月）的总可用配额显然宽裕得多。"
+            ]
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "这 6 款一次性不限时套餐目前有官方优惠码吗？",
+        "answer": "依据当前最新核对的 AFF 推广档案，梯子云、飞V、灵动云、暮光加速、隐形人与浪网这 6 家品牌目前均未提供公开通用优惠码（字段显示未提供）。请以对应 /go/ 入口直达官网结算价为准。"
+      },
+      {
+        "question": "闪跃为什么没有出现在固定价格对比表里？",
+        "answer": "闪跃（shanyue）当前采用官网实时弹性方案策略，在数据库暂无结构化固定套餐记录（plansCount 为 0）。本站坚持不虚构任何报价，具体即时套餐请点击品牌档案前往官网实时查看。"
+      },
+      {
+        "question": "一次性套餐买完以后真的几年不管也不会掉吗？",
+        "answer": "不建议完全“多年不登录不管”。建议每隔数月至少检查一次订阅更新与官方公告渠道，确保个人账户邮箱可正常接收节点运维变更通知。"
+      }
+    ]
+  },
+  {
+    "id": "topic-ai-isolation-2027",
+    "slug": "ai-access-and-ip-isolation",
+    "hub": "topics",
+    "title": "AI 工具出口 IP 隔离与代理分流指南：降低账号风控与保持会话连续性实务",
+    "seoTitle": "AI 工具出口 IP 隔离与代理分流指南 - 独立策略组与会话保活配置",
+    "seoDescription": "针对 ChatGPT、Claude、Gemini 等生成式 AI 平台高频风控与掉线问题，梳理出口地区固定原则、单独策略组配置、浏览器指纹与 DNS 分流对齐办法。",
+    "summary": "使用海外 AI 工具频繁遭遇验证码循环、账号降级或会话突然失效，根源往往不在节点速度，而是本地开启了“自动测速轮询”或规则未隔离导致访问出口 IP 在短时间内跨越多个国家跳变。本文提供可落地的分流隔离配置思路。",
+    "category": "场景与分流专题",
+    "tags": [
+      "AI访问",
+      "分流规则",
+      "策略组隔离",
+      "会话保持",
+      "IP稳定性"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "client-routing-dns-setup",
+      "network-privacy-security",
+      "remote-work-ssh-git-proxy"
+    ],
+    "relatedBrandIds": [
+      "huanqiuti",
+      "dalaoyun",
+      "yunjixiexian"
+    ],
+    "riskNotice": "由于不同 AI 服务商的风控模型会实时调整对公开机房段与共享出口 IP 的评分策略，且本站尚未对 20 家机场开展 AI 兼容性长期独立实测（均标待验证），下列配置侧重客户端侧本地分流洁净度与防跳变优化，无法保证特定共享 IP 绝对不受上游限流。",
+    "sections": [
+      {
+        "id": "why-ai-triggers-risk",
+        "heading": "一、高频触发 AI 平台风控校验的三大本地路由误区",
+        "paragraphs": [
+          "大多数用户在配置客户端时，习惯把主代理策略组直接设置为 `url-test`（每隔几分钟自动挑选延迟最低的节点切换），或者干脆同时开启其他浏览器插件代理，导致发起一次连续对话时出口 IP 悄然发生了切换。"
+        ],
+        "bullets": [
+          "自动测速轮询跳区：当香港、新加坡和日本节点延迟相近时，url-test 会把连续会话分配到完全不同的物理城市，瞬间触发 AI 后台的异地登录风控。",
+          "不兼容区域回落漏网：主节点所在地区若不在对应平台服务名单内，且规则没有强制将其锁定到特定支持地区（如独立指定的美国、新加坡、日本或台湾节点分组），往往直接报错无法访问。",
+          "DNS 与 HTTP 出口地域冲突：若浏览器开启了境外 DoH 且未按代理规则收敛，会导致 DNS 真实归属提示与代理出口 IP 严重错位。"
+        ]
+      },
+      {
+        "id": "dedicated-ai-policy-group",
+        "heading": "二、工程方案：为 AI 服务建立独立的“手动锁定策略组”",
+        "paragraphs": [
+          "正确的做法是将“日常网页自动选优策略”与“AI 业务分组”拆开。AI 对吞吐速度需求并不高，最看重的是连续数小时甚至数周内保持单一稳定的出口归属，因此强烈建议用固定地区手动选择组（`type: select`）替代自动延迟测速组。"
+        ],
+        "codeBlock": {
+          "label": "Mihomo 配置文件中专门隔离 AI 域名的策略组参考片段",
+          "code": "proxy-groups:\n  - name: AI-Dedicated\n    type: select\n    proxies:\n      - US-Node-01\n      - SG-Node-01\n      - JP-Node-01\n\nrules:\n  - DOMAIN-SUFFIX,openai.com,AI-Dedicated\n  - DOMAIN-SUFFIX,chatgpt.com,AI-Dedicated\n  - DOMAIN-SUFFIX,oaistatic.com,AI-Dedicated\n  - DOMAIN-SUFFIX,anthropic.com,AI-Dedicated\n  - DOMAIN-SUFFIX,claude.ai,AI-Dedicated\n  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI-Dedicated"
+        }
+      },
+      {
+        "id": "session-hygiene-steps",
+        "heading": "三、日常使用 AI 服务时的四项端到端卫生习惯",
+        "paragraphs": [
+          "完成规则分组拆分后，配合合理的浏览器会话习惯可进一步降低人工验证码出现频率："
+        ],
+        "subsections": [
+          {
+            "heading": "3.1 避免同一账号在桌面与移动端挂不同国家节点同时在线",
+            "paragraphs": [
+              "若电脑端锁定美国节点，而手机端同时开着另一家机场的新加坡节点保持后台登录，同样属于短时间跨国双IP活跃。尽量在多端之间统一把 AI 策略组指向相近或相同的地区节点。"
+            ]
+          },
+          {
+            "heading": "3.2 优先选用无痕或专属浏览器 Profile 登录核心工作账号",
+            "paragraphs": [
+              "将高敏感付费工作账号与日常复杂插件隔离在单独浏览器配置文件中，并确保不要混开多个互相抢占系统代理的浏览器扩展（如停用冲突的旧 SwitchyOmega 自动规则）。"
+            ]
+          }
+        ],
+        "callout": {
+          "title": "关于节点兼容性的客观声明",
+          "text": "若所有分组都已固定单一受支持地区且无本地跳变，仍然频繁出现拒绝访问提示，则说明该共享落地 IP 已被上游平台列入限制名单，属于服务端 IP 质量层面因素。可通过套餐横向对比了解不同品牌架构，并用月付低门槛实际验证目标服务支持度。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": "为什么香港节点明明很低延迟却打不开部分海外 AI 工具？",
+        "answer": "部分海外生成式 AI 厂商的官方服务区域政策本身未涵盖香港特别行政区。请通过上方的独立 AI-Dedicated 策略组将相关域名定向指定到受支持的新加坡、日本、台湾或美国节点，无需把整个电脑都切到高延迟地区。"
+      },
+      {
+        "question": "本站排行榜中哪几家明确标注了 AI 兼容状态？",
+        "answer": "依据站内严格客观原则，目前 20 家品牌的 AI 兼容性（aiCompatibility）均标注为“待验证”，本站不直接转述未实测的宣传口号。建议读者先按最小月付预算测试再长期选用。"
+      },
+      {
+        "question": "开启全局代理能解决 AI 掉线问题吗？",
+        "answer": "开启全局模式并不能阻止自动测速节点切换造成的 IP 跳变，反而还会把国内网盘、银行与内网交通拖慢并白白耗光流量。正确的解法永远是“规则分流 + AI 专用手动锁定分组”。"
+      }
+    ]
+  },
+  {
+    "id": "knowledge-ssh-git-2027",
+    "slug": "remote-work-ssh-git-proxy",
+    "hub": "knowledge",
+    "title": "跨境办公 SSH/Git 代理分流教程：CLI 工具走代理与长连接保活实战",
+    "seoTitle": "跨境办公 SSH/Git 代理分流教程 - 命令行代理与开发协同配置",
+    "seoDescription": "面向开发者与远程团队的技术指南：解决浏览器正常但 Git clone/push 超时、SSH 断连卡死、npm/pip 走代理配置方法，区分 TUN 模式与本地 HTTP/SOCKS5 代理变量。",
+    "summary": "在日常跨境开发协同中，最典型的挫败感是“浏览器打开 GitHub 飞快，命令行一执行 git push 或 ssh 就卡死超时”。本文彻底讲清终端应用不读系统 HTTP 代理的底层原因，并给出 Git、SSH 与系统环境变量的标准安全配置。",
+    "category": "网络连接与客户端配置",
+    "tags": [
+      "SSH",
+      "Git代理",
+      "终端配置",
+      "TUN模式",
+      "跨境办公"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "dns-leak-and-terminal-proxy",
+      "client-routing-dns-setup",
+      "openwrt-multi-device-proxy"
+    ],
+    "relatedBrandIds": [
+      "feiv",
+      "huanqiuti",
+      "yunjixiexian"
+    ],
+    "riskNotice": "在公司办公电脑配置命令行代理变量或开启 TUN 虚拟网卡模式前，请确认不违背企业安全合规规定且不与企业自建 VPN 客户端产生虚拟网卡路由冲突。",
+    "sections": [
+      {
+        "id": "why-cli-ignores-proxy",
+        "heading": "一、为什么浏览器通了，终端 Git / SSH 却依然连接失败？",
+        "paragraphs": [
+          "当代理软件仅开启常规的“系统代理（System Proxy）”开关时，客户端只是向操作系统的网络设置里写入了 HTTP/HTTPS 本地监听端口（例如 `127.0.0.1:7890`）。Chrome、Edge 等桌面浏览器会主动读取系统设置并把请求交给代理，但绝大多数底层命令行工具（Git、OpenSSH、curl、npm、pip 等）在默认状态下并不会读取这一全局配置，而是直接向目标公网 IP 发起 TCP SYN 连接，最终被阻断超时。"
+        ],
+        "bullets": [
+          "解决路线 A（应用层显式代理）：分别为 Git、SSH config 与 Shell 终端显式指定本地 HTTP/SOCKS5 代理端口，适合仅临时走代理或需要精确排除内网 GitLab 的工作机。",
+          "解决路线 B（网络层 TUN 虚拟网卡模式）：在代理客户端中开启 TUN 模式接管底层网络三层包，使不认系统代理的各类开发工具、Docker 或终端直接进入客户端分流引擎。但注意多 VPN 并存时需手动排重路由。"
+        ],
+        "diagram": {
+          "src": "/diagrams/ssh-git-proxy-routing.svg",
+          "alt": "桌面浏览器读取系统代理与终端 Git SSH 命令行走 ProxyCommand 或 TUN 模式分流流程图",
+          "caption": "图 5：终端应用显式代理变量 / ProxyCommand 与 TUN 模式分流路径及私网直连兜底",
+          "width": 760,
+          "height": 360
+        }
+      },
+      {
+        "id": "git-and-ssh-config",
+        "heading": "二、Git HTTPS 与 SSH Over Proxy 精确配置实战",
+        "paragraphs": [
+          "为了不把公司内网仓库（如私有 IP 地址 `10.x.x.x` 或内部 Git 域名）误送进公网代理导致访问失败，最佳实践是在配置时明确按域名精准挂接代理，而非一刀切全局覆盖。"
+        ],
+        "codeBlock": {
+          "label": "按目标域名精确设置 Git HTTPS 代理（不干扰内网 Git 服务）",
+          "code": "# 仅对 github.com 走本地 7890 端口（端口请按自身客户端实际调整）\ngit config --global http.https://github.com.proxy http://127.0.0.1:7890\n\n# 取消代理设置（排障还原用）\ngit config --global --unset http.https://github.com.proxy"
+        },
+        "subsections": [
+          {
+            "heading": "2.1 通过 ProxyCommand 让 SSH 连接稳定穿过代理并保活",
+            "paragraphs": [
+              "对于频繁断开的跨国 SSH 或 `git@github.com:` 协议克隆，可在用户主目录下的 `.ssh/config` 中搭配 `connect`（Windows Git Bash 自带）或 `nc` 命令指定 ProxyCommand，并加设心跳保活参数，避免长时间停顿输出被中间 NAT 设备静默断线。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ssh-config-snippet",
+        "heading": "三、SSH config 保活与按域名隧道脚本参考",
+        "paragraphs": [
+          "以下配置片段将 GitHub 的 22 端口通信（或受阻时改走 `ssh.github.com` 的 443 端口）经由本地 SOCKS5 代理发出，并设置每 30 秒发送一次保活探测："
+        ],
+        "codeBlock": {
+          "label": "~/.ssh/config 安全配置参考（Windows Git Bash / macOS 通用思路）",
+          "code": "Host github.com\n  HostName ssh.github.com\n  Port 443\n  User git\n  ServerAliveInterval 30\n  ServerAliveCountMax 3\n  # macOS/Linux 可使用 nc -X 5 -x 127.0.0.1:7890 %h %p\n  # Windows Git 自带工具通常使用 connect -S 127.0.0.1:7890 %h %p\n  ProxyCommand connect -S 127.0.0.1:7890 %h %p"
+        },
+        "callout": {
+          "title": "分流规则中必须加入的直连兜底项",
+          "text": "无论走终端代理还是 TUN 模式，务必在分流规则顶部保留 `IP-CIDR,10.0.0.0/8,DIRECT`、`IP-CIDR,172.16.0.0/12,DIRECT`、`IP-CIDR,192.168.0.0/16,DIRECT` 及公司私有内网域名直连规则，保证内部测试环境与数据库不受外网节点干扰。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": "在 Windows PowerShell 里运行 npm install 超时，该设哪个临时环境变量？",
+        "answer": "若不想全局改配置，可在当前终端会话临时执行 `$env:HTTP_PROXY=\"http://127.0.0.1:7890\"` 与 `$env:HTTPS_PROXY=\"http://127.0.0.1:7890\"`（端口号以自身软件实际监听端口为准），关闭窗口即自动失效。"
+      },
+      {
+        "question": "开启客户端 TUN 模式后还需要手动设置 Git Proxy 吗？",
+        "answer": "不需要。如果已正常启动 TUN 虚拟网卡，请取消先前在 `.gitconfig` 和环境变量中写的显式 HTTP 代理端口配置，否则容易因端口重复叠加导致握手异常。"
+      },
+      {
+        "question": "跨境办公 SSH 频繁卡住除了分流还可能是什么原因？",
+        "answer": "SSH 对双向链路微秒级抖动和丢包极为敏感。若本地线路丢包率偏高或节点并发过载，即使不断线也会在键盘输入时感受到粘滞，可通过站内排行榜对比支持多线接入（BGP/专线）的品牌方案进行月付实测。"
+      }
+    ]
+  },
+  {
+    "id": "knowledge-dns-terminal-2027",
+    "slug": "dns-leak-and-terminal-proxy",
+    "hub": "knowledge",
+    "title": "DNS 泄漏检测与终端代理故障排查：系统代理残留断网修复与安全验证",
+    "seoTitle": "DNS泄漏检测与终端代理故障排查 - Windows断网修复与解析核验",
+    "seoDescription": "手把手排查 DNS 泄漏诱因（浏览器 DoH 绕过、IPv6 泄露、Fake-IP 异常），解决 Windows 异常退出代理软件后无法上网的问题，并说明命令行网络状态定位方法。",
+    "summary": "许多看似“机场节点出问题”的现象，实质上由本地操作系统的 DNS 缓存污染、IPv6 泄漏、浏览器私密 DNS 抢跑或残留系统代理端口引起。本文按先本地系统栈、后 DNS 解析的路径给出标准化排障手册。",
+    "category": "常见连接问题排查",
+    "tags": [
+      "DNS泄漏",
+      "断网修复",
+      "故障排查",
+      "Fake-IP",
+      "系统代理"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "connection-troubleshooting",
+      "client-routing-dns-setup",
+      "remote-work-ssh-git-proxy"
+    ],
+    "relatedBrandIds": [
+      "huanqiuti",
+      "jilian",
+      "sujie"
+    ],
+    "riskNotice": "修改系统网络栈设置、清空本地 DNS 缓存或关闭浏览器自带安全 DNS（DoH）选项时，仅在必要时针对单设备逐步变更并记录原始值，避免误改企业内网专有 DNS 服务器配置。",
+    "sections": [
+      {
+        "id": "what-is-dns-leak",
+        "heading": "一、DNS 泄漏的真实发生机制与识别方法",
+        "paragraphs": [
+          "所谓 DNS 泄漏，是指尽管你的网页数据正文确实经过了代理节点转发，但向外界询问“目标域名对应什么 IP 地址”的 DNS 解析请求，却绕开了代理隧道直接发给了本地宽带运营商或公开解析服务器。这不仅导致网络归属环境露馅，还极易因为获得被污染或错误地理位置的解析结果而连不上海外目标。"
+        ],
+        "bullets": [
+          "浏览器内置安全 DNS（DoH）抢先解析：Chrome、Edge 或 Firefox 默认可能直接通过 HTTPS 向浏览器预设服务器发起解析，绕过代理客户端的本地 DNS 劫持与分流识别。",
+          "IPv6 通道旁路漏网：本地路由器启用了 IPv6，但代理客户端规则仅适配了 IPv4 流量路由或未配置 IPv6 代理转发策略，导致海外域名的 AAAA 解析直出本地网关。",
+          "TUN 模式下未接管 DNS 端口：部分用户关闭了客户端增强模式却忘记将本地网卡 DNS 指向代理回环或清空旧有缓存。"
+        ],
+        "diagram": {
+          "src": "/diagrams/dns-leak-check.svg",
+          "alt": "代理环境下 DNS 正常解析闭环与浏览器 DoH 抢跑、IPv6 旁路、系统残余端口断网排查图",
+          "caption": "图 6：DNS 解析分流对齐闭环与本地三类高频泄漏/残余端口断网排查路径",
+          "width": 760,
+          "height": 365
+        }
+      },
+      {
+        "id": "how-to-fix-residual-disconnect",
+        "heading": "二、高频痛点：Windows 关闭代理软件后全网打不开怎么办？",
+        "paragraphs": [
+          "当电脑突然死机、强制杀进程或直接点击断电关机而未让代理软件执行正常“退出并清理系统代理”步骤时，Windows 注册表中仍然保留着 `127.0.0.1:7890` 这类本地环回代理。下一次开机只要代理软件未自动拉起，所有浏览器都会因为找不到这个监听端口而报错 `ERR_PROXY_CONNECTION_FAILED`。"
+        ],
+        "subsections": [
+          {
+            "heading": "2.1 图形界面快速恢复步骤",
+            "paragraphs": [
+              "在 Windows 设置中搜索“代理设置（Proxy settings）”，进入“手动设置代理（Manual proxy setup）”，点击编辑并将“使用代理服务器”开关关闭后保存，网页即可立即恢复直连畅通。"
+            ]
+          },
+          {
+            "heading": "2.2 使用命令行一键核查系统残留监听与清除 DNS 缓存",
+            "paragraphs": [
+              "在 PowerShell 中执行以下系统只读查询命令，可迅速判断当前端口是否已被其它程序占满，或在修改规则后强制刷新操作系统过期的 DNS 解析表。"
+            ]
+          }
+        ],
+        "codeBlock": {
+          "label": "Windows PowerShell 端口占用与 DNS 状态基础排查指令",
+          "code": "# 1. 检查默认混合端口 7890 是否正被某程序监听占用\nnetstat -ano | Select-String \":7890\"\n\n# 2. 清空 Windows 本地老旧 DNS 缓存（切换规则模式或修复解析卡死后执行）\nipconfig /flushdns\n\n# 3. 核查当前是否遗留全局代理环境变量\nGet-ChildItem Env: | Where-Object { $_.Name -match \"PROXY\" }"
+        }
+      },
+      {
+        "id": "dns-alignment-checklist",
+        "heading": "三、消除 DNS 泄漏的端到端对齐核验清单",
+        "paragraphs": [
+          "遇到解析异常或怀疑出现泄露时，可按以下四步对齐系统配置与代理客户端规则引擎："
+        ],
+        "table": {
+          "headers": [
+            "排查层级",
+            "常见异常设置",
+            "推荐对齐姿势"
+          ],
+          "rows": [
+            [
+              "浏览器设置",
+              "开启了“使用安全 DNS（DoH）”指定第三方解析器",
+              "在代理环境中关闭浏览器独立 DoH，统一交由代理客户端调度域名"
+            ],
+            [
+              "代理内核 DNS",
+              "开启 Fake-IP 但遇到部分内网或开发工具不兼容",
+              "依据文档核对 fake-ip-filter 放行列表，保留内网域名走真实解析"
+            ],
+            [
+              "本地网卡 IPv6",
+              "本机分配了公网 IPv6 但机场节点不支持 IPv6 落地",
+              "根据客户端指南在本地或内核配置禁用多余 IPv6 优先回退"
+            ],
+            [
+              "系统代理开关",
+              "系统代理与浏览器扩展插件规则重叠开双层代理",
+              "保留单一主控代理软件，停用冲突第三方代理插件"
+            ]
+          ]
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": "在规则（Rule）模式下，国内网站为什么能秒开而且不会走代理流量？",
+        "answer": "因为客户端通过预设的 GeoSite 中国域名列表和 `dns.nameserver` 境内解析策略直接向国内 DNS 询问国内域名并选择 `DIRECT`（直连）通路，只有匹配海外域名表或未知非境内 IP 的流量才发往远程节点。"
+      },
+      {
+        "question": "关闭代理后 Chrome 能上百度但微信/客户端或某网站依旧超时是怎么回事？",
+        "answer": "部分第三方软件独立缓存了上次代理时的 Fake-IP 地址（通常为 `198.18.x.x` 段）。请在彻底退出客户端后执行 `ipconfig /flushdns` 并重启该应用即可刷新真实直连 IP。"
+      },
+      {
+        "question": "如何安全核验代理流量与 DNS 出口是否一致？",
+        "answer": "可在规则模式开启目标海外节点后，观察代理客户端内的“连接（Connections）”实时日志列表，确认浏览器请求的目标域名真实显示经过所选海外代理策略组而非 `DIRECT` 直连。"
+      }
+    ]
+  },
+  {
+    "id": "knowledge-openwrt-router-2027",
+    "slug": "openwrt-multi-device-proxy",
+    "hub": "knowledge",
+    "title": "OpenWrt 多设备代理配置与管理：家庭网关透明分流、硬件负载与规则同步架构",
+    "seoTitle": "OpenWrt 多设备代理配置与管理 - 软路由旁路由架构与规则同步思路",
+    "seoDescription": "梳理家庭与小微团队场景下的 OpenWrt 透明代理架构：主路由 vs 旁路由拓扑对比、为何不建议把全部局域网设备无差异接入节点、性能负载边界与设备并发合规提醒。",
+    "summary": "当家中同时存在手机、桌面、电视与不支持安装代理客户端的终端时，在 OpenWrt 网关统一实现分流成为常见解决方案。本文从网络拓扑与安全边界讲透软路由接入的取舍、流量控制与常见死循环误区。",
+    "category": "网络连接与客户端配置",
+    "tags": [
+      "OpenWrt",
+      "软路由",
+      "旁路由",
+      "透明代理",
+      "多设备管理"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "client-routing-dns-setup",
+      "traffic-multiplier-and-billing",
+      "remote-work-ssh-git-proxy"
+    ],
+    "relatedBrandIds": [
+      "huanqiuti",
+      "yinxingren",
+      "langwang"
+    ],
+    "riskNotice": "网关级透明代理错误配置极易引发“整个家庭宽带彻底断网”或因游戏主机/下载机意外走代理而在一夜之间耗空整月流量额度。务必在明确控制局域网 MAC/IP 访问控制列表后，再逐步接入非个人核心终端。",
+    "sections": [
+      {
+        "id": "main-vs-bypass-topology",
+        "heading": "一、主路由模式与旁路由（单臂网关）架构取舍",
+        "paragraphs": [
+          "在家庭多设备统一托管中，通常有两种基于 OpenWrt 的布网思路：直接用高性能 x86/ARM 工控机兼任拨号主路由，或者保留运营商光猫/硬路由负责稳健拨号与 Wi-Fi 覆盖，仅接入一台独立的 OpenWrt 设备担任“旁路由（网关型分流节点）”。"
+        ],
+        "table": {
+          "headers": [
+            "对比维度",
+            "OpenWrt 一体主路由",
+            "独立旁路由 / 网关模式（推荐新手先采用）"
+          ],
+          "rows": [
+            [
+              "家庭网络稳健性",
+              "单点故障，软路由重启时全屋 Wi-Fi 和国内网同时断连",
+              "旁路由断电或重刷规则时，其余手机改回默认网关即可秒恢直连"
+            ],
+            [
+              "设备接入精准度",
+              "默认接入全部 DHCP 下发终端，需反向配置放行",
+              "只需把需要跨境协同的特定设备静态网关指向旁路由，彻底隔离家电与下载机"
+            ],
+            [
+              "CPU 吞吐与硬件门槛",
+              "需要同时处理拨号 NAT 与加密加解密，要求双网口",
+              "仅需单千兆/2.5G网口分担，常规入门设备即可胜任轻量规则处理"
+            ]
+          ]
+        },
+        "diagram": {
+          "src": "/diagrams/openwrt-home-topology.svg",
+          "alt": "OpenWrt 家庭网络主路由稳健拨号与独立旁路由单臂代理设备隔离拓扑图",
+          "caption": "图 7：推荐的“硬路由拨号 + OpenWrt 旁路由网关隔离”多设备管理架构",
+          "width": 760,
+          "height": 365
+        }
+      },
+      {
+        "id": "traffic-safety-acl",
+        "heading": "二、避免网关透明代理“一夜耗空 150GB 流量”的三道安全阀",
+        "paragraphs": [
+          "把代理配置放上路由器之后，最大的潜在风险在于路由器本身不知道哪台电视在半夜自动更新 4K 系统镜像、哪台 NAS 正在进行 P2P 备份，从而把不必要的海量流量误打进按量计费的高价专线节点。"
+        ],
+        "bullets": [
+          "第一道阀（客户端访问白名单）：只针对确认需要代理的工作电脑、开发机分配旁路由网关，智能音箱、监控摄像头与 PT 下载机务必固定指回原主路由网关。",
+          "第二道阀（拦截高并发 BT/PT 协议进隧道）：在客户端分流引擎中确保 BT 类下载端口、常见国内主流云盘及系统 OTA 升级域名严格匹配 `DIRECT`。",
+          "第三道阀（核查机场自身设备并发口令）：虽然网关对外聚合看似只由一个局域网公网出口连入，仍须留意部分品牌对于高频多线程并发连接数或企业级网关共享的官网限制条例（站内目前 20 家品牌设备规则均以官网实时条款为准）。"
+        ]
+      },
+      {
+        "id": "cpu-and-protocol-overhead",
+        "heading": "三、路由器硬件性能与协议加密开销评估",
+        "paragraphs": [
+          "个人手机与现代桌面 CPU 拥有极强的 AES 与 SHA 指令集加速能力，运行高强度加密几乎无感；但许多几十元价位的低端家用路由器往往采用低频单核 MIPS 或老旧 ARM 芯片，一旦遭遇并发数十条加密流（尤其是高吞吐 QUIC / UDP 加解密），CPU 占用率极易瞬间飙至 100% 并出现全屋丢包。"
+        ],
+        "codeBlock": {
+          "label": "多端共用 YAML 规则中心思想（避免手动在多台设备上反复写死规则）",
+          "code": "# 在主控 OpenWrt 与移动端共享同一套 rule-providers 远程规则源思路\nrule-providers:\n  lan-direct:\n    type: http\n    behavior: classical\n    url: \"https://your-trusted-mirror.example/direct.yaml\"\n    interval: 86400\n\nrules:\n  - RULE-SET,lan-direct,DIRECT\n  - MATCH,Proxy-Select"
+        },
+        "callout": {
+          "title": "开源插件更新安全底线",
+          "text": "路由器拥有局域网全部流量可见性。请务必只从对应工具官方仓库校验签名拉取 OpenWrt 固件与代理运行内核（如官方发布通道的 Mihomo / sing-box 核心），切勿刷入来路不明修改版的“集成免费节点包”固件。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": "把公司或家庭整个网段接上旁路由后，需要给每台手机再买多个机场账号吗？",
+        "answer": "从技术链路来看，网关统一发起会话相当于由路由器集中完成代理加密，但若同时接入大量终端引发异常高并发流，依然可能触发服务商的风控或并发连接限制。多设备家庭或团队请提前详阅对应品牌官方使用条例。"
+      },
+      {
+        "question": "软路由明明配好了，为什么内网设备相互传文件突然变慢或不通？",
+        "answer": "通常由于启用了单臂旁路由却未正确设置“禁用重定向回环”或未让私网网段（192.168.0.0/16）直通二层交换，导致内网报文错误绕路旁路由 CPU。请检查旁路由防火墙转发规则与默认网关分配范围。"
+      },
+      {
+        "question": "外出脱离家里的 OpenWrt 环境时怎么无缝使用？",
+        "answer": "建议外出使用的个人手机和笔记本电脑依然本地安装正规独立代理客户端（共享同一份精简 rule-set 规则集），回家后再按需连接家里局域网，避免过度依赖单一居家硬件。"
+      }
+    ]
+  },
+  {
+    "id": "knowledge-multiplier-safety-2027",
+    "slug": "traffic-multiplier-and-subscription-safety",
+    "hub": "knowledge",
+    "title": "节点倍率计算、订阅管理与安全指南：精准估算真实月耗量与防范订阅泄露",
+    "seoTitle": "节点倍率计算、订阅管理与安全指南 - 流量消耗核算与订阅防泄实务",
+    "seoDescription": "讲清机场节点常见 1x、2x、0.5x 流量倍率核算公式，对照站内 60GB/150GB 真实档位估算适用寿命，并剖析在线订阅转换隐藏风险与日常 Token 重置防泄漏准则。",
+    "summary": "买到标注每月 150GB 流量的套餐，使用不到半个月面板却显示已消耗殆尽？很大一部分原因在于连接了高于 1x 倍率的特殊线路节点。本文拆解倍率核算法则，并重点提醒容易被忽略的订阅链接安全隐患。",
+    "category": "机场套餐选择",
+    "tags": [
+      "节点倍率",
+      "流量计算",
+      "订阅安全",
+      "防泄露",
+      "订阅转换"
+    ],
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "relatedSlugs": [
+      "how-to-choose-plans",
+      "network-privacy-security",
+      "annual-and-monthly-tiers"
+    ],
+    "relatedBrandIds": [
+      "huanqiuti",
+      "dalaoyun",
+      "shandianshu",
+      "kexin"
+    ],
+    "riskNotice": "不同机场品牌的节点倍率设定（例如冷门落地是否 0.5x 或特定高成本跨境节点是否 2x 以上）以官方实时面板下发节点标注为准。本站仅解释通用核算方法，不预判具体品牌未公开的即时倍率波动。",
+    "sections": [
+      {
+        "id": "multiplier-calculation",
+        "heading": "一、节点倍率（Multiplier）计费原理与实用消耗公式",
+        "paragraphs": [
+          "在机场节点列表中，名称后缀常带有 `[1x]`、`[1.5x]`、`[2x]` 甚至 `[0.5x]` 字样。所谓倍率，指的是节点服务端结算计费时对您本地实际发生字节数的加权乘数。"
+        ],
+        "subsections": [
+          {
+            "heading": "1.1 真实账面消耗公式",
+            "paragraphs": [
+              "计入账号面板的总消耗流量 = 本地实际上下行总字节数 × 该节点标注的倍率系数。也就是说，即便在本地下载一个 10GB 大小的文件，走 `1x` 节点就扣除 10GB；但若误选了一台标注 `2x` 的特定地区节点，机场后台面板实际扣减量将变成 10GB × 2 = 20GB（同时包含上传与下载双向合计）。"
+            ]
+          },
+          {
+            "heading": "1.2 对照站内 60GB 与 150GB 档位的日常耗量预估",
+            "paragraphs": [
+              "以站内主流 8 家 ¥96 年付档（每月 60GB）与 ¥19–¥25 主力月付档（100GB–150GB）为例，假设所选节点按常见 1x 口径结算，可参考以下估算边界（实际消耗以客户端历史统计表为准）："
+            ]
+          }
+        ],
+        "table": {
+          "headers": [
+            "高频网络行为",
+            "典型消耗特征（按 1x 倍率估算）",
+            "每月 60GB 档余裕度",
+            "每月 150GB 档余裕度"
+          ],
+          "rows": [
+            [
+              "文字查资料、代码协同 Git/SSH、日常 AI 提问",
+              "单日约 0.3GB – 1.2GB（约 10–35GB/月）",
+              "宽裕，可稳定涵盖整月",
+              "极度充裕"
+            ],
+            [
+              "频繁网页图文 + 每天约 30–60 分钟 1080p 在线视频",
+              "单日约 2.0GB – 4.5GB（约 60–135GB/月）",
+              "容易在月末触顶限额",
+              "主力适配，可平稳运行"
+            ],
+            [
+              "大量拉取 Docker 镜像、云端大包传输或连续 4K 流媒体",
+              "单次可达数十 GB（易破 200GB/月）",
+              "不适配，请避开小包年付",
+              "建议评估 300GB 以上更高月付档"
+            ]
+          ]
+        },
+        "diagram": {
+          "src": "/diagrams/multiplier-traffic-calc.svg",
+          "alt": "机场节点 0.5x、1x、2x 倍率流量消耗计算公式与 10GB 文件面板实际扣减对比图",
+          "caption": "图 8：本地双向字节流量乘以节点倍率后的面板真实扣减公式与订阅泄露重置提醒",
+          "width": 760,
+          "height": 360
+        }
+      },
+      {
+        "id": "subscription-token-safety",
+        "heading": "二、容易被忽略的安全漏洞：订阅链接泄露与公共在线转换风险",
+        "paragraphs": [
+          "许多用户非常注意保护登录邮箱与账户密码，却随手把机场面板复制出的那一长串“订阅地址（Subscribe URL）”直接发给网友，或者随意粘贴到搜索引擎里搜出的陌生第三方“在线订阅转换网站”中。"
+        ],
+        "bullets": [
+          "订阅地址等同于凭证本身：市面上绝大多数通用面板的订阅链接内均含有一段独立校验 Token，无需知道你的登录密码，任何拿到该 URL 的人都可以直接拉取你的全部可用节点并消耗你的流量余额，甚至可能引发并发封号风险。",
+          "谨慎使用不明公共订阅转换后端：当你把原订阅贴进未知第三方网站的转换框时，对方的后台服务器会完整接收并缓存你的原始订阅 Token 及节点服务器列表。",
+          "安全做法：优先直接使用客户端原生支持的原格式订阅（例如 Mihomo / Clash 专属订阅链路）；若确有格式调整需求，应优先使用受信任客户端内部自带的本地覆写脚本（Parser / Override），而非把链接交给外部不明网页。"
+        ]
+      },
+      {
+        "id": "leak-remediation",
+        "heading": "三、发现流量异常暴增或怀疑订阅泄露时的紧急止损流程",
+        "paragraphs": [
+          "如果平时每日仅消耗 1GB，某天突然发现面板流量暴涨数十 GB，切勿只修改登录密码就以为高枕无忧（因为旧 Token 在客户端或外部机器里依然有效）。请按以下标准步骤处置："
+        ],
+        "codeBlock": {
+          "label": "客户端流量保护与疑似泄露自检步骤清单",
+          "code": "1. 登录官网用户后台，进入【我的订阅 / 安全设置】区域。\n2. 点击【重置订阅链接 / 更换 UUID / 重置节点密码】（最关键一步）。\n3. 查看当前【客户端规则模式】是否被误切换成了【全局代理（Global）】。\n4. 检查是否误连高倍率节点，并将最新生成的干净订阅重新导入个人可信设备。"
+        },
+        "callout": {
+          "title": "本地文件隔离提醒",
+          "text": "切勿把包含完整节点订阅 URL 或个人 UUID 的 YAML 配置文件上传至公开 GitHub Gist、网盘分享夹或公开技术问答社区，分享配置片段截图前务必打码或用 `REPLACE_WITH_TOKEN` 脱敏。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": "同一套订阅在电脑和手机各跑一半流量，是否需要单独核对倍率？",
+        "answer": "是的。所有设备共享同一账号的总配额池，并且统一按照当前连接的具体节点后缀标注倍率合计扣减。"
+      },
+      {
+        "question": "为什么官网更新密码后，别人拿我以前分享过的订阅链接还是能连上节点？",
+        "answer": "绝大多数机场架构中，“登录账户密码”与“节点连接凭证/订阅 Token”是分开存储验证的。必须执行“重置订阅链接及节点认证密钥”才能彻底使旧泄露链接失效。"
+      },
+      {
+        "question": "如果只需要月度 60GB 到 150GB 且想避开高倍率损耗怎么办？",
+        "answer": "建议先通过站内 /compare/（套餐横向对比工具）选定预算内真实档位，结合首月最小月付套餐进入官方后台直观确认不同地区节点的默认倍率标记。"
+      }
+    ]
+  }
+]

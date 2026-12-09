@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-labelledby="hy2-title">
+  <title id="hy2-title">Hysteria2 基于 QUIC 的 UDP 多路复用与拥塞控制工作原理图</title>
+  <defs>
+    <marker id="hy-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#183B35"/>
+    </marker>
+  </defs>
+  <rect width="760" height="360" rx="12" fill="#F7F8F5" stroke="#E4E9E3"/>
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">Hysteria2 工作原理对比：传统 TCP 队头阻塞 vs QUIC 独立流控</text>
+  <text x="28" y="55" font-size="12" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">伪装标准 HTTP/3 特征 · Brutal 机制适应随机丢包但对运营商 UDP QoS 敏感</text>
+
+  <!-- 上栏：传统 TCP -->
+  <rect x="28" y="76" width="704" height="106" rx="10" fill="#FFFFFF" stroke="#E4E9E3"/>
+  <rect x="42" y="90" width="110" height="24" rx="12" fill="#EEF2EC"/>
+  <text x="97" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#4F5E56" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">传统 TCP 代理</text>
+  <text x="166" y="106" font-size="13" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">单连接严格保序：1 个包丢失引发后续数据包集体等待重传</text>
+
+  <rect x="42" y="126" width="150" height="40" rx="6" fill="#F0F3EE" stroke="#CFD7CE"/>
+  <text x="117" y="150" text-anchor="middle" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">多路请求复用同条 TCP</text>
+  <line x1="192" y1="146" x2="236" y2="146" stroke="#183B35" stroke-width="2" marker-end="url(#hy-arr)"/>
+  <rect x="242" y="126" width="215" height="40" rx="6" fill="#FDF8F5" stroke="#C56A3D"/>
+  <text x="349" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">遇到公网随机丢包（Packet #2）</text>
+  <text x="349" y="160" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">队头阻塞 · 窗口大幅回退</text>
+  <line x1="457" y1="146" x2="500" y2="146" stroke="#183B35" stroke-width="2" marker-end="url(#hy-arr)"/>
+  <rect x="506" y="126" width="210" height="40" rx="6" fill="#F0F3EE" stroke="#CFD7CE"/>
+  <text x="611" y="150" text-anchor="middle" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">弱网下吞吐停顿感知明显</text>
+
+  <!-- 下栏：Hysteria2 -->
+  <rect x="28" y="198" width="704" height="118" rx="10" fill="#FFFFFF" stroke="#183B35" stroke-width="2"/>
+  <rect x="42" y="212" width="124" height="24" rx="12" fill="#183B35"/>
+  <text x="104" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">Hysteria2 (QUIC)</text>
+  <text x="180" y="228" font-size="13" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">UDP 之上各自独立流交付 + HTTP/3 外衣 + 速率稳定控制</text>
+
+  <rect x="42" y="248" width="160" height="50" rx="6" fill="rgba(24,59,53,0.08)" stroke="#183B35"/>
+  <text x="122" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">QUIC 独立并发子流</text>
+  <text x="122" y="287" text-anchor="middle" font-size="11" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">单流丢包不阻塞其它并发流</text>
+
+  <line x1="202" y1="273" x2="238" y2="273" stroke="#183B35" stroke-width="2" marker-end="url(#hy-arr)"/>
+
+  <rect x="244" y="248" width="232" height="50" rx="6" fill="rgba(24,59,53,0.08)" stroke="#183B35"/>
+  <text x="360" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">Brutal 设定带宽 + 端口跳跃</text>
+  <text x="360" y="287" text-anchor="middle" font-size="11" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">按 up/down 声明速率快速重传</text>
+
+  <line x1="476" y1="273" x2="508" y2="273" stroke="#183B35" stroke-width="2" marker-end="url(#hy-arr)"/>
+
+  <rect x="514" y="248" width="202" height="50" rx="6" fill="#FDF8F5" stroke="#C56A3D"/>
+  <text x="615" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">注意本地 UDP 限制边界</text>
+  <text x="615" y="287" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">校园/企业阻断 UDP 时切回 TCP</text>
+
+  <text x="380" y="342" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">实测可用性仍受本地三网出口与节点并发影响，勿将 up/down 数值盲目设为远超物理宽带上限</text>
+</svg>

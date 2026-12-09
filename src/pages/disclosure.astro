@@ -4,12 +4,17 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const pageTitle = '商业推广披露 - 客观参数与推广佣金分离原则 | 2027梯子上网';
+const pageTitle = '商业推广披露 - 客观参数与推广佣金分离原则 - 2027梯子上网';
 const pageDescription =
   '2027梯子上网商业推广披露准则：严格区分普通品牌介绍、编辑独立测评、推广链接、已确认推广成交与实际佣金收入，坚持点击量不等于订单或收入。';
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/disclosure/">
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/disclosure/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '商业推广披露' }]}
+>
   <SiteHeader />
   <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '商业推广披露' }]} />
 
@@ -51,7 +56,7 @@ const pageDescription =
 
         <h2>站内标注规范</h2>
         <p>
-          当未来接入品牌数据库与详情页时，凡页面中包含商业推广链接或存在品牌合作关系的条目，均会在明显位置提供清晰标注，确保读者在阅读测评与点击外部链接前充分知情。
+          目前本站已接通 20 家机场正式档案与 57 款套餐数据库，凡包含商业推广链接（统一经由站内 <code>/go/</code> 路径标明 <code>rel="nofollow sponsored noopener noreferrer"</code>）或存在品牌合作关系的页面，均在显著位置提供明确披露说明，确保读者在阅读评测与点击外部链接前充分知情。
         </p>
 
         <div class="mt-8 flex flex-wrap gap-3">

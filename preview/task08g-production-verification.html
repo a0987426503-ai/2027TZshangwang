@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 08-G Cloudflare Production 部署核验报告 - 2027梯子上网</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 18px; font-weight: 700; color: #C56A3D; }
+    .warn { border-left: 4px solid #C56A3D; background: #FDF8F5; }
+    .table-wrap { overflow-x: auto; border: 1px solid #E4E9E3; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 13px; }
+    th { background: #F0F3EE; text-align: left; padding: 10px 12px; border-bottom: 1px solid #E4E9E3; }
+    td { padding: 10px 12px; border-bottom: 1px solid #E4E9E3; vertical-align: top; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 08-G：Cloudflare Production 部署核验报告</h1>
+      <p><strong>目标仓库</strong>：<code>a0987426503-ai/2027TZshangwang</code> ｜ <strong>目标提交</strong>：<code>895bf5d</code> ｜ <strong>核验时间</strong>：2026-12-09T19:53+08:00</p>
+      <div class="stats">
+        <div class="stat"><div>Cloudflare Dashboard</div><div class="num">未登录（受阻）</div></div>
+        <div class="stat"><div>Pages.dev 线上结果</div><div class="num">NXDOMAIN / 缺真实URL</div></div>
+        <div class="stat"><div>正式域名结果</div><div class="num">TLS 握手失败</div></div>
+        <div class="stat"><div>HTTPS 证书状态</div><div class="num">未签发 / 未激活</div></div>
+        <div class="stat"><div>302 实际状态</div><div class="num">线上未达（待测）</div></div>
+      </div>
+    </div>
+
+    <div class="card warn">
+      <h2>一、Pages.dev 线上结果（严格实情，未用本地结果冒充）</h2>
+      <ul>
+        <li><strong>Dashboard 访问限制</strong>：本机执行环境下未配置 Cloudflare 账号凭据（<code>wrangler whoami</code> 返回 <code>You are not authenticated</code>），且无远程 Chrome 登录态，因此<strong>无法登录 Cloudflare Dashboard</strong> 查阅 <code>Workers &amp; Pages → 2027tzshangwang → Deployments</code> 中 Commit <code>895bf5d</code> 的 <code>Ready</code> 状态与实际分配的 <code>*.pages.dev</code> 预览域名。</li>
+        <li><strong><code>2027tzshangwang.pages.dev</code> 实测</strong>：通过 Cloudflare DoH（<code>cloudflare-dns.com</code>）查询 <code>2027tzshangwang.pages.dev</code> 返回 <strong><code>Status: 3 (NXDOMAIN)</code></strong>，表明该三级域名尚不存在（Pages 项目可能使用了带随机后缀或其他项目名，如 <code>2027tzshangwang-xxx.pages.dev</code>，或尚未完成创建）。</li>
+        <li><strong>结果</strong>：Pages.dev 上的 7 项线上检查（首页 20/20、排行榜 20 家、20 个详情页、<code>/go/huanqiuti/</code> 302、Location 一致性、404、sitemap/robots）<strong>暂未能执行线上实测</strong>，等待您提供 Cloudflare 分配的真实 <code>*.pages.dev</code> URL。</li>
+      </ul>
+    </div>
+
+    <div class="card warn">
+      <h2>二、正式域名结果（<code>https://2027tizishangwang.blog/</code>）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对照目标</th><th>实测命令 / 工具</th><th>实际返回结果</th><th>结论</th></tr></thead>
+          <tbody>
+            <tr><td><code>https://www.cloudflare.com/</code></td><td><code>curl.exe --ssl-no-revoke -I</code></td><td><code>HTTP/1.1 200 OK</code></td><td>本地代理与至 Cloudflare TLS 链路正常</td></tr>
+            <tr><td><code>https://github.com/</code></td><td><code>curl.exe -I</code></td><td><code>HTTP/1.1 200 OK</code></td><td>本地网络出口正常</td></tr>
+            <tr><td><code>https://2027tizishangwang.blog/</code></td><td><code>curl.exe --ssl-no-revoke -I</code></td><td><code>curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed</code></td><td>正式域名 TLS 握手被关闭</td></tr>
+            <tr><td><code>https://2027tizishangwang.blog/</code></td><td>无头 Chrome 访问</td><td><code>net::ERR_CONNECTION_CLOSED</code></td><td>浏览器无法建立安全连接</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>三、HTTPS 证书与 DNS 状态诊断</h2>
+      <ul>
+        <li><strong>Cloudflare 权威 NS</strong>：已由 Cloudflare 托管（<code>cory.ns.cloudflare.com</code> / <code>dns.cloudflare.com</code>）。</li>
+        <li><strong>DNS 记录差异</strong>：<code>cloudflare-dns.com</code> 返回 <code>172.67.218.62</code> 与 <code>104.21.83.86</code>；但 <code>dns.google</code> 仅返回 SOA 记录，尚未返回 A 记录。</li>
+        <li><strong>TLS 证书状态</strong>：直连 Cloudflare 节点 <code>104.21.83.86:443</code>（SNI <code>2027tizishangwang.blog</code>）返回 <code>ECONNRESET</code>（握手前即断开），说明该域名在 Cloudflare 的 <strong>Pages Custom Domain 绑定或 Universal SSL / Edge Certificate 尚未签发激活</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>四、302 实际状态与排查建议</h2>
+      <ul>
+        <li><strong>线上 302 实测状态</strong>：因正式域名 TLS 握手失败且真实 <code>*.pages.dev</code> 二级地址未在本地可获取（<code>2027tzshangwang.pages.dev</code> 为 <code>NXDOMAIN</code>），<strong>线上 302 目前均未完成实测验证</strong>（严格未以本地 <code>wrangler pages dev</code> 结果冒充线上状态）。</li>
+        <li><strong>需负责人确认的操作</strong>：
+          <ol>
+            <li>在 Cloudflare Dashboard → <strong>Workers &amp; Pages</strong> 中确认项目名及实际分配的 <strong><code>*.pages.dev</code> 地址</strong>（并确认 Commit <code>895bf5d</code> 状态为 <code>Success / Ready</code>）；</li>
+            <li>在 <strong>Custom domains</strong> 中确认 <code>2027tizishangwang.blog</code> 已绑定且状态为 <strong>Active</strong>，SSL/TLS 设为 <strong>Full (strict)</strong> 且 Edge Certificates 显示 <strong>Active</strong>；</li>
+            <li>将 Cloudflare 控制台显示的真实 <code>*.pages.dev</code> 地址发给我，或待 Custom domain 显示 Active 后回复，我即可立即完成全部线上实测。</li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

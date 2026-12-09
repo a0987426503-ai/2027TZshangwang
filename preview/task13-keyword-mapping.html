@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TASK 13-2：全站 56 个 URL 关键词分配与防蚕食映射表 - 2027梯子上网</title>
+<style>
+  :root { --bg:#F7F8F5; --surface:#FFFFFF; --subtle:#F0F3EE; --primary:#183B35; --accent:#C56A3D; --text:#25312C; --heading:#16231E; --muted:#6B7C73; --border:#E4E9E3; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 20px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+  .wrap { max-width:1240px; margin:0 auto; }
+  h1,h2,h3 { color:var(--heading); margin-top:0; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:14px; }
+  .stat { background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+  .stat span { font-size:12px; color:var(--muted); display:block; }
+  .stat b { font-size:20px; color:var(--primary); }
+  .nav-pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .nav-pills a { text-decoration:none; font-size:12px; font-weight:600; padding:6px 12px; border-radius:6px; border:1px solid var(--border); background:var(--surface); color:var(--primary); }
+  .nav-pills a:hover { background:var(--subtle); }
+  .tbl-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; background:var(--surface); }
+  th, td { border-bottom:1px solid var(--border); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--subtle); color:var(--heading); font-weight:700; white-space:nowrap; }
+  tr:nth-child(even) td { background:rgba(240,243,238,0.35); }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:12px; background:var(--subtle); padding:2px 5px; border-radius:4px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
+  .b-ok { background:rgba(24,59,53,0.1); color:var(--primary); }
+  .b-warn { background:rgba(197,106,61,0.13); color:#9E4E27; }
+  .b-muted { background:#EEF2EC; color:#4F5E56; }
+  .notice { border-left:4px solid var(--accent); background:#FDF8F5; padding:12px 16px; border-radius:6px; font-size:13px; margin:14px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav-pills">
+    <a href="./task13-final-report.html">综合总报告</a>
+    <a href="./task13-keyword-map.html">四大关键词总库</a>
+    <a href="./task13-keyword-mapping.html">56页URL映射与防蚕食</a>
+    <a href="./task13-content-gap.html">内容缺口分析</a>
+    <a href="./task13-content-calendar.html">30天运营日历</a>
+    <a href="./task13-seo-audit.html">全站SEO真实审计</a>
+  </nav>
+  <div class="card">
+    <h1>TASK 13-2：全站 56 个 URL 关键词分配与防蚕食映射表</h1>
+    <p style="color:var(--muted);margin:6px 0 0;">逐页锁定唯一核心主关键词与搜索意图边界，重点避免“品牌档案页”与“深度评测文章”内部互相竞争 ｜ 生成日期：2026-12-09 ｜ 站点：<code>https://2027tizishangwang.blog</code></p>
+  </div>
+  
+    <div class="card">
+      <div class="notice"><strong>防关键词蚕食（Cannibalization）架构规则：</strong><br/>
+      20 家机场均同时拥有 <code>/brands/{brandId}/</code>（档案详情）与 <code>/reviews/{brandId}/</code>（评测全文）。本映射表严格将前者定位为「套餐价格、优惠码与官网直达（Transactional）」，后者定位为「怎么样、优缺点分析、适用人群与 FAQ（Commercial Investigation）」，二者标题、H1 及正文中保持双向互链而不争夺相同核心查询意图。</div>
+    </div>
+    <div class="card">
+      <h2>全站 56 页 URL 分配明细（100% 全覆盖，主关键词唯一）</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>目标 URL</th><th>页面类型</th><th>唯一核心主关键词</th><th>辅助延伸词</th><th>搜索意图</th><th>防蚕食边界策略</th></tr></thead>
+          <tbody>
+            <tr>
+                  <td><code>/</code></td>
+                  <td>homepage</td>
+                  <td><strong>2027梯子上网</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：2027梯子上网 - 机场品牌评测、套餐参数对比与网络技术博客</div></td>
+                  <td style="font-size:12px;">网络技术与机场评测 · 代理协议知识 · 20家机场档案入口</td>
+                  <td><span class="badge b-ok">导航意图</span></td>
+                  <td style="font-size:12px;">全站最高权威导航门户，向 /ranking/、/compare/、/reviews/、/knowledge/ 分流，不直接与排行榜抢“机场推荐”主词。</td>
+                </tr><tr>
+                  <td><code>/ranking/</code></td>
+                  <td>ranking</td>
+                  <td><strong>2027机场排行榜</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：机场品牌排行榜与评测参数汇总 - 20家机场横向对比 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">20家机场推荐 · 机场优惠码汇总 · 固定席位与种子排序榜单</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">主攻榜单/排行意图；仅展示概览与参数抽屉，不抢夺 /compare/ 的多维选表长尾与单品牌评测长尾。</td>
+                </tr><tr>
+                  <td><code>/compare/</code></td>
+                  <td>compare</td>
+                  <td><strong>机场套餐横向对比</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：机场套餐横向对比与价格比较 - 月付年付不限时方案核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">57款机场套餐比价 · 月付年付不限时套餐筛选 · 多品牌并排对比</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">专攻价格、周期、配额交互式并排比价意图，不输出主榜单排名逻辑。</td>
+                </tr><tr>
+                  <td><code>/reviews/</code></td>
+                  <td>reviews_hub</td>
+                  <td><strong>机场品牌深度评测专栏</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：机场品牌评测文章专栏 - 原创实测框架与档案目录 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">IEPL机场测评目录 · Trojan协议机场评测 · 20家机场评测报告</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">评测栏目聚合枢纽页，承接按协议/周期过滤的目录查询，向下分发 20 篇品牌详情评测权重。</td>
+                </tr><tr>
+                  <td><code>/knowledge/</code></td>
+                  <td>knowledge_hub</td>
+                  <td><strong>网络技术与机场知识中心</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：知识中心 - 机场入门、代理协议、套餐选择与排障原创指南 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">机场入门教程汇总 · 代理协议科普 · 规则分流与排障指南</td>
+                  <td><span class="badge b-ok">信息学习</span></td>
+                  <td style="font-size:12px;">纯信息型知识枢纽，系统组织 6 大分类入门、协议、选型、配置、隐私、排障教程。</td>
+                </tr><tr>
+                  <td><code>/about/</code></td>
+                  <td>trust_page</td>
+                  <td><strong>关于2027梯子上网</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：关于本站 - 网络技术与机场品牌评测媒体定位 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">独立网络技术评测原则 · 透明测评说明</td>
+                  <td><span class="badge b-ok">导航意图</span></td>
+                  <td style="font-size:12px;">E-E-A-T 品牌信任页面，不参与商业词竞争。</td>
+                </tr><tr>
+                  <td><code>/contact/</code></td>
+                  <td>trust_page</td>
+                  <td><strong>联系2027梯子上网</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：联系本站 - 商务合作、内容纠错与资料更新 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">内容纠错反馈 · 品牌参数更新提交</td>
+                  <td><span class="badge b-ok">导航意图</span></td>
+                  <td style="font-size:12px;">品牌联系与资料纠错入口页，强化站内可信度。</td>
+                </tr><tr>
+                  <td><code>/disclaimer/</code></td>
+                  <td>trust_page</td>
+                  <td><strong>2027梯子上网免责声明</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：免责声明 - 信息参考与合规使用说明 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">第三方服务合规边界 · 信息参考声明</td>
+                  <td><span class="badge b-ok">导航意图</span></td>
+                  <td style="font-size:12px;">合规基础页，不设搜索流量目标。</td>
+                </tr><tr>
+                  <td><code>/privacy/</code></td>
+                  <td>trust_page</td>
+                  <td><strong>2027梯子上网隐私政策</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：隐私政策 - 访问日志、Cookie 与数据保护说明 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">访问日志与Cookie说明 · 站内隐私边界</td>
+                  <td><span class="badge b-ok">导航意图</span></td>
+                  <td style="font-size:12px;">合规基础页，不设搜索流量目标。</td>
+                </tr><tr>
+                  <td><code>/disclosure/</code></td>
+                  <td>trust_page</td>
+                  <td><strong>商业推广披露与评测独立性声明</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：商业推广披露 - 客观参数与推广佣金分离原则 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">AFF推广佣金披露 · 客观参数分离准则</td>
+                  <td><span class="badge b-ok">导航意图</span></td>
+                  <td style="font-size:12px;">核心透明披露页面，支撑全站 /go/ 外链商业合规。</td>
+                </tr><tr>
+                  <td><code>/brands/huanqiuti/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>环球梯套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：环球梯评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">环球梯优惠码 HQ66 · 环球梯协议与线路参数 · 环球梯官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/huanqiuti/ 直达），避免去抢“环球梯怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/dalaoyun/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>大佬云套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：大佬云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">大佬云优惠码 dly88 · 大佬云协议与线路参数 · 大佬云官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/dalaoyun/ 直达），避免去抢“大佬云怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/yunjixiexian/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>云界线套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：云界线评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">云界线优惠码 yjx888 · 云界线协议与线路参数 · 云界线官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/yunjixiexian/ 直达），避免去抢“云界线怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/shenxingjiasu/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>神行加速套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：神行加速评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">神行加速优惠码 sx0077 · 神行加速协议与线路参数 · 神行加速官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/shenxingjiasu/ 直达），避免去抢“神行加速怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/liulianyuan/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>榴莲云套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：榴莲云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">榴莲云优惠码 ll88 · 榴莲云协议与线路参数 · 榴莲云官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/liulianyuan/ 直达），避免去抢“榴莲云怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/shandianshu/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>闪电鼠套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：闪电鼠评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">闪电鼠优惠码 sds88 · 闪电鼠协议与线路参数 · 闪电鼠官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/shandianshu/ 直达），避免去抢“闪电鼠怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/jilian/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>极连云套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：极连云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">极连云优惠码 JLY888 · 极连云协议与线路参数 · 极连云官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/jilian/ 直达），避免去抢“极连云怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/guangsuyun/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>光速云套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：光速云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">光速云优惠码 · 光速云协议与线路参数 · 光速云官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/guangsuyun/ 直达），避免去抢“光速云怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/yinxingren/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>隐形人套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：隐形人评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">隐形人优惠码 · 隐形人协议与线路参数 · 隐形人官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/yinxingren/ 直达），避免去抢“隐形人怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/feiv/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>飞V套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：飞V评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">飞V优惠码 · 飞V协议与线路参数 · 飞V官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/feiv/ 直达），避免去抢“飞V怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/shanyue/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>闪跃套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：闪跃评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">闪跃优惠码 · 闪跃协议与线路参数 · 闪跃官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/shanyue/ 直达），避免去抢“闪跃怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/lingdongyun/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>灵动云套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：灵动云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">灵动云优惠码 · 灵动云协议与线路参数 · 灵动云官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/lingdongyun/ 直达），避免去抢“灵动云怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/tiziyun/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>梯子云套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：梯子云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">梯子云优惠码 · 梯子云协议与线路参数 · 梯子云官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/tiziyun/ 直达），避免去抢“梯子云怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/muguangjiasu/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>暮光加速套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：暮光加速评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">暮光加速优惠码 · 暮光加速协议与线路参数 · 暮光加速官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/muguangjiasu/ 直达），避免去抢“暮光加速怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/langwang/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>浪网套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：浪网评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">浪网优惠码 · 浪网协议与线路参数 · 浪网官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/langwang/ 直达），避免去抢“浪网怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/guangnianti/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>光年梯套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：光年梯评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">光年梯优惠码 GNT80 · 光年梯协议与线路参数 · 光年梯官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/guangnianti/ 直达），避免去抢“光年梯怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/kexin/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>可信云套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：可信云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">可信云优惠码 kxy80 · 可信云协议与线路参数 · 可信云官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/kexin/ 直达），避免去抢“可信云怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/sujie/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>速界套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：速界评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">速界优惠码 sujie888 · 速界协议与线路参数 · 速界官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/sujie/ 直达），避免去抢“速界怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/bianyuan/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>边缘节点套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：边缘节点评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">边缘节点优惠码 xk808 · 边缘节点协议与线路参数 · 边缘节点官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/bianyuan/ 直达），避免去抢“边缘节点怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/brands/kuaili/</code></td>
+                  <td>brand_archive</td>
+                  <td><strong>快狸套餐价格与官网入口</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：快狸评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">快狸优惠码 kl888 · 快狸协议与线路参数 · 快狸官网直达</td>
+                  <td><span class="badge b-ok">交易/档案意图</span></td>
+                  <td style="font-size:12px;">聚焦交易与档案查询（真实套餐表、优惠码、/go/kuaili/ 直达），避免去抢“快狸怎么样”深度分析意图。</td>
+                </tr><tr>
+                  <td><code>/reviews/huanqiuti/</code></td>
+                  <td>review_article</td>
+                  <td><strong>环球梯怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：环球梯深度档案与套餐解析 - IEPL与VLESS配置、优惠码HQ66及待验证说明 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">环球梯优缺点与适用人群 · 环球梯月付年付对比分析 · 环球梯常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/huanqiuti/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/dalaoyun/</code></td>
+                  <td>review_article</td>
+                  <td><strong>大佬云怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：大佬云深度评测与套餐价格解析 - 3档方案对比、IEPL/VLESS架构及优惠码dly88核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">大佬云优缺点与适用人群 · 大佬云月付年付对比分析 · 大佬云常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/dalaoyun/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/yunjixiexian/</code></td>
+                  <td>review_article</td>
+                  <td><strong>云界线怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：云界线深度评测与套餐解析 - 22元150GB月付、96元年付及yjx888优惠码核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">云界线优缺点与适用人群 · 云界线月付年付对比分析 · 云界线常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/yunjixiexian/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/shenxingjiasu/</code></td>
+                  <td>review_article</td>
+                  <td><strong>神行加速怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：神行加速深度评测与套餐解析 - 23元120GB月付、96元年付及sx0077优惠码校对 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">神行加速优缺点与适用人群 · 神行加速月付年付对比分析 · 神行加速常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/shenxingjiasu/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/liulianyuan/</code></td>
+                  <td>review_article</td>
+                  <td><strong>榴莲云怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：榴莲云深度评测与套餐解析 - 24元140GB月付、96元年付及ll88优惠码核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">榴莲云优缺点与适用人群 · 榴莲云月付年付对比分析 · 榴莲云常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/liulianyuan/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/shandianshu/</code></td>
+                  <td>review_article</td>
+                  <td><strong>闪电鼠怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：闪电鼠深度评测与套餐解析 - 22元120GB月付、96元年付及sds88优惠码校对 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">闪电鼠优缺点与适用人群 · 闪电鼠月付年付对比分析 · 闪电鼠常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/shandianshu/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/jilian/</code></td>
+                  <td>review_article</td>
+                  <td><strong>极连云怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：极连云评测与套餐解析 - 9.9元60GB月付、Trojan协议与JLY888优惠码核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">极连云优缺点与适用人群 · 极连云月付年付对比分析 · 极连云常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/jilian/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/guangsuyun/</code></td>
+                  <td>review_article</td>
+                  <td><strong>光速云怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：光速云评测与套餐解析 - 18元100GB月付、28元200GB与96元年付解析 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">光速云优缺点与适用人群 · 光速云月付年付对比分析 · 光速云常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/guangsuyun/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/yinxingren/</code></td>
+                  <td>review_article</td>
+                  <td><strong>隐形人怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：隐形人评测与套餐解析 - 360GB月付、109元年付及229元不限时流量包解析 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">隐形人优缺点与适用人群 · 隐形人月付年付对比分析 · 隐形人常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/yinxingren/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/feiv/</code></td>
+                  <td>review_article</td>
+                  <td><strong>飞V怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：飞V评测与套餐解析 - 800GB大流量月付、IEPL/BGP架构与189元不限时包核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">飞V优缺点与适用人群 · 飞V月付年付对比分析 · 飞V常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/feiv/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/shanyue/</code></td>
+                  <td>review_article</td>
+                  <td><strong>闪跃怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：闪跃评测与档案解析 - 2027官网实时弹性专线、VLESS协议与无预设报价说明 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">闪跃优缺点与适用人群 · 闪跃月付年付对比分析 · 闪跃常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/shanyue/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/lingdongyun/</code></td>
+                  <td>review_article</td>
+                  <td><strong>灵动云怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：灵动云评测与套餐解析 - 双协议IEPL、20元100GB月付及70GB整年包解读 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">灵动云优缺点与适用人群 · 灵动云月付年付对比分析 · 灵动云常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/lingdongyun/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/tiziyun/</code></td>
+                  <td>review_article</td>
+                  <td><strong>梯子云怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：梯子云评测与套餐解析 - 89元年付保活、169元不限时包与四档IEPL对比 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">梯子云优缺点与适用人群 · 梯子云月付年付对比分析 · 梯子云常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/tiziyun/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/muguangjiasu/</code></td>
+                  <td>review_article</td>
+                  <td><strong>暮光加速怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：暮光加速评测与套餐解析 - IPLC/BGP双线、40元300GB月付及109元年付解读 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">暮光加速优缺点与适用人群 · 暮光加速月付年付对比分析 · 暮光加速常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/muguangjiasu/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/langwang/</code></td>
+                  <td>review_article</td>
+                  <td><strong>浪网怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：浪网评测与套餐解析 - 30元至70元大流量月付、双协议及119元年付核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">浪网优缺点与适用人群 · 浪网月付年付对比分析 · 浪网常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/langwang/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/kexin/</code></td>
+                  <td>review_article</td>
+                  <td><strong>可信云怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：可信云评测与套餐解析 - 15元60GB月付、25元150GB与kxy80优惠码核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">可信云优缺点与适用人群 · 可信云月付年付对比分析 · 可信云常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/kexin/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/sujie/</code></td>
+                  <td>review_article</td>
+                  <td><strong>速界怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：速界评测与套餐解析 - 15元体验月付、90元年付每月70GB及sujie888核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">速界优缺点与适用人群 · 速界月付年付对比分析 · 速界常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/sujie/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/bianyuan/</code></td>
+                  <td>review_article</td>
+                  <td><strong>边缘节点怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：边缘节点评测与套餐解析 - IPLC专线、15元50GB月付及xk808优惠码核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">边缘节点优缺点与适用人群 · 边缘节点月付年付对比分析 · 边缘节点常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/bianyuan/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/kuaili/</code></td>
+                  <td>review_article</td>
+                  <td><strong>快狸怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：快狸评测与套餐解析 - 15元30至50GB月付、120元年付及kl888优惠码核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">快狸优缺点与适用人群 · 快狸月付年付对比分析 · 快狸常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/kuaili/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/reviews/guangnianti/</code></td>
+                  <td>review_article</td>
+                  <td><strong>光年梯怎么样 深度评测</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：光年梯评测与套餐解析 - 18元110GB月付、89元年付及GNT80优惠码核验 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">光年梯优缺点与适用人群 · 光年梯月付年付对比分析 · 光年梯常见问题FAQ</td>
+                  <td><span class="badge b-ok">商业调查</span></td>
+                  <td style="font-size:12px;">聚焦深度评估、适用场景与 FAQ，在文章顶部与侧栏直接导流至 /brands/guangnianti/，形成“评估→查价/购买”闭环，零自相蚕食。</td>
+                </tr><tr>
+                  <td><code>/knowledge/airport-basics-guide/</code></td>
+                  <td>knowledge_guide</td>
+                  <td><strong>机场订阅链接是什么 新手怎么安全试线</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：机场入门指南 - 订阅链接原理、IEPL专线概念与首月试线规范 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">机场入门指南 · IEPL/IPLC基础概念 · 首月试线四步法</td>
+                  <td><span class="badge b-ok">信息学习</span></td>
+                  <td style="font-size:12px;">对应单一明确的信息型技术子主题（分类：机场入门指南），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。</td>
+                </tr><tr>
+                  <td><code>/knowledge/proxy-protocols-vless-trojan/</code></td>
+                  <td>knowledge_guide</td>
+                  <td><strong>VLESS与Trojan协议原理及内核差异</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：代理协议知识 - VLESS 与 Trojan 技术特性、客户端内核及版本选型 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">代理协议知识 · VLESS TLS握手机制 · Mihomo内核兼容性</td>
+                  <td><span class="badge b-ok">信息学习</span></td>
+                  <td style="font-size:12px;">对应单一明确的信息型技术子主题（分类：代理协议知识），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。</td>
+                </tr><tr>
+                  <td><code>/knowledge/how-to-choose-plans/</code></td>
+                  <td>knowledge_guide</td>
+                  <td><strong>机场每月重置和年度总量怎么选</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：机场套餐选择指南 - 月重置、年度总量与一次性不限时流量包区别 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">机场套餐计费周期 · 96元年付60GB适用性 · 一次性不限时对比逻辑</td>
+                  <td><span class="badge b-ok">信息学习</span></td>
+                  <td style="font-size:12px;">对应单一明确的信息型技术子主题（分类：机场套餐选择），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。</td>
+                </tr><tr>
+                  <td><code>/knowledge/client-routing-dns-setup/</code></td>
+                  <td>knowledge_guide</td>
+                  <td><strong>Clash规则分流与DNS防泄漏配置教程</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：网络连接与客户端配置 - 规则分流设置、DNS 策略与防偷流指南 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">GeoSite规则设计 · Fake-IP与DNS配置 · 规则模式与全局模式区别</td>
+                  <td><span class="badge b-ok">信息学习</span></td>
+                  <td style="font-size:12px;">对应单一明确的信息型技术子主题（分类：网络连接与客户端配置），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。</td>
+                </tr><tr>
+                  <td><code>/knowledge/network-privacy-security/</code></td>
+                  <td>knowledge_guide</td>
+                  <td><strong>代理机场隐私安全边界与日常防护要点</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：网络安全与隐私基础 - TLS 传输边界、订阅保护与终端权限隔离 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">传输加密边界 · HTTPS端到端核验 · 订阅链接账号隔离</td>
+                  <td><span class="badge b-ok">信息学习</span></td>
+                  <td style="font-size:12px;">对应单一明确的信息型技术子主题（分类：网络安全与隐私基础），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。</td>
+                </tr><tr>
+                  <td><code>/knowledge/connection-troubleshooting/</code></td>
+                  <td>knowledge_guide</td>
+                  <td><strong>机场节点连不上与订阅报错排查清单</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">当前Title：常见连接问题排查指南 - 订阅拉取超时、系统时间校验与端口冲突定位 - 2027梯子上网</div></td>
+                  <td style="font-size:12px;">系统时间偏差timeout · 本地端口冲突定位 · 客户端连不通排查</td>
+                  <td><span class="badge b-ok">信息学习</span></td>
+                  <td style="font-size:12px;">对应单一明确的信息型技术子主题（分类：常见连接问题排查），与其他 5 篇知识指南及 20 篇品牌评测严格隔离。</td>
+                </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>TASK 19 全站最终综合验收报告 - 2027梯子上网</title><style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f8f5; color: #25312c; max-width: 1140px; margin: 28px auto; padding: 0 20px; line-height: 1.6; }
+    h1, h2, h3 { color: #183b35; }
+    .card { background: #fff; border: 1px solid #e4e9e3; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid #e4e9e3; padding: 8px 10px; text-align: left; }
+    th { background: #f0f4ef; color: #183b35; }
+    .ok { color: #166534; font-weight: 700; }
+    .warn { color: #9a3412; font-weight: 700; }
+    .bad { color: #991b1b; font-weight: 700; }
+    code { background: #eef2ed; padding: 1px 5px; border-radius: 4px; font-size: 12px; word-break: break-all; }
+  </style></head><body>
+    <h1>TASK 19：2027梯子上网全站最终综合验收报告</h1>
+    <div class="card">
+      <p><strong>最终交付结论：</strong><span class="ok">全站最终验收全部通过（P0/P1/P2 问题数 = 0），具备推送与部署前静态及本地模拟就绪状态</span></p>
+      <ol>
+        <li><strong>全站页面总数：</strong>68 个静态 HTML 页面（67 个可索引页 + 1 个 <code>noindex, follow</code> 搜索页 <code>/search/</code>）+ <code>/search-index.json</code> + 20 个动态 Cloudflare Functions <code>/go/{brandId}/</code>，全部可索引及功能路由 HTTP <code>200</code> / <code>302</code>。</li>
+        <li><strong>品牌和套餐数量：</strong>20 家正式机场品牌、57 条结构化套餐（34 月付 / 17 年付 / 6 一次性；闪跃保持官网实时方案）、24 条原始 AFF 记录（20 家正式映射 + 3 家候选隔离 + 极连云重复记录）。</li>
+        <li><strong>文章数量：</strong>36 篇原创长篇/精简专栏内容（20 篇独立机场评测 + 12 篇知识指南 + 4 篇主题专题）。</li>
+        <li><strong>SEO 检查结果：</strong>0 重复 Title、0 重复 Description、0 H1/层级错误、0 断链、0 孤立页、0 关键词蚕食、0 图片缺失 <code>alt</code>；<code>sitemap.xml</code>（67 条）与 <code>robots.txt</code> 合规。</li>
+        <li><strong>搜索功能检查结果：</strong>全站 115 条索引支持中文、英文 ID、拼音及多关键词检索、分类过滤、纯本地历史及空状态引导，无 AFF 泄漏。</li>
+        <li><strong>安全检查结果：</strong><code>npm audit</code> 0 漏洞，<code>/go/</code> 20/20 防开放重定向 302 且未知 ID 返回 404，安全响应头与 CSP 全站 0 违规，外链安全属性完整。</li>
+        <li><strong>四端响应式结果：</strong>390px、430px、768px、1440px 共 48 次视口检测全部 0 横向溢出，移动端抽屉菜单交互正常。</li>
+        <li><strong>核心数据 SHA-256 结果：</strong>8 份受保护核心 JSON 文件 8/8 与基线哈希逐字一致。</li>
+        <li><strong>尚未解决的问题 / 人工后续事项：</strong>
+          <ul>
+            <li><span class="warn">[已知客观边界]</span> 20 家机场单节点测速、延迟、流媒体与 AI 解锁能力均处于“待核验”真实标注状态，待后续上线后接入独立多地域探针实测更新；闪跃暂无固定套餐报价。</li>
+            <li><span class="warn">[部署边界]</span> 按 TASK 19 约束，本次仅完成本地源码与 Wrangler Dev 模拟验收，尚未推送至 GitHub 或执行 Cloudflare Pages 线上部署与正式域名 DNS/SSL 线上核验（需负责人后续批准推送发布）。</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>核心验收项明细</h2>
+      <table><thead><tr><th>验收维度</th><th>状态</th></tr></thead><tbody>
+        <tr><td><code>hashesOk</code></td><td class="ok">PASS</td></tr><tr><td><code>auditContentZeroFail</code></td><td class="ok">PASS</td></tr><tr><td><code>npmAuditZeroVuln</code></td><td class="ok">PASS</td></tr><tr><td><code>all68Http200</code></td><td class="ok">PASS</td></tr><tr><td><code>seoZeroIssues</code></td><td class="ok">PASS</td></tr><tr><td><code>imgAltComplete</code></td><td class="ok">PASS</td></tr><tr><td><code>extLinkRelSafe</code></td><td class="ok">PASS</td></tr><tr><td><code>sitemapAndRobotsOk</code></td><td class="ok">PASS</td></tr><tr><td><code>all20Go302And404</code></td><td class="ok">PASS</td></tr><tr><td><code>searchIndexLeakZero</code></td><td class="ok">PASS</td></tr><tr><td><code>securityHeadersActive</code></td><td class="ok">PASS</td></tr><tr><td><code>cspZeroViolations</code></td><td class="ok">PASS</td></tr><tr><td><code>home20BrandsShown</code></td><td class="ok">PASS</td></tr><tr><td><code>modalAndMobileNavOk</code></td><td class="ok">PASS</td></tr><tr><td><code>searchFunctionalOk</code></td><td class="ok">PASS</td></tr><tr><td><code>rankingAndCompareOk</code></td><td class="ok">PASS</td></tr><tr><td><code>articleTocProgressDiagramOk</code></td><td class="ok">PASS</td></tr><tr><td><code>wcagCssOk</code></td><td class="ok">PASS</td></tr><tr><td><code>all4ViewportsZeroOverflow</code></td><td class="ok">PASS</td></tr><tr><td><code>zeroRuntimeConsoleNetworkErrors</code></td><td class="ok">PASS</td></tr>
+      </tbody></table>
+      <p style="margin-top:12px;">配套交付：<code>preview/task19-seo-final-report.html</code>、<code>preview/task19-content-integrity-report.html</code>、<code>preview/task19-security-performance-report.html</code>、<code>preview/task19-desktop.png</code>、<code>preview/task19-mobile.png</code></p>
+    </div>
+    </body></html>

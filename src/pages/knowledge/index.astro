@@ -1,0 +1,366 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import {
+  KNOWLEDGE_CATEGORIES,
+  KNOWLEDGE_THEME_LIST,
+  allEnrichedGuides,
+  enrichedKnowledgeArticles,
+} from '../../lib/knowledge';
+
+const themeLinksMap = KNOWLEDGE_THEME_LIST.map((item) => ({
+  theme: item.theme,
+  description: item.description,
+  articles: item.slugs
+    .map((slug) => allEnrichedGuides.find((g) => g.article.slug === slug))
+    .filter((g): g is NonNullable<typeof g> => Boolean(g)),
+}));
+
+const pageTitle = '知识中心 - 机场入门、代理协议、套餐选择与排障原创指南 - 2027梯子上网';
+const pageDescription =
+  '2027梯子上网原创网络技术与机场知识专栏：覆盖机场入门指南、VLESS与Trojan代理协议知识、套餐周期计算、客户端规则分流配置、安全隐私边界及常见连接问题排查。';
+
+const breadcrumbItems = [
+  { label: '首页', href: '/' },
+  { label: '知识中心' },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/knowledge/"
+  pageSchemaType="CollectionPage"
+  breadcrumbs={breadcrumbItems}
+>
+  <SiteHeader />
+  <Breadcrumbs items={breadcrumbItems} />
+
+  <main id="main-content" class="gt-section">
+    <div class="gt-container">
+      <header class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="gt-eyebrow">Knowledge Hub · 6 Core Categories</span>
+          <h1 class="mt-2">网络技术与机场知识中心</h1>
+          <p class="gt-lead">
+            面向新手与技术人员整理的原创基础指南。从订阅机制、传输协议、套餐周期口径、分流规则到安全边界与连接排查，全部基于可核验工程常识撰写，绝不照搬拼凑内容或承诺无依据性能跑分。
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-surface)] px-3.5 py-2 text-xs">
+          <span class="text-[var(--gt-text-muted)]">已发布指南：</span>
+          <span id="knowledge-result-count" class="font-mono font-bold text-[var(--gt-heading)]">
+            {enrichedKnowledgeArticles.length} / {enrichedKnowledgeArticles.length} 篇
+          </span>
+        </div>
+      </header>
+
+      <!-- 分类与关键词筛选条 -->
+      <section
+        class="gt-card mt-6 space-y-4"
+        aria-label="知识文章搜索与分类筛选"
+      >
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+          <div class="md:col-span-6">
+            <label for="knowledge-search-input" class="mb-1.5 block text-xs font-semibold text-[var(--gt-heading)]">
+              关键词搜索知识文章
+            </label>
+            <input
+              id="knowledge-search-input"
+              type="search"
+              placeholder="输入关键词，如：VLESS、Trojan、月重置、分流、DNS、排查"
+              class="gt-input"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="knowledge-category-select" class="mb-1.5 block text-xs font-semibold text-[var(--gt-heading)]">
+              按知识分类筛选
+            </label>
+            <select id="knowledge-category-select" class="gt-input">
+              <option value="all">全部知识分类（{KNOWLEDGE_CATEGORIES.length} 类）</option>
+              {KNOWLEDGE_CATEGORIES.map((cat) => (
+                <option value={cat}>{cat}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="flex items-end md:col-span-2">
+            <button
+              type="button"
+              id="knowledge-reset-btn"
+              class="gt-btn gt-btn-secondary min-h-[44px] w-full text-xs"
+            >
+              清空筛选
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 border-t border-[var(--gt-border)] pt-3" role="group" aria-label="知识分类快捷标签">
+          <button
+            type="button"
+            data-cat-pill="all"
+            aria-pressed="true"
+            class="gt-tag min-h-[44px] cursor-pointer"
+          >
+            全部 ({enrichedKnowledgeArticles.length})
+          </button>
+          {KNOWLEDGE_CATEGORIES.map((cat) => {
+            const count = enrichedKnowledgeArticles.filter((k) => k.article.category === cat).length;
+            return (
+              <button
+                type="button"
+                data-cat-pill={cat}
+                aria-pressed="false"
+                class="gt-tag min-h-[44px] cursor-pointer"
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- 6大专业主题聚合入口 -->
+      <section class="gt-card mt-6" aria-label="六大专业知识主题聚合">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="m-0 text-base font-bold text-[var(--gt-heading)]">六大主题聚合直达（一站式系列阅读）</h2>
+            <p class="mt-0.5 mb-0 text-xs text-[var(--gt-text-muted)]">
+              按工程模块整合知识中心指南与专题文章，点击下方主题标签一键聚合或直接进入对应系列文章。
+            </p>
+          </div>
+          <button type="button" id="theme-filter-clear" class="gt-btn gt-btn-ghost hidden min-h-[44px] text-xs">
+            返回全部分类视图
+          </button>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {themeLinksMap.map((group) => (
+            <div class="rounded-[var(--gt-radius-sm)] border border-[var(--gt-border)] bg-[var(--gt-bg)] p-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  data-theme-btn={group.theme}
+                  aria-pressed="false"
+                  class="gt-tag cursor-pointer font-semibold"
+                >
+                  {group.theme}（{group.articles.length} 篇）
+                </button>
+                <span class="text-[11px] text-[var(--gt-text-muted)]">同主题聚合</span>
+              </div>
+              <p class="mt-2 mb-2 text-xs text-[var(--gt-text-muted)]">{group.description}</p>
+              <ul class="m-0 list-none space-y-1 p-0 text-xs">
+                {group.articles.map((art) => (
+                  <li>
+                    <a href={art.urlPath} class="gt-link font-medium">
+                      {art.hub === 'topics' ? '[专题] ' : ''}
+                      {art.article.title.split('：')[0]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 新手推荐学习路径导引 -->
+      <div class="mt-5 flex flex-wrap items-center gap-2 rounded-[var(--gt-radius-md)] border border-[var(--gt-border)] bg-[var(--gt-surface-subtle)] px-4 py-3 text-xs text-[var(--gt-text-muted)]">
+        <span class="font-semibold text-[var(--gt-heading)]">推荐阅读顺序：</span>
+        <span>01 入门与试线</span>
+        <span>→</span>
+        <span>02 代理协议</span>
+        <span>→</span>
+        <span>03 套餐计费</span>
+        <span>→</span>
+        <span>04 分流与 DNS</span>
+        <span>→</span>
+        <span>05 安全隐私</span>
+        <span>→</span>
+        <span>06 连接排查</span>
+      </div>
+
+      <!-- 知识文章列表 -->
+      <section
+        id="knowledge-grid"
+        class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        aria-label="已发布知识中心指南列表"
+      >
+        {enrichedKnowledgeArticles.map((entry) => (
+          <article
+            class="gt-card gt-card-interactive flex flex-col justify-between gap-4"
+            data-category={entry.article.category}
+            data-theme={entry.theme}
+            data-search={`${entry.article.title} ${entry.article.summary} ${entry.article.category} ${entry.theme} ${entry.article.tags.join(' ')}`.toLowerCase()}
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="gt-badge gt-badge-primary">{entry.article.category}</span>
+                <span class="font-mono text-[var(--gt-text-muted)]">
+                  更新：{entry.article.updatedAt}
+                </span>
+              </div>
+
+              <h2 class="mt-3 text-lg leading-snug">
+                <a
+                  href={`/knowledge/${entry.article.slug}/`}
+                  class="text-[var(--gt-heading)] no-underline hover:text-[var(--gt-primary)]"
+                >
+                  {entry.article.title}
+                </a>
+              </h2>
+
+              <p class="mt-2 text-sm leading-relaxed text-[var(--gt-text-muted)]">
+                {entry.article.summary}
+              </p>
+
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span class="gt-tag">正文 {entry.chineseCharCount} 字 · 约 {Math.max(2, Math.ceil(entry.chineseCharCount / 400))} 分钟</span>
+                {entry.article.tags.slice(0, 3).map((tag) => (
+                  <span class="gt-tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 border-t border-[var(--gt-border)] pt-4">
+              <a
+                href={`/knowledge/${entry.article.slug}/`}
+                class="gt-btn gt-btn-primary min-h-[44px] flex-1 text-xs"
+              >
+                阅读指南全文
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <!-- 空状态 -->
+      <div id="knowledge-empty-state" class="gt-card mt-8 hidden text-center">
+        <div class="text-base font-bold text-[var(--gt-heading)]">未找到匹配的知识指南</div>
+        <p class="mt-1.5 text-sm text-[var(--gt-text-muted)]">
+          请尝试更换关键词，或重置筛选查看全部 {enrichedKnowledgeArticles.length} 篇原创基础指南。
+        </p>
+        <button type="button" id="knowledge-empty-reset" class="gt-btn gt-btn-primary mt-4 min-h-[44px] text-xs">
+          显示全部知识文章
+        </button>
+      </div>
+
+      <!-- 站内其它核心板块联动入口 -->
+      <section class="gt-card mt-10 flex flex-wrap items-center justify-between gap-4 bg-[var(--gt-surface-subtle)]" aria-label="全站内容导航联动">
+        <div>
+          <h2 class="m-0 text-lg">配合使用评测中心与横向对比工具</h2>
+          <p class="mt-1 text-sm text-[var(--gt-text-muted)]">
+            掌握协议与计费规则后，可继续检索 20 家机场独立评测报告、固定排序榜单或 57 款套餐横向明细。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="/topics/" class="gt-btn gt-btn-primary min-h-[44px] text-xs">
+            对比与场景专题（4 篇）
+          </a>
+          <a href="/reviews/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+            20 家评测中心
+          </a>
+          <a href="/ranking/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+            20 家排行榜
+          </a>
+          <a href="/compare/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+            套餐横向对比
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('knowledge-search-input') as HTMLInputElement | null;
+  const catSelect = document.getElementById('knowledge-category-select') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('knowledge-reset-btn');
+  const emptyResetBtn = document.getElementById('knowledge-empty-reset');
+  const grid = document.getElementById('knowledge-grid');
+  const emptyState = document.getElementById('knowledge-empty-state');
+  const countBadge = document.getElementById('knowledge-result-count');
+  const pills = Array.from(document.querySelectorAll('[data-cat-pill]')) as HTMLButtonElement[];
+  const themeBtns = Array.from(document.querySelectorAll('[data-theme-btn]')) as HTMLButtonElement[];
+  const clearThemeBtn = document.getElementById('theme-filter-clear');
+  const cards = grid ? (Array.from(grid.querySelectorAll('article')) as HTMLElement[]) : [];
+  let activeTheme = 'all';
+
+  const applyFilter = () => {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const cat = catSelect?.value || 'all';
+    let visible = 0;
+
+    for (const card of cards) {
+      const cardCat = card.dataset.category || '';
+      const cardTheme = card.dataset.theme || '';
+      const cardSearch = card.dataset.search || '';
+      const matchCat = cat === 'all' || cardCat === cat;
+      const matchTheme = activeTheme === 'all' || cardTheme === activeTheme;
+      const matchQuery = !query || cardSearch.includes(query);
+      const show = matchCat && matchTheme && matchQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    }
+
+    if (countBadge) {
+      countBadge.textContent = `${visible} / ${cards.length} 篇`;
+    }
+    grid?.classList.toggle('hidden', visible === 0);
+    emptyState?.classList.toggle('hidden', visible > 0);
+    clearThemeBtn?.classList.toggle('hidden', activeTheme === 'all');
+
+    for (const pill of pills) {
+      const isSelected = pill.dataset.catPill === cat;
+      pill.setAttribute('aria-pressed', String(isSelected));
+    }
+    for (const tb of themeBtns) {
+      const isSelected = tb.dataset.themeBtn === activeTheme;
+      tb.setAttribute('aria-pressed', String(isSelected));
+    }
+  };
+
+  searchInput?.addEventListener('input', applyFilter);
+  catSelect?.addEventListener('change', applyFilter);
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      if (catSelect && pill.dataset.catPill) {
+        catSelect.value = pill.dataset.catPill;
+        activeTheme = 'all';
+        applyFilter();
+      }
+    });
+  });
+
+  themeBtns.forEach((tb) => {
+    tb.addEventListener('click', () => {
+      const clicked = tb.dataset.themeBtn || 'all';
+      activeTheme = activeTheme === clicked ? 'all' : clicked;
+      if (catSelect) catSelect.value = 'all';
+      applyFilter();
+    });
+  });
+
+  const resetAll = () => {
+    if (searchInput) searchInput.value = '';
+    if (catSelect) catSelect.value = 'all';
+    activeTheme = 'all';
+    applyFilter();
+  };
+
+  clearThemeBtn?.addEventListener('click', resetAll);
+  resetBtn?.addEventListener('click', resetAll);
+  emptyResetBtn?.addEventListener('click', resetAll);
+
+  const initialTheme = new URLSearchParams(window.location.search).get('theme');
+  if (initialTheme && themeBtns.some((b) => b.dataset.themeBtn === initialTheme)) {
+    activeTheme = initialTheme;
+    applyFilter();
+  }
+</script>

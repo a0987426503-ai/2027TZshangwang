@@ -8,35 +8,35 @@ interface Props {
 const defaultScenarios: ScenarioTopic[] = [
   {
     id: 'remote-work',
-    kicker: '专题预留 01',
+    kicker: '场景专题 01',
     title: '跨境研发与远程办公',
-    description: '聚焦代码托管、文档协同、SSH 与视频会议对低抖动与长连接稳定性的需求框架。',
+    description: '聚焦代码托管、Git/SSH 隧道、文档协同与长连接分流配置要点。',
     targetAudience: '面向开发者、远程团队与跨境运营人员',
-    href: '#scenarios',
+    href: '/knowledge/remote-work-ssh-git-proxy/',
   },
   {
     id: 'ai-research',
-    kicker: '专题预留 02',
+    kicker: '场景专题 02',
     title: 'AI 工具与海外文献检索',
-    description: '整理生成式 AI 平台与学术资源访问时的出口一致性、会话保活与分流配置要点。',
+    description: '整理生成式 AI 平台访问时的出口地区锁定、独立策略组隔离与会话保活要点。',
     targetAudience: '面向科研人员、内容创作者与高频 AI 使用者',
-    href: '#scenarios',
+    href: '/topics/ai-access-and-ip-isolation/',
   },
   {
     id: 'multi-device',
-    kicker: '专题预留 03',
-    title: '多端协同与软路由分流',
-    description: '梳理手机、桌面设备与家庭网关之间的规则同步思路，避免重复维护配置。',
+    kicker: '场景专题 03',
+    title: '多端协同与 OpenWrt 软路由分流',
+    description: '梳理手机、桌面设备与家庭旁路由网关之间的规则同步与流控防火墙思路。',
     targetAudience: '面向拥有多台终端的进阶网络用户',
-    href: '#scenarios',
+    href: '/knowledge/openwrt-multi-device-proxy/',
   },
   {
     id: 'onboarding',
-    kicker: '专题预留 04',
-    title: '零基础入门与安全基线',
-    description: '帮助新手理解节点、订阅、规则分流与本地隐私防护的基本概念，降低踩坑概率。',
-    targetAudience: '面向首次接触代理工具链的入门读者',
-    href: '#scenarios',
+    kicker: '场景专题 04',
+    title: '套餐成本、倍率核算与安全基线',
+    description: '结合真实 57 条套餐帮读者算清月付/年付/不限时账面消耗与订阅防泄基线。',
+    targetAudience: '面向首次接触机场或评估续费方案的读者',
+    href: '/topics/annual-and-monthly-tiers/',
   },
 ];
 
@@ -45,27 +45,44 @@ const { scenarios = defaultScenarios } = Astro.props;
 
 <section id="scenarios" class="gt-section border-t border-[var(--gt-border)] bg-[var(--gt-surface)]">
   <div class="gt-container">
-    <div class="max-w-2xl">
-      <span class="gt-eyebrow">Use-Case Hubs</span>
-      <h2 class="mt-2">场景专题规划区</h2>
-      <p class="gt-muted">
-        不同网络场景对带宽、延迟抖动和出口 IP 洁净度的侧重点各不相同。本区域预留四大核心需求专题框架，后续将结合实测数据陆续填充，不预设虚构案例。
-      </p>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <span class="gt-eyebrow">Use-Case Hubs</span>
+        <h2 class="mt-2">场景专题规划区</h2>
+        <p class="gt-muted">
+          不同网络场景对带宽、延迟抖动和出口 IP 洁净度的侧重点各不相同。本区域梳理四大核心需求场景并与对应技术知识指南联动。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="/topics/" class="gt-btn gt-btn-primary min-h-[44px] text-xs">
+          进入对比与场景专题（4 篇）
+        </a>
+        <a href="/compare/" class="gt-btn gt-btn-secondary min-h-[44px] text-xs">
+          按场景筛选 57 款套餐 →
+        </a>
+      </div>
     </div>
 
     <div class="gt-grid-two mt-8">
       {scenarios.map((item) => (
-        <article class="gt-card gt-topic-card">
+        <article class="gt-card gt-card-interactive gt-topic-card">
           <div class="flex items-center justify-between gap-2">
             <span class="gt-topic-kicker">{item.kicker}</span>
-            <span class="gt-badge gt-badge-neutral">专题框架预留</span>
+            <span class="gt-badge gt-badge-primary">原创专题已上线</span>
           </div>
-          <h3 class="mt-1 text-lg">{item.title}</h3>
+          <h3 class="mt-1 text-lg">
+            <a href={item.href} class="text-[var(--gt-heading)] no-underline hover:text-[var(--gt-primary)]">
+              {item.title}
+            </a>
+          </h3>
           <p class="text-sm leading-relaxed text-[var(--gt-text-muted)]">
             {item.description}
           </p>
-          <div class="mt-auto border-t border-[var(--gt-border)] pt-3 text-xs text-[var(--gt-secondary)]">
-            适用人群：{item.targetAudience}
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--gt-border)] pt-3 text-xs text-[var(--gt-secondary)]">
+            <span>适用人群：{item.targetAudience}</span>
+            <a href={item.href} class="gt-link font-semibold">
+              阅读全文 →
+            </a>
           </div>
         </article>
       ))}

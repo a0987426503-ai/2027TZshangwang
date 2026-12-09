@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 08-F Git 推送与线上部署验收报告 - 2027梯子上网</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 20px; font-weight: 700; color: #183B35; }
+    .warn { border-left: 4px solid #C56A3D; background: #FDF8F5; }
+    .ok { border-left: 4px solid #183B35; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 08-F：首页修复推送与部署验收报告</h1>
+      <p><strong>报告时间</strong>：2026-12-09T11:50:37.207Z ｜ <strong>Commit</strong>：<code>895bf5d</code>（<code>fix: connect homepage to official 20 brand data</code>）</p>
+      <div class="stats">
+        <div class="stat"><div>Git 推送结果</div><div class="num">成功（main）</div></div>
+        <div class="stat"><div>本地构建 &amp; TSC</div><div class="num">通过（28页）</div></div>
+        <div class="stat"><div>Cloudflare 构建</div><div class="num" style="font-size:15px;">待控制台确认</div></div>
+        <div class="stat"><div>线上首页检查</div><div class="num" style="color:#C56A3D;">连接关闭</div></div>
+        <div class="stat"><div>AFF 线上检查</div><div class="num" style="color:#C56A3D;">连接关闭</div></div>
+      </div>
+    </div>
+
+    <div class="card ok">
+      <h2>一、Git 推送结果</h2>
+      <ul>
+        <li><strong>远程仓库</strong>：<code>https://github.com/a0987426503-ai/2027TZshangwang.git</code></li>
+        <li><strong>提交信息</strong>：<code>fix: connect homepage to official 20 brand data</code>（Commit <code>895bf5d</code>，父提交 <code>701f382</code>）</li>
+        <li><strong>推送范围</strong>：仅提交 TASK 08-E 必要的 3 个源码文件（<code>src/pages/index.astro</code>、<code>src/components/BrandSpotlightSection.astro</code>、<code>src/types/blog.ts</code>）及对应备份与任务报告；未包含 <code>.env</code>、密钥、未变更 20 家品牌 / 57 条套餐 / 24 条 AFF / <code>functions/go/[brandId].ts</code>。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>二、Cloudflare 构建结果</h2>
+      <ul>
+        <li><strong>本地预检构建</strong>：<code>npm run build</code>（<code>28 page(s) built in 1.16s</code>）与 <code>tsc --noEmit</code>（<code>TSC_EXIT=0</code>）均已通过。</li>
+        <li><strong>Cloudflare 线上构建状态</strong>：本机未登录 <code>wrangler</code>（<code>You are not authenticated</code>），无法从本地 API 拉取 Cloudflare Dashboard 私有部署日志；请您在 Cloudflare Pages 控制台核实对应 Commit <code>895bf5d</code> 的最新部署是否为 <strong>Success / Ready</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="card warn">
+      <h2>三、线上首页检查结果（https://2027tizishangwang.blog/）</h2>
+      <ul>
+              <li><strong>探测结果</strong>：未通过（TLS/HTTPS 连接关闭）。</li>
+              <li><code>curl.exe -I https://2027tizishangwang.blog/</code>：<code>curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed</code>。</li>
+              <li>无头 Chrome 访问结果：<code>net::ERR_CONNECTION_CLOSED</code>（页面停留在 <code>chrome-error://chromewebdata/</code>）。</li>
+              <li><strong>说明</strong>：严格禁止用本地测试冒充线上结果，待本地/公网能正常完成 HTTPS 握手后即可复核「20 / 20」线上展示。</li>
+            </ul>
+    </div>
+
+    <div class="card warn">
+      <h2>四、AFF 线上检查结果（https://2027tizishangwang.blog/go/huanqiuti/）</h2>
+      <ul>
+              <li><strong>探测结果</strong>：未通过（同受上述 HTTPS/TLS 握手失败影响）。</li>
+              <li>请求失败详情：<code>ECONNRESET</code>。</li>
+              <li><strong>说明</strong>：本地 <code>wrangler pages dev</code> 已在 TASK 08-E 验证 20 条 <code>/go/{brandId}/</code> 全部返回 302，但线上正式域名尚待 TLS 连通恢复后实测确认。</li>
+            </ul>
+    </div>
+  </div>
+</body>
+</html>

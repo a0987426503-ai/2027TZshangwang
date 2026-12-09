@@ -4,12 +4,17 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const pageTitle = '隐私政策 - 访问日志、Cookie 与数据保护说明 | 2027梯子上网';
+const pageTitle = '隐私政策 - 访问日志、Cookie 与数据保护说明 - 2027梯子上网';
 const pageDescription =
   '2027梯子上网隐私政策基础框架：说明访问日志、Cookie、用户主动提交信息、数据使用目的、保存与保护、第三方服务及用户隐私权利。';
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/privacy/">
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/privacy/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '隐私政策' }]}
+>
   <SiteHeader />
   <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '隐私政策' }]} />
 

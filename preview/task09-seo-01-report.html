@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 09-SEO-01 全站品牌抬头与 SEO 审计验收报告 - 2027梯子上网</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.6; }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .k { font-size: 12px; color: #6B7C73; }
+    .v { font-size: 17px; font-weight: 700; color: #183B35; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #E4E9E3; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #F7F8F5; color: #16231E; font-weight: 700; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+    .ok { color: #183B35; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 09-SEO-01 全站品牌抬头与 SEO Title 优化验收报告</h1>
+      <p>正式站点名称：<strong>2027梯子上网</strong> ｜ 正式域名：<code>https://2027tizishangwang.blog</code> ｜ 本地预览测试端口：<code>8793</code></p>
+      <div class="grid">
+        <div class="stat"><div class="k">索引页面检查总数</div><div class="v">30 / 30 (全部 200)</div></div>
+        <div class="stat"><div class="k">Title 唯一性</div><div class="v">通过 (0 重复)</div></div>
+        <div class="stat"><div class="k">Description 唯一性</div><div class="v">通过 (0 重复)</div></div>
+        <div class="stat"><div class="k">单页 H1 唯一性</div><div class="v">全部 1 个 H1</div></div>
+        <div class="stat"><div class="k">Open Graph + Twitter</div><div class="v">完整有效</div></div>
+        <div class="stat"><div class="k">Favicon + Apple + OG 图</div><div class="v">真实存在 (全部 200)</div></div>
+        <div class="stat"><div class="k">/go/ 302 保护检查</div><div class="v">302 正常</div></div>
+        <div class="stat"><div class="k">数据保护门禁</div><div class="v">20 品牌 / 57 套餐 / 24 AFF</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>静态资源、Robots 与 Sitemap 实测</h2>
+      <table>
+        <thead><tr><th>路径</th><th>HTTP</th><th>Content-Type</th><th>大小 (Bytes)</th></tr></thead>
+        <tbody>
+          <tr><td><code>/favicon.svg</code></td><td class="ok">200</td><td><code>image/svg+xml</code></td><td>382</td></tr><tr><td><code>/favicon.ico</code></td><td class="ok">200</td><td><code>image/vnd.microsoft.icon</code></td><td>1273</td></tr><tr><td><code>/apple-touch-icon.png</code></td><td class="ok">200</td><td><code>image/png</code></td><td>3784</td></tr><tr><td><code>/og-share.png</code></td><td class="ok">200</td><td><code>image/png</code></td><td>86182</td></tr><tr><td><code>/robots.txt</code></td><td class="ok">200</td><td><code>text/plain; charset=utf-8</code></td><td>76</td></tr><tr><td><code>/sitemap.xml</code></td><td class="ok">200</td><td><code>application/xml</code></td><td>5425</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>全站 30 个已构建页面 Title / Description / Canonical 完整清单</h2>
+      <table>
+        <thead><tr><th>路径</th><th>HTTP</th><th>H1 数量</th><th>HTML &lt;title&gt;</th><th>Meta Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>/</code></td><td class="ok">200</td><td>1</td><td>2027梯子上网 - 机场品牌评测、套餐参数对比与网络技术博客</td><td>2027梯子上网是专注代理协议解析、客户端配置教程、网络分流排障与机场品牌横向评测的独立科技媒体，汇总 20 家收录品牌真实套餐参数与透明商业披露。</td></tr><tr><td><code>/ranking/</code></td><td class="ok">200</td><td>1</td><td>机场品牌排行榜与评测参数汇总 - 20家机场横向对比 - 2027梯子上网</td><td>2027梯子上网机场排行榜集中展示 20 家正式收录机场品牌的固定与确定性随机排序、真实套餐周期与价格、最新优惠码及官方推广入口，未实测指标标为待验证。</td></tr><tr><td><code>/compare/</code></td><td class="ok">200</td><td>1</td><td>机场套餐横向对比与价格比较 - 月付年付不限时方案核验 - 2027梯子上网</td><td>支持最多同时选择 4 家机场品牌对比 57 款真实套餐价格与流量配额，覆盖月付、年付、一次性不限时计费周期、设备并发说明、最新优惠码与推广入口。</td></tr><tr><td><code>/reviews/</code></td><td class="ok">200</td><td>1</td><td>机场品牌评测文章专栏 - 原创实测框架与档案目录 - 2027梯子上网</td><td>2027梯子上网原创机场评测文章专栏：坚持 3000 字以上深度拆解、真实套餐核对与未实测指标标为待验证准则，提供已发布评测文章与 20 家品牌档案入口。</td></tr><tr><td><code>/reviews/huanqiuti/</code></td><td class="ok">200</td><td>1</td><td>环球梯深度档案与套餐解析 - IEPL与VLESS配置、优惠码HQ66及待验证说明 - 2027梯子上网</td><td>基于环球梯（huanqiuti）公开档案与真实套餐数据撰写的原创评测指南：详解 19 元月付 120GB 与 96 元年付每月 60GB 套餐差异、IEPL 与 VLESS 架构特点、HQ66 优惠码用法及待验证实测项。</td></tr><tr><td><code>/about/</code></td><td class="ok">200</td><td>1</td><td>关于本站 - 网络技术与机场品牌评测媒体定位 - 2027梯子上网</td><td>了解 2027梯子上网 的站点定位与内容方向：专注网络技术干货、机场品牌测评、品牌横向对比、网络配置指南，以及公开透明的内容更新与评测原则。</td></tr><tr><td><code>/contact/</code></td><td class="ok">200</td><td>1</td><td>联系本站 - 商务合作、内容纠错与资料更新 - 2027梯子上网</td><td>2027梯子上网联系入口页面：预留商务合作、内容纠错、品牌资料更新与用户反馈四类沟通渠道说明及当前待配置状态公告。</td></tr><tr><td><code>/disclaimer/</code></td><td class="ok">200</td><td>1</td><td>免责声明 - 信息参考与合规使用说明 - 2027梯子上网</td><td>阅读 2027梯子上网 免责声明：明确本站技术文章与评测信息仅供参考、用户须遵守所在地法律法规、自主评估第三方服务并由其运营方承担相应责任。</td></tr><tr><td><code>/privacy/</code></td><td class="ok">200</td><td>1</td><td>隐私政策 - 访问日志、Cookie 与数据保护说明 - 2027梯子上网</td><td>2027梯子上网隐私政策基础框架：说明访问日志、Cookie、用户主动提交信息、数据使用目的、保存与保护、第三方服务及用户隐私权利。</td></tr><tr><td><code>/disclosure/</code></td><td class="ok">200</td><td>1</td><td>商业推广披露 - 客观参数与推广佣金分离原则 - 2027梯子上网</td><td>2027梯子上网商业推广披露准则：严格区分普通品牌介绍、编辑独立测评、推广链接、已确认推广成交与实际佣金收入，坚持点击量不等于订单或收入。</td></tr><tr><td><code>/brands/huanqiuti/</code></td><td class="ok">200</td><td>1</td><td>环球梯评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>环球梯（档案 ID：huanqiuti）基本资料、2 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/dalaoyun/</code></td><td class="ok">200</td><td>1</td><td>大佬云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>大佬云（档案 ID：dalaoyun）基本资料、3 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/yunjixiexian/</code></td><td class="ok">200</td><td>1</td><td>云界线评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>云界线（档案 ID：yunjixiexian）基本资料、2 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/shenxingjiasu/</code></td><td class="ok">200</td><td>1</td><td>神行加速评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>神行加速（档案 ID：shenxingjiasu）基本资料、2 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/liulianyuan/</code></td><td class="ok">200</td><td>1</td><td>榴莲云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>榴莲云（档案 ID：liulianyuan）基本资料、2 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/shandianshu/</code></td><td class="ok">200</td><td>1</td><td>闪电鼠评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>闪电鼠（档案 ID：shandianshu）基本资料、2 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/jilian/</code></td><td class="ok">200</td><td>1</td><td>极连云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>极连云（档案 ID：jilian）基本资料、3 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/guangsuyun/</code></td><td class="ok">200</td><td>1</td><td>光速云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>光速云（档案 ID：guangsuyun）基本资料、3 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/yinxingren/</code></td><td class="ok">200</td><td>1</td><td>隐形人评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>隐形人（档案 ID：yinxingren）基本资料、4 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/feiv/</code></td><td class="ok">200</td><td>1</td><td>飞V评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>飞V（档案 ID：feiv）基本资料、4 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/shanyue/</code></td><td class="ok">200</td><td>1</td><td>闪跃评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>闪跃（档案 ID：shanyue）基本资料、官方实时方案状态（暂无固定套餐报价）、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/lingdongyun/</code></td><td class="ok">200</td><td>1</td><td>灵动云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>灵动云（档案 ID：lingdongyun）基本资料、4 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/tiziyun/</code></td><td class="ok">200</td><td>1</td><td>梯子云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>梯子云（档案 ID：tiziyun）基本资料、4 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/muguangjiasu/</code></td><td class="ok">200</td><td>1</td><td>暮光加速评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>暮光加速（档案 ID：muguangjiasu）基本资料、4 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/langwang/</code></td><td class="ok">200</td><td>1</td><td>浪网评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>浪网（档案 ID：langwang）基本资料、4 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/guangnianti/</code></td><td class="ok">200</td><td>1</td><td>光年梯评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>光年梯（档案 ID：guangnianti）基本资料、3 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/kexin/</code></td><td class="ok">200</td><td>1</td><td>可信云评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>可信云（档案 ID：kexin）基本资料、3 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/sujie/</code></td><td class="ok">200</td><td>1</td><td>速界评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>速界（档案 ID：sujie）基本资料、3 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/bianyuan/</code></td><td class="ok">200</td><td>1</td><td>边缘节点评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>边缘节点（档案 ID：bianyuan）基本资料、3 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr><tr><td><code>/brands/kuaili/</code></td><td class="ok">200</td><td>1</td><td>快狸评测档案与套餐价格 - 协议架构、优惠码与官方入口 - 2027梯子上网</td><td>快狸（档案 ID：kuaili）基本资料、2 款真实套餐价格与计费周期、最新优惠码与推广入口，以及待验证测评状态说明。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

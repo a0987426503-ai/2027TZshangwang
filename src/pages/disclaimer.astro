@@ -4,12 +4,17 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const pageTitle = '免责声明 - 信息参考与合规使用说明 | 2027梯子上网';
+const pageTitle = '免责声明 - 信息参考与合规使用说明 - 2027梯子上网';
 const pageDescription =
   '阅读 2027梯子上网 免责声明：明确本站技术文章与评测信息仅供参考、用户须遵守所在地法律法规、自主评估第三方服务并由其运营方承担相应责任。';
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/disclaimer/">
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/disclaimer/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '免责声明' }]}
+>
   <SiteHeader />
   <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '免责声明' }]} />
 

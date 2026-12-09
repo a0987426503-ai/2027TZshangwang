@@ -5,6 +5,8 @@ import {
   resolveSiteOrigin,
 } from '../lib/seo';
 import { officialBrands } from '../lib/data-store';
+import { enrichedReviewArticles } from '../lib/articles';
+import { enrichedKnowledgeArticles, enrichedTopicArticles } from '../lib/knowledge';
 
 export const prerender = true;
 
@@ -22,7 +24,31 @@ export const GET: APIRoute = ({ site }) => {
     priority: '0.8',
   }));
 
-  const allRoutes = [...STATIC_SITE_ROUTES, ...brandRoutes];
+  const reviewRoutes = enrichedReviewArticles.map((entry) => ({
+    path: `/reviews/${entry.article.slug}/`,
+    changefreq: 'weekly' as const,
+    priority: '0.8',
+  }));
+
+  const knowledgeRoutes = enrichedKnowledgeArticles.map((entry) => ({
+    path: `/knowledge/${entry.article.slug}/`,
+    changefreq: 'monthly' as const,
+    priority: '0.7',
+  }));
+
+  const topicRoutes = enrichedTopicArticles.map((entry) => ({
+    path: `/topics/${entry.article.slug}/`,
+    changefreq: 'weekly' as const,
+    priority: '0.8',
+  }));
+
+  const allRoutes = [
+    ...STATIC_SITE_ROUTES,
+    ...brandRoutes,
+    ...reviewRoutes,
+    ...knowledgeRoutes,
+    ...topicRoutes,
+  ];
 
   const urls = allRoutes
     .map((route) => {

@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TASK 16 安全审计、依赖核验与数据保护报告 - 2027梯子上网</title>
+<style>body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;background:#F7F8F5;color:#25312C;margin:0;padding:32px 20px;line-height:1.65}.wrap{max-width:1180px;margin:0 auto}.card{background:#FFF;border:1px solid #E4E9E3;border-radius:10px;padding:22px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}.stat{background:#F0F3EE;padding:12px 14px;border-radius:8px}.stat b{display:block;font-size:20px;color:#183B35}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #E4E9E3;padding:8px 10px;text-align:left}th{background:#F0F3EE}.ok{color:#183B35;font-weight:700}code{font-size:12px;background:#F0F3EE;padding:2px 5px;border-radius:4px}</style></head><body><div class="wrap">
+<div class="card"><h1>TASK 16：全站安全响应头、依赖审计与跳转白名单报告</h1>
+<div class="grid">
+  <div class="stat"><span>npm audit 漏洞统计</span><b>0 漏洞（465 个依赖）</b></div>
+  <div class="stat"><span>外链安全 rel 属性</span><b>158 / 158 含 noopener noreferrer</b></div>
+  <div class="stat"><span>源码敏感密钥扫描</span><b>0 处匹配</b></div>
+  <div class="stat"><span>20 个 /go/ 防开放重定向</span><b>20 / 20 拦截 query 参数</b></div>
+  <div class="stat"><span>运行时/控制台/网络异常</span><b>0 / 0 / 0</b></div>
+  <div class="stat"><span>受保护 7 份数据 SHA-256</span><b>零变动 PASS</b></div>
+</div></div>
+<div class="card"><h2>一、已部署与验证的安全响应头（<code>public/_headers</code>）</h2>
+<ul>
+  <li><code>X-Content-Type-Options: nosniff</code></li>
+  <li><code>X-Frame-Options: DENY</code></li>
+  <li><code>Referrer-Policy: strict-origin-when-cross-origin</code></li>
+  <li><code>Content-Security-Policy</code> 已启用（含 <code>frame-ancestors 'none'</code>、<code>base-uri 'self'</code>、<code>form-action 'self'</code>；因 Astro 静态构建含内联 <code>&lt;script&gt;</code> 与内联 Tailwind 区块，目前保留 <code>'unsafe-inline'</code> 并经浏览器实测零 CSP 控制台拦截报错）。</li>
+</ul></div>
+<div class="card"><h2>二、动态渲染、白名单跳转与受保护核心数据核验</h2>
+<p><code>/compare/</code> 动态过滤脚本对全部数据渲染继续经过 HTML 实体转义函数 <code>esc()</code> 处理；<code>functions/go/[brandId].ts</code> 实测携带恶意 <code>?redirect=https://evil.example</code> 查询参数时仍严格忽略外参并 302 跳转至白名单映射，未知品牌返回 HTTP <strong>404</strong>。</p>
+<table><thead><tr><th>受保护数据文件</th><th>一致校验</th><th>SHA-256</th></tr></thead>
+<tbody><tr><td><code>src/data/brands/brands.json</code></td><td class="ok">PASS</td><td><code>c08499aebac954a7ccd0737ffc501abe59d74e4be3e5bdf70eca1afc4a4ecce4</code></td></tr><tr><td><code>src/data/plans/plans.json</code></td><td class="ok">PASS</td><td><code>dfb6bc30f9bdeba5652319cee75f83f11a1a17287180ab89f4a44c2def113b80</code></td></tr><tr><td><code>src/data/raw-aff-links.json</code></td><td class="ok">PASS</td><td><code>ec889b8f51d95075d44b7a612da729d10909292bdf76cd8897856ecb8f745f8e</code></td></tr><tr><td><code>src/data/aff-links.json</code></td><td class="ok">PASS</td><td><code>e8874ed7b520bcb6f99d225478d72b0f0550d11d7f9b16e260fb602a132e107b</code></td></tr><tr><td><code>src/data/ranking/ranking-config.json</code></td><td class="ok">PASS</td><td><code>e487fd9ea1969058d139d9a7b48d3f2061148597a451b1b0b2bc7cacda8e7fc9</code></td></tr><tr><td><code>src/data/articles/reviews.json</code></td><td class="ok">PASS</td><td><code>3ff5528624c138118c4c42e8dc4c4c822e4e87fcf3871d9c4128aa850cd4fd12</code></td></tr><tr><td><code>src/data/articles/knowledge.json</code></td><td class="ok">PASS</td><td><code>6242a5440f9941b557e4aaddf0c8cfba5274c38d471d9a58381ceb09b884e355</code></td></tr><tr><td><code>src/data/articles/task14-articles.json</code></td><td class="ok">PASS</td><td><code>140b64d50f7f7468c11838b90ea2c4e6cd1a4ab3618ef1a2788587ca150b3b78</code></td></tr></tbody></table></div>
+</div></body></html>

@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
-const pageTitle = '联系本站 - 商务合作、内容纠错与资料更新 | 2027梯子上网';
+const pageTitle = '联系本站 - 商务合作、内容纠错与资料更新 - 2027梯子上网';
 const pageDescription =
   '2027梯子上网联系入口页面：预留商务合作、内容纠错、品牌资料更新与用户反馈四类沟通渠道说明及当前待配置状态公告。';
 
@@ -36,7 +36,12 @@ const contactChannels = [
 ];
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/contact/">
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/contact/"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '联系本站' }]}
+>
   <SiteHeader />
   <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '联系本站' }]} />
 
@@ -55,7 +60,7 @@ const contactChannels = [
             <span class="gt-badge gt-badge-accent">尚未开放外部联系渠道</span>
           </div>
           <p class="mt-2 text-sm text-[var(--gt-text-muted)]">
-            本站正式域名与对外联系邮箱、工单通道目前尚未启用。为避免误导读者，本页面现阶段不提供任何虚构的邮箱地址、电话或办公地址，待正式通道配置完成后将统一在本页公布。
+            本站正式域名（https://2027tizishangwang.blog）已完成站点配置，但对外公开联系邮箱与工单通道目前尚未启用。为避免误导读者，本页面现阶段不提供任何虚构的邮箱地址、电话或办公地址，待正式通道配置完成后将统一在本页公布。
           </p>
         </div>
       </div>

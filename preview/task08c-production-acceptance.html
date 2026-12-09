@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK 08-C 正式上线验收报告 - 2027梯子上网</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #F7F8F5; color: #25312C; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .card { background: #FFF; border: 1px solid #E4E9E3; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h1, h2 { color: #16231E; margin-top: 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat { background: #F7F8F5; border: 1px solid #E4E9E3; border-radius: 8px; padding: 12px; }
+    .stat .num { font-size: 20px; font-weight: 700; color: #183B35; }
+    .fail { border-left: 4px solid #C56A3D; background: #FDF8F5; }
+    .pass { border-left: 4px solid #183B35; }
+    .table-wrap { overflow-x: auto; border: 1px solid #E4E9E3; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
+    th { background: #F0F3EE; text-align: left; padding: 10px 12px; border-bottom: 1px solid #E4E9E3; }
+    td { padding: 10px 12px; border-bottom: 1px solid #E4E9E3; vertical-align: top; }
+    code { background: #F0F3EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; word-break: break-all; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .b-pass { background: #E9F2EF; color: #183B35; }
+    .b-fail { background: #FDF0E8; color: #C56A3D; }
+    .b-wait { background: #F0F3EE; color: #6B7C73; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>TASK 08-C：2027梯子上网（https://2027tizishangwang.blog）正式上线验收报告</h1>
+      <p><strong>验收时间</strong>：2026-12-09T11:38:00.702Z ｜ <strong>目标地址</strong>：<code>https://2027tizishangwang.blog</code> ｜ <strong>部署平台</strong>：Cloudflare Pages + Functions</p>
+      <div class="stats">
+        <div class="stat"><div>线上首页 HTTPS</div><div class="num" style="color:#C56A3D;">连接失败</div></div>
+        <div class="stat"><div>正式品牌保护</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>套餐数据保护</div><div class="num">57 / 57</div></div>
+        <div class="stat"><div>原始 AFF 保护</div><div class="num">24 / 24</div></div>
+        <div class="stat"><div>最新 AFF 映射</div><div class="num">20 / 20</div></div>
+        <div class="stat"><div>排名种子</div><div class="num">202797</div></div>
+      </div>
+    </div>
+
+    <div class="card fail">
+      <h2>一、未通过 / 阻塞项目（线上实时探测实情）</h2>
+      <p>严禁使用本地测试冒充线上结果。以下为对 <code>https://2027tizishangwang.blog</code> 的真实网络探测结果：</p>
+      <ul>
+        <li><strong>HTTPS / TLS 握手失败（阻塞全部线上页面与 302 验收）</strong>：
+          <ul>
+            <li>无头 Chrome 访问 <code>https://2027tizishangwang.blog/</code> 报错：<code>net::ERR_CONNECTION_CLOSED</code>。</li>
+            <li><code>curl.exe -I https://2027tizishangwang.blog/</code> 报错：<code>curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed</code>。</li>
+            <li>直连 Cloudflare 边缘 IP <code>104.21.83.86:443</code>（SNI <code>2027tizishangwang.blog</code>）报错：<code>TLS_ERR ECONNRESET Client network socket disconnected before secure TLS connection was established</code>。</li>
+            <li>公共 DoH 查询对比：<code>cloudflare-dns.com</code> 返回 <code>172.67.218.62</code> / <code>104.21.83.86</code>（Cloudflare 节点 IP），但 <code>dns.google</code> 仅返回 SOA <code>cory.ns.cloudflare.com</code>（尚未解析出 A 记录）。</li>
+          </ul>
+        </li>
+        <li><strong>受上述连接关闭阻塞、本次未能完成线上实测的项目</strong>：
+          <ul>
+            <li>8 个核心页面线上 HTTP 200（<code>/</code>、<code>/ranking/</code>、<code>/compare/</code>、<code>/about/</code>、<code>/contact/</code>、<code>/disclaimer/</code>、<code>/privacy/</code>、<code>/disclosure/</code>）</li>
+            <li>20 个线上品牌详情页 <code>/brands/{brandId}/</code> HTTP 200</li>
+            <li>20 个线上 <code>/go/{brandId}/</code> 真实 HTTP 302、Location 与 404 / 开放重定向防护</li>
+            <li>线上 Canonical、Sitemap、Robots.txt 与有效 HTTPS 证书校验</li>
+            <li>线上环境 390×844 / 768×1024 / 1440×900 多端布局实测</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card pass">
+      <h2>二、已通过项目（数据保护与域名解析前置验证）</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>检查项</th><th>实测结果</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>正式品牌数量</td><td><code>20</code> 家（无缺失、未改名）</td><td><span class="badge b-pass">通过</span></td></tr>
+          <tr><td>套餐数量</td><td><code>57</code> 条（月付/年付/一次性完整保留）</td><td><span class="badge b-pass">通过</span></td></tr>
+          <tr><td>原始 AFF 记录</td><td><code>24</code> 条（<code>极连云</code> #07 与 #15 两条重复记录均保留）</td><td><span class="badge b-pass">通过</span></td></tr>
+          <tr><td>最新 AFF 映射</td><td>正式 <code>20</code> 家 + 候选隔离 <code>3</code> 家</td><td><span class="badge b-pass">通过</span></td></tr>
+          <tr><td>排名种子</td><td>固定保留 <code>202797</code></td><td><span class="badge b-pass">通过</span></td></tr>
+          <tr><td>Cloudflare 权威 NS / 1.1.1.1 解析</td><td>NS 为 <code>cory.ns.cloudflare.com</code>，<code>cloudflare-dns.com</code> 已返回 <code>172.67.218.62</code> / <code>104.21.83.86</code></td><td><span class="badge b-pass">已接入 CF</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h2>三、待人工确认与排查项目</h2>
+      <ol>
+        <li>登录 Cloudflare Dashboard 检查 <strong>Pages 项目</strong> 最新部署记录（对应 GitHub 提交 <code>701f382</code>）是否处于 <strong>Success</strong> 状态，且 Functions 已识别 <code>/go/[brandId]</code>。</li>
+        <li>检查 Cloudflare Pages → <strong>Custom domains</strong> 中 <code>2027tizishangwang.blog</code> 的状态是否为 <strong>Active</strong>（以及 Edge Certificates 通用 SSL 证书是否已签发完成，未卡在 Pending Validation）。</li>
+        <li>检查 Cloudflare SSL/TLS 模式是否设为 <strong>Full (strict)</strong> 或 <strong>Full</strong>，并等待全球 DNS（如 <code>8.8.8.8</code>）同步生效。</li>
+        <li>若同时提供了 Cloudflare Pages 分配的 <code>*.pages.dev</code> 二级预览域名，可一并提供以便先验证线上 Pages + Functions（含 20 个 302）；待 <code>https://2027tizishangwang.blog/</code> HTTPS 恢复连通后，即可重新执行 TASK 08-C 完成全部线上 200/302/SEO/多端验收。</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

@@ -14,17 +14,19 @@ const footerGroups: FooterGroup[] = [
     links: [
       { label: '品牌排行榜', href: '/ranking/' },
       { label: '套餐对比', href: '/compare/' },
-      { label: '品牌测评', href: '/#core-entries' },
+      { label: '品牌测评', href: '/reviews/' },
+      { label: '对比与场景专题', href: '/topics/' },
       { label: '测评方法', href: '/#methodology' },
     ],
   },
   {
     title: '技术指南',
     links: [
-      { label: '代理协议', href: '/#tech-topic-protocols' },
-      { label: '客户端教程', href: '/#tech-topic-clients' },
-      { label: '网络分流', href: '/#tech-topic-routing' },
-      { label: '网络排障', href: '/#tech-topic-troubleshooting' },
+      { label: '知识中心首页', href: '/knowledge/' },
+      { label: '机场入门指南', href: '/knowledge/airport-basics-guide/' },
+      { label: '代理协议知识', href: '/knowledge/proxy-protocols-vless-trojan/' },
+      { label: '客户端与分流', href: '/knowledge/client-routing-dns-setup/' },
+      { label: '常见连接排查', href: '/knowledge/connection-troubleshooting/' },
     ],
   },
   {
@@ -48,6 +50,8 @@ const footerGroups: FooterGroup[] = [
             alt="2027梯子上网 品牌标识"
             width="28"
             height="28"
+            loading="lazy"
+            decoding="async"
             class="h-7 w-7 rounded-md"
           />
           <span>2027梯子上网</span>
@@ -63,12 +67,12 @@ const footerGroups: FooterGroup[] = [
             <h3 class="mb-3 text-xs font-bold tracking-wider text-[var(--gt-heading)] uppercase">
               {group.title}
             </h3>
-            <ul class="space-y-2 text-sm">
+            <ul class="space-y-1 text-sm">
               {group.links.map((item) => (
                 <li>
                   <a
                     href={item.href}
-                    class="inline-flex items-center text-[var(--gt-text-muted)] no-underline hover:text-[var(--gt-primary)]"
+                    class="inline-flex min-h-[44px] items-center text-[var(--gt-text-muted)] no-underline hover:text-[var(--gt-primary)] hover:underline"
                   >
                     {item.label}
                   </a>
@@ -82,7 +86,12 @@ const footerGroups: FooterGroup[] = [
 
     <div class="gt-footer-bottom">
       <span>© 2026 2027梯子上网 · 独立网络技术与机场评测博客</span>
-      <span>客观参数与推广披露严格分离 · 站点基础页面均已就绪</span>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>20 家正式档案 · 57 款真实套餐</span>
+        <a href="/disclosure/" class="text-[var(--gt-text-muted)] hover:text-[var(--gt-primary)]">
+          客观参数与推广披露严格分离
+        </a>
+      </div>
     </div>
   </div>
 </footer>

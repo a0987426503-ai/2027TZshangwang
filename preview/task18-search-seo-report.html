@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>TASK 18 搜索系统 SEO 与隐私安全隔离报告</title><style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f8f5; color: #25312c; max-width: 1120px; margin: 28px auto; padding: 0 20px; line-height: 1.6; }
+    h1, h2, h3 { color: #183b35; }
+    .card { background: #fff; border: 1px solid #e4e9e3; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid #e4e9e3; padding: 8px 10px; text-align: left; }
+    th { background: #f0f4ef; color: #183b35; }
+    .ok { color: #166534; font-weight: 700; }
+    .bad { color: #991b1b; font-weight: 700; }
+    code { background: #eef2ed; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style></head><body>
+  <h1>TASK 18：搜索系统 SEO 与安全隔离验证报告</h1>
+  <div class="card">
+    <h2>搜索页与索引 SEO 配置核查</h2>
+    <ul>
+      <li><code>/search/</code> Meta Robots：<code>noindex, follow（已正确设置）</code></li>
+      <li><code>/search/</code> Canonical：<code>https://2027tizishangwang.blog/search/</code></li>
+      <li><code>/search/</code> 独立 Title：<code>全站搜索与内容发现 - 机场、套餐、评测与技术指南 - 2027梯子上网</code></li>
+      <li><code>/search/</code> 独立 Description：<code>支持中文关键词、品牌名称、英文 ID、拼音及多关键词组合检索 2027梯子上网 全站 20 家机场档案、57 款套餐报价、20 篇深度评测与 16 篇知识及专题内容。</code></li>
+      <li><code>/sitemap.xml</code> 收录校验：共 <strong>67</strong> 条索引 URL，<code>/search/</code> <strong class="ok">未被收录（符合预期）</strong></li>
+      <li><code>audit-site-content.mjs</code> 全站审计结果：PASS=9，WARNING=1，FAIL=0（重复 Title 0 / 重复 Description 0 / 站内断链 0）</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>推广链接安全隔离与防泄漏扫描</h2>
+    <ul>
+      <li><code>/search-index.json</code> 商业推广域名 / 字段 / 隔离候选品牌（云图机场、鲲鹏加速、瞬云）泄露数量：<strong class="ok">0</strong></li>
+      <li>20 家正式品牌 <code>/go/{brandId}/?redirect=https://evil.example</code> 302 跳转 + 未知品牌 404 检查：<span class="ok">20/20 真实 302 且无开放重定向，未知品牌返回 404</span></li>
+      <li>8 份受保护核心 JSON 基准 SHA-256 校验：<span class="ok">8/8 字节级一致未修改</span></li>
+    </ul>
+  </div>
+  </body></html>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" width="760" height="365" role="img" aria-labelledby="dns-leak-title">
+  <title id="dns-leak-title">DNS 解析正常分流与常见泄漏排查路径图</title>
+  <defs>
+    <marker id="dl-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#183B35"/>
+    </marker>
+    <marker id="dl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#C56A3D"/>
+    </marker>
+  </defs>
+  <rect width="760" height="365" rx="12" fill="#F7F8F5" stroke="#E4E9E3"/>
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">DNS 解析与泄漏排查：正常闭环路径 vs 三类常见旁路漏网</text>
+  <text x="28" y="55" font-size="12" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">避免浏览器独立 DoH 抢跑或 IPv6 旁路绕过代理规则 · 排障后记得执行 ipconfig /flushdns</text>
+
+  <!-- 左：设备请求 -->
+  <rect x="26" y="106" width="150" height="160" rx="10" fill="#FFFFFF" stroke="#CFD7CE"/>
+  <text x="101" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#16231E" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">终端域名解析请求</text>
+  <rect x="40" y="156" width="122" height="38" rx="6" fill="#F0F3EE"/>
+  <text x="101" y="179" text-anchor="middle" font-size="11" font-weight="600" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">受客户端 DNS 统一接管</text>
+  <rect x="40" y="206" width="122" height="44" rx="6" fill="#FDF8F5" stroke="#C56A3D"/>
+  <text x="101" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">绕过分流内核的隐患</text>
+  <text x="101" y="242" text-anchor="middle" font-size="10" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">DoH 抢跑 / IPv6 旁路</text>
+
+  <!-- 上路径：合规调度 -->
+  <rect x="234" y="80" width="232" height="106" rx="10" fill="#FFFFFF" stroke="#183B35" stroke-width="2"/>
+  <rect x="234" y="80" width="232" height="26" rx="10" fill="#183B35"/>
+  <text x="350" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">正常分流解析闭环 (无泄漏)</text>
+  <text x="350" y="127" text-anchor="middle" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">GeoSite 境内域名 → 境内可信 DNS</text>
+  <text x="350" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="#183B35" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">海外域名 → 交由代理节点远端解析</text>
+  <text x="350" y="170" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">Fake-IP 内网域名走 filter 真实解析</text>
+
+  <rect x="524" y="80" width="208" height="106" rx="10" fill="#183B35"/>
+  <text x="628" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">DNS 与出口地域严格对齐</text>
+  <text x="628" y="142" text-anchor="middle" font-size="12" fill="#E4E9E3" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">海外解析结果匹配就近 CDN</text>
+  <text x="628" y="162" text-anchor="middle" font-size="11" fill="#F2B799" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">境内直连高速低抖动</text>
+
+  <!-- 下路径：泄漏问题与排查点 -->
+  <rect x="234" y="210" width="498" height="102" rx="10" fill="#FDF8F5" stroke="#C56A3D" stroke-width="2"/>
+  <text x="252" y="236" font-size="13" font-weight="700" fill="#9E4E27" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">常见三类本地泄漏与断网排查点</text>
+  <text x="252" y="259" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">1. Chrome / Edge 开启安全 DNS (DoH) 绕过软件：关闭浏览器内独立 DoH</text>
+  <text x="252" y="280" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">2. 节点不支持 IPv6 却开放 AAAA 直出：规则内禁用冗余 IPv6 优选</text>
+  <text x="252" y="301" font-size="12" fill="#25312C" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">3. 异常退出软件遗留 127.0.0.1:7890：关掉手动系统代理即可秒恢复</text>
+
+  <line x1="176" y1="168" x2="230" y2="136" stroke="#183B35" stroke-width="2" marker-end="url(#dl-p)"/>
+  <line x1="466" y1="133" x2="520" y2="133" stroke="#183B35" stroke-width="2" marker-end="url(#dl-p)"/>
+  <line x1="176" y1="228" x2="230" y2="255" stroke="#C56A3D" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#dl-a)"/>
+
+  <text x="380" y="344" text-anchor="middle" font-size="11" fill="#6B7C73" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">核验方法：在客户端“连接日志”中确认目标域名真实经由指定海外策略组输出，而非 DIRECT</text>
+</svg>
